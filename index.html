@@ -82,7 +82,6 @@
   .topnav a:hover::after{left:120%}
   .topnav a:active{transform:translateY(1px) scale(.975);box-shadow:inset 0 2px 10px rgba(2,6,16,.35),inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(2,6,16,.4)}
   .topnav a:focus-visible{outline:2px solid #e6c65c;outline-offset:3px}
-  .topnav.hero-links{justify-content:center}
   /* ---- site search (2026-11-26): header magnifier + panel below header ---- */
   .bar-actions{display:flex;gap:8px;align-items:center}
   .search-btn svg{width:19px;height:19px;display:block}
@@ -380,7 +379,7 @@
   footer .sig{color:var(--maroon);font-weight:700;font-size:1rem}
   .notif{position:relative;height:58px;margin:10px 0 2px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(26,44,80,.88),rgba(13,27,54,.78));border:1px solid rgba(201,162,39,.25);box-shadow:0 2px 10px rgba(201,162,39,.12);touch-action:pan-y;-webkit-user-select:none;user-select:none}
   .ntrack{display:flex;height:100%;will-change:transform}
-  .nslide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:6px 12px;font-size:1.1rem;font-weight:600;line-height:1.35;color:#c9a227;text-align:center;cursor:pointer}
+  .nslide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:6px 12px;font-size:1.1rem;font-weight:600;line-height:1.35;color:#c9a227;text-align:center;cursor:pointer;text-decoration:none}
 /* ---- Liquid Glass v2 (approved preview 2026-11-25, more glassy) ---- */
 .dots,#panel .close,#panel nav button,.backbtn,.pn-link,.rel-links a,.tea-btn,button.soc .ic,.copy-btn,.controls button,.suggest-btn,.ai-card button,.ai-x,.ai-tabs button,.ai-langs button,.ai-go,.pay-btn,.app-btn,.link-btn,.buy-btn.alt,.ai-card button.alt{position:relative;isolation:isolate;overflow:hidden;color:#eef1f6;-webkit-tap-highlight-color:transparent}
 .wpop-x{isolation:isolate;overflow:hidden;color:#eef1f6;-webkit-tap-highlight-color:transparent}
@@ -545,17 +544,15 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       </div>
     </div>
     <p class="seointro">ಇದು ಅವಿಜ್ಞಾನಿಯ ಕನ್ನಡ ಕವನಗಳ ಲೋಕ — ಪ್ರೇಮ ಕವನ, ಹನಿಗವನ, ನೋವಿನ ಸಾಲುಗಳು. ೪೬ ಕವನಗಳ ಪುಸ್ತಕ 'ಅನಾಮಧೇಯ ಗೀರುಗಳು' ೨೦೨೪ರ ಈ ಹೊತ್ತಿಗೆ ಕಾವ್ಯ ಪ್ರಶಸ್ತಿ ಪಡೆದಿದೆ, ಇಲ್ಲಿಯೇ ಓದಬಹುದು.</p>
-    <nav class="topnav hero-links" aria-label="ವಿಭಾಗಗಳು">
-      <a class="topnav-link" href="stories.html">ಕಥೆಗಳು</a>
-      <a class="topnav-link" href="library.html">ಗ್ರಂಥಾಲಯ</a>
-      <a class="topnav-link" href="lekhanegalu.html">ಲೇಖನಗಳು</a>
-    </nav>
 
     <div class="notif" id="notifBox">
       <div class="ntrack" id="notifTrack">
         <div class="nslide" data-act="comment">ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ🙂</div>
         <div class="nslide" data-goto="book">ಪುಸ್ತಕ ಕೊಂಡಿದ್ದೀರಾ🙂!?</div>
         <div class="nslide" data-goto="others">ಇತರರ ಕೆಲಸಗಳು🙂</div>
+        <a class="nslide" href="stories.html">ಕಥೆಗಳು🙂</a>
+        <a class="nslide" href="lekhanegalu.html">ಲೇಖನಗಳು🙂</a>
+        <a class="nslide" href="library.html">ಗ್ರಂಥಾಲಯ🙂</a>
         <div class="nslide" data-act="comment">ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ🙂</div>
       </div>
     </div>
@@ -866,7 +863,7 @@ function openPoem(i){ location.href = slideFile(i, 0); }
   (function(){
     const box = $('notifBox'), track = $('notifTrack');
     if (!box || !track) return;
-    const N = 3; // unique slides in the strip (last child duplicates the first); bump when adding a slide
+    const N = 6; // unique slides in the strip (last child duplicates the first); bump when adding a slide
     let ni = 0, timer = null, snapT = null;
     function goTo(idx, animate){
       track.style.transition = animate === false ? 'none' : 'transform .9s ease';
