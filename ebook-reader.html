@@ -2592,6 +2592,8 @@
 })();
 </script>
 <script>
+/* haptics: light keypad-like tick on every tap (Android; iOS browsers have no vibrate API) */
+(function(){function tick(){try{if(navigator.vibrate)navigator.vibrate(10);}catch(e){}}document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('a,button,input,select,textarea,[role="button"],[data-goto],[data-act],summary,label'))tick();});})();
 /* ---------- Liquid Glass touch ripple: press = light from the fingertip ---------- */
 (function(){
   try{
