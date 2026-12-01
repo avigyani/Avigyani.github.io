@@ -433,25 +433,10 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
     <button class="search-x" id="searchClose" aria-label="ಮುಚ್ಚಿ">✕</button>
   </div>
   <div class="search-quick" id="searchQuick">
-    <a href="library.html">ಗ್ರಂಥಾಲಯ</a><a href="ebook.html">ಇ-ಪುಸ್ತಕ</a><a href="lekhanegalu.html">ಲೇಖನಗಳು</a><a href="english.html">English</a><a href="faq.html">FAQ</a>
+    <a href="ebook.html">ಇ-ಪುಸ್ತಕ</a><a href="lekhanegalu.html">ಲೇಖನಗಳು</a><a href="english.html">English</a><a href="faq.html">FAQ</a>
   </div>
   <div class="search-results" id="searchResults" role="listbox" aria-label="ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು"></div>
   <p class="search-empty" id="searchEmpty" hidden>ಏನೂ ಸಿಗಲಿಲ್ಲ — ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ</p>
-</div>
-
-<div class="wpop hide" id="welcomePop">
-  <div class="wpop-card">
-    <button class="wpop-x" id="wpopClose" aria-label="Close">✕</button>
-    <p class="wpop-q">ಅವಿಜ್ಞಾನಿ ಯನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ!?</p>
-    <p class="wpop-t">ಹಿಂಬಾಲಿಸಿ</p>
-    <div class="socials wpop-socials">
-        <a class="soc" href="https://www.instagram.com/avigyani"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="nm">Instagram</span></a>
-        <a class="soc" href="https://facebook.com/avigyaani"><span class="ic"><span class="soc-letter">f</span></span><span class="nm">Facebook</span></a>
-        <a class="soc" href="https://www.youtube.com/@homosep"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="#0d1b36"/></svg></span><span class="nm">YouTube</span></a>
-        <a class="soc" href="https://x.com/beingavigyani"><span class="ic"><span class="soc-letter">X</span></span><span class="nm">X (Twitter)</span></a>
-        <a class="soc" href="https://kannada.pratilipi.com/user/ಅವಿಜ್ಞಾನಿ-t1qb7i8yqx"><span class="ic"><img class="soc-img" src="Assets/pratilipi-logo.jpg" alt="Pratilipi"></span><span class="nm">Pratilipi</span></a>
-    </div>
-  </div>
 </div>
 
 <div id="panel">
@@ -498,7 +483,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
     <h2 class="sec">What you will find here <span class="en">On this site</span></h2>
     <div class="about-txt">
       <p><a href="index.html">81 Kannada poems</a>, grouped by theme — love, life, pain, death, loneliness, dreams, poverty and philosophy.</p>
-      <p><a href="library.html">The Library</a> — free public-domain Kannada books with PDFs to read and download: epics, vachanas, stories and theses.</p>
       <p><a href="ebook.html">The ebook</a> — ‘Anamadheya Geerugalu’, all 46 poems, ₹101, read online in your browser.</p>
       <p><a href="lekhanegalu.html">Essays in Kannada</a> — long pieces in the poet's own voice.</p>
       <p><a href="book.html">The print book</a> — ‘Anamadheya Geerugalu’, ₹108, from Beetle Bookshop and Prajodaya Prakashana.</p>
@@ -594,7 +578,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <p class="others-links"><a href="sarvajna-great-kannada-saint-english-pdf.html">Read the free PDF ›</a></p>
     </article>
     <div class="about-txt">
-      <p>More free books are added to <a href="library.html">the Library</a> as they are verified.</p>
       <p><b>Follow the poet:</b> <a href="https://www.instagram.com/avigyani">Instagram @avigyani</a> · <a href="https://facebook.com/avigyaani">Facebook</a> · <a href="https://www.youtube.com/@homosep">YouTube @homosep</a> · <a href="https://x.com/beingavigyani">X @beingavigyani</a> · <a href="https://kannada.pratilipi.com/user/ಅವಿಜ್ಞಾನಿ-t1qb7i8yqx">Pratilipi</a></p>
       <p><a href="index.html">ಕನ್ನಡದಲ್ಲಿ ಓದಿ · Read in Kannada ›</a></p>
     </div>
@@ -860,7 +843,7 @@ try{
   var _sc=$('scrim');if(_sc)_sc.addEventListener('click',function(){panel.classList.remove('open');});
 }catch(e){}
 function showView(name){
-  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', library:'library.html', english:'english.html'};
+  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', english:'english.html'};
   if (M[name]) location.href = M[name];
 }
 document.querySelectorAll('#menuNav button').forEach(b =>
