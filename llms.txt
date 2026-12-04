@@ -1,6 +1,6 @@
 # ಅವಿಜ್ಞಾನಿ — Avigyani
 
-> ಕನ್ನಡ ಕವಿ ಅವಿಜ್ಞಾನಿ (ನಿಜಾಮ್ ಗೋಳಿಪಡ್ಪು, ಸಜೀಪನಡು, ಮಂಗಳೂರು) ಅವರ ಕವನಗಳ ಅಧಿಕೃತ site. 37 ಸಂಗ್ರಹಗಳಲ್ಲಿ 81 ಕವನ ಪುಟಗಳು, 8 ವಿಷಯವಾರು ಕವನ ಪುಟಗಳು, ಕನ್ನಡ ಕೋಟ್ಸ್ ಮತ್ತು ಕವನ ವಿಡಿಯೋಗಳು. ಓದಲು ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.
+> ಕನ್ನಡ ಕವಿ ಅವಿಜ್ಞಾನಿ (ನಿಜಾಮ್ ಗೋಳಿಪಡ್ಪು, ಸಜೀಪನಡು, ಮಂಗಳೂರು) ಅವರ ಕವನಗಳ ಅಧಿಕೃತ site. 37 ಸಂಗ್ರಹಗಳಲ್ಲಿ 101 ಕವನ ಪುಟಗಳು, 8 ವಿಷಯವಾರು ಕವನ ಪುಟಗಳು, ಕನ್ನಡ ಕೋಟ್ಸ್ ಮತ್ತು ಕವನ ವಿಡಿಯೋಗಳು. ಓದಲು ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.
 
 ## ಕವಿಯ ಬಗ್ಗೆ
 
@@ -24,6 +24,30 @@
 - [ತತ್ವ ಕವನಗಳು](https://avigyani.com/tatva-kavanagalu.html): ತತ್ವದ ಬಗ್ಗೆ ಕವನಗಳು.
 - [ಬದುಕಿದ ಹನಿಗಳು](https://avigyani.com/hanigalu.html): 45 ಸಣ್ಣ ಹನಿಗವನಗಳು.
 - [ಕನ್ನಡ ಕೋಟ್ಸ್](https://avigyani.com/kannada-quotes.html): ಕವನಗಳಿಂದ ಆಯ್ದ ಸಾಲುಗಳು.
+
+## 2018ರ ಕವನಗಳು (2018 Kannada poems)
+
+- [ಮಾತಿನ ಕೀಲಿ](https://avigyani.com/maatina-keeli-kavana.html): Maatina Keeli — Love Poems, 6 January 2018.
+- [ಗಾಳಿಗೆಡವಿದ ಧೂಳು](https://avigyani.com/gaaligedavida-dhoolu-kavana.html): Gaaligedavida Dhoolu — Life Poems, 9 January 2018.
+- [ಗಜಲ್ – ಪುರಾತನ ಮರಕ್ಕೇನಿದೆ ಪುರಾವೆ](https://avigyani.com/ghazal-puratana-marakkenide-purave-kavana.html): Ghazal Puratana Marakkenide Purave — Philosophical Poems, 10 January 2018.
+- [ನಾನು ಮುಸ್ಲಿಮ್](https://avigyani.com/naanu-muslim-kavana.html): Naanu Muslim — Life Poems, 11 January 2018.
+- [ಗಜಲ್ – ನಾ ನಗಲಿ ಹೇಗೆ](https://avigyani.com/ghazal-naa-nagali-hege-kavana.html): Ghazal Naa Nagali Hege — Sad Poems, 12 January 2018.
+- [ಈ ದಾರಿ](https://avigyani.com/ee-daari-kavana.html): Ee Daari — Philosophical Poems, 14 January 2018.
+- [ಒಂದು ಹಿಡಿ ಮೊಹಬ್ಬತ್ತು](https://avigyani.com/ondu-hidi-mohabbattu-kavana.html): Ondu Hidi Mohabbattu — Love Poems, 19 January 2018.
+- [ಎದೆಯೂರಿನವಳಿಗೆ – ನಿನ್ನ ಮುನಿಸುಗಳೆಲ್ಲ](https://avigyani.com/edeyurinavalige-ninna-munisugalella-kavana.html): Edeyurinavalige Ninna Munisugalella — Love Poems, 22 January 2018.
+- [ನೇರ ಎದೆಯೊಳಗೆ](https://avigyani.com/nera-edeyolage-kavana.html): Nera Edeyolage — Love Poems, 24 January 2018.
+- [ಗೌಣದ ಮಾತು](https://avigyani.com/gaunada-maatu-kavana.html): Gaunada Maatu — Philosophical Poems, 2 February 2018.
+- [ಮುಖವಾಡದ ಮಾಂಸಮುದ್ದೆ](https://avigyani.com/mukhavaadada-maamsamudde-kavana.html): Mukhavaadada Maamsamudde — Philosophical Poems, 2 February 2018.
+- [ಕಾಲ್ಗೆಜ್ಜೆಯ ಕಿವಿಯಲ್ಲಿ](https://avigyani.com/kaalgejjeya-kiviyalli-kavana.html): Kaalgejjeya Kiviyalli — Poems on Loneliness, 4 February 2018.
+- [ನಿರ್ಮೋಹಿ ಚಂದ್ರ](https://avigyani.com/nirmohi-chandra-kavana.html): Nirmohi Chandra — Philosophical Poems, 6 February 2018.
+- [ಮಂಜಿನ ಕಾಲಿಗೆ ಕಟ್ಟಿದ ಬೆಂಕಿ](https://avigyani.com/manjina-kaalige-kattida-benki-kavana.html): Manjina Kaalige Kattida Benki — Love Poems, 10 February 2018.
+- [ನಿನ್ನ ಪಾದದಚ್ಚಿನ ಮೇಲೆ](https://avigyani.com/ninna-paadadachchina-mele-kavana.html): Ninna Paadadachchina Mele — Love Poems, 11 February 2018.
+- [ಸಂಜೆಗೆ ಇನ್ನೊಂದು ಹೆಸರು](https://avigyani.com/sanjege-innondu-hesaru-kavana.html): Sanjege Innondu Hesaru — Love Poems, 13 February 2018.
+- [ಗೋಡೆಯ ಮೌನ](https://avigyani.com/godeya-mouna-kavana.html): Godeya Mouna — Philosophical Poems, 16 February 2018.
+- [ನಿನ್ನ ಪಾದದೂರಿನಲ್ಲಿ](https://avigyani.com/ninna-paadadoorinalli-kavana.html): Ninna Paadadoorinalli — Love Poems, 17 February 2018.
+- [ಅವಳ ಪ್ರತಿದಿನದ ನೆನಪು](https://avigyani.com/avala-pratidinada-nenapu-kavana.html): Avala Pratidinada Nenapu — Love Poems, 18 February 2018.
+- [ನಾ ಜೀವಿಸುವುದರ ಕಾರಣ](https://avigyani.com/naa-jeevisuvudara-kaarana-kavana.html): Naa Jeevisuvudara Kaarana — Life Poems, 20 February 2018.
+<!-- /2018 -->
 
 ## ಇತರ ಪುಟಗಳು
 
