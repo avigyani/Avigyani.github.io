@@ -17,13 +17,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-  :root{--paper:#0c1830;--card:#16264a;--ink:#f3ead3;--soft:#b3ac93;
-    --navy:#0c1830;--navy2:#0a1428;--gold:#c9a227;--goldtext:#e3c565;--line:#2b3f66;--cream:#f3ead3}
+  :root{--paper:#2B1D14;--card:#3E2C1C;--ink:#F3EAD8;--soft:#C9B797;
+    --navy:#2B1D14;--navy2:#1D130B;--gold:#C08A4B;--goldtext:#D9A86C;--line:#6B4E35;--cream:#F3EAD8}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;font-size:15px}
   body{background:var(--paper);color:var(--ink);
     font-family:"Noto Serif Kannada",Georgia,serif;line-height:1.7}
-  header{position:sticky;top:0;z-index:30;background:rgba(12,24,48,.96);
+  header{position:sticky;top:0;z-index:30;background:rgba(43,29,20,.96);
     border-bottom:1px solid var(--line)}
   .bar{max-width:880px;margin:0 auto;padding:9px 20px;display:flex;
     align-items:center;justify-content:space-between}
@@ -60,11 +60,11 @@
   .book-note{max-width:560px;margin:12px auto 0;text-align:center;color:var(--soft);font-size:.93rem}
   .buy-row{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:18px}
   .print-label{color:var(--gold);font-weight:700;margin-top:6px}
-  .buy-btn{display:inline-block;background:linear-gradient(180deg,rgba(240,208,105,.92),rgba(201,162,39,.88) 55%,rgba(168,134,28,.9));-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);color:#221a04;border:1px solid rgba(230,198,92,.65);
+  .buy-btn{display:inline-block;background:linear-gradient(180deg,rgba(232,196,142,.92),rgba(192,138,75,.88) 55%,rgba(138,94,43,.9));-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);color:#221a04;border:1px solid rgba(217,168,108,.65);
     text-decoration:none;padding:11px 30px;border-radius:999px;font-weight:700;
-    box-shadow:inset 0 1px 0 rgba(255,246,200,.85),inset 0 -10px 18px rgba(120,88,0,.25),0 14px 30px rgba(120,88,0,.35)}
-  .buy-btn:hover{background:linear-gradient(180deg,rgba(240,208,105,.92),rgba(201,162,39,.88) 55%,rgba(168,134,28,.9));box-shadow:inset 0 1px 0 rgba(255,246,200,.85),inset 0 -10px 18px rgba(120,88,0,.25),0 14px 30px rgba(120,88,0,.35)}
-  .buy-btn.alt{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 42%,rgba(255,255,255,.05) 100%);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);color:var(--cream);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04),0 12px 28px rgba(2,6,16,.42)}
+    box-shadow:inset 0 1px 0 rgba(243,234,216,.85),inset 0 -10px 18px rgba(96,64,28,.25),0 14px 30px rgba(96,64,28,.35)}
+  .buy-btn:hover{background:linear-gradient(180deg,rgba(232,196,142,.92),rgba(192,138,75,.88) 55%,rgba(138,94,43,.9));box-shadow:inset 0 1px 0 rgba(243,234,216,.85),inset 0 -10px 18px rgba(96,64,28,.25),0 14px 30px rgba(96,64,28,.35)}
+  .buy-btn.alt{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 42%,rgba(255,255,255,.05) 100%);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);color:var(--cream);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04),0 12px 28px rgba(24,15,8,.42)}
   .buy-btn.alt:hover{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14) 42%,rgba(255,255,255,.08) 100%)}
   .buy-btn.off{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));color:var(--soft);border:1px solid rgba(255,255,255,.2);cursor:not-allowed}
   .upi-box{max-width:560px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);
@@ -82,14 +82,14 @@
   .foreword p{margin-bottom:10px;font-size:.94rem}
   /* ---- Liquid Glass v2 (approved preview 2026-11-25, more glassy) ---- */
   .buy-btn{position:relative;isolation:isolate;overflow:hidden;-webkit-tap-highlight-color:transparent}
-  .buy-btn.alt{position:relative;isolation:isolate;overflow:hidden;color:#eef1f6;-webkit-tap-highlight-color:transparent}
+  .buy-btn.alt{position:relative;isolation:isolate;overflow:hidden;color:#F3EAD8;-webkit-tap-highlight-color:transparent}
   .buy-btn::before,.buy-btn.alt::before{content:"";position:absolute;inset:1px 1px 55% 1px;border-radius:inherit;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
   .buy-btn::after,.buy-btn.alt::after{content:"";position:absolute;top:-30%;bottom:-30%;width:55%;left:-80%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
   .buy-btn:hover{transform:translateY(-1px);border-color:rgba(255,232,150,.9)}
   .buy-btn.alt:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.5)}
   .buy-btn:hover::after,.buy-btn.alt:hover::after{left:120%}
-  .buy-btn:active,.buy-btn.alt:active{transform:translateY(1px) scale(.975);box-shadow:inset 0 2px 10px rgba(2,6,16,.35),inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(2,6,16,.4)}
-  .buy-btn:focus-visible,.buy-btn.alt:focus-visible{outline:2px solid #e6c65c;outline-offset:3px}
+  .buy-btn:active,.buy-btn.alt:active{transform:translateY(1px) scale(.975);box-shadow:inset 0 2px 10px rgba(24,15,8,.35),inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(24,15,8,.4)}
+  .buy-btn:focus-visible,.buy-btn.alt:focus-visible{outline:2px solid #D9A86C;outline-offset:3px}
   .lg-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,rgba(255,255,255,.6) 0%,rgba(255,255,255,.28) 35%,rgba(255,255,255,0) 70%);transform:translate(-50%,-50%) scale(.15);opacity:.95;transition:transform .55s ease-out,opacity .55s ease-out}
   .lg-ripple.go{transform:translate(-50%,-50%) scale(1);opacity:0}
   @media (prefers-reduced-motion: reduce){.lg-ripple{display:none}}
@@ -99,7 +99,7 @@
 
   .claim-form{display:flex;flex-direction:column;gap:8px;margin-top:14px}
   .claim-form input{width:100%;padding:10px 12px;border:1px solid var(--line);
-    border-radius:10px;background:#0d1b36;color:var(--ink);font:inherit;font-size:.95rem}
+    border-radius:10px;background:#2B1D14;color:var(--ink);font:inherit;font-size:.95rem}
   .claim-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
   .claim-form .buy-btn{cursor:pointer;font:inherit;font-weight:700}
   .claim-form .buy-btn:disabled{opacity:.6;cursor:wait}
@@ -249,10 +249,10 @@ Anaamadheya Geerugalu — award-winning Kannada poetry ebook by Avigyani. Read o
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Cookie consent (2026-12-05) -->
 <style>
-.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#0c1830;border-top:1px solid rgba(201,162,39,.6);color:#f3ead3;font-size:.9rem;line-height:1.5}
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#2B1D14;border-top:1px solid rgba(192,138,75,.6);color:#F3EAD8;font-size:.9rem;line-height:1.5}
 .cookie-bar[hidden]{display:none}
-.cookie-bar a{color:#e3c565}
-.cookie-ok{flex:0 0 auto;background:#c9a227;color:#221a04;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+.cookie-bar a{color:#D9A86C}
+.cookie-ok{flex:0 0 auto;background:#C08A4B;color:#221a04;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
 </style>
 <div class="cookie-bar" id="cookieBar" hidden>
   <span>This site uses necessary cookies.</span>
