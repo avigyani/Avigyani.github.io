@@ -27,7 +27,7 @@
   :root{
     --paper:#2B1D14; --card:#3E2C1C; --ink:#F3EAD8; --soft:#C9B797;
     --maroon:#C08A4B; --maroon2:#8A5E2B; --gold:#C08A4B; --gold2:#D9A86C; --line:#6B4E35; --cream:#F3EAD8;
-    --on-gold:#2B1D14;
+    --on-gold:#2B1D14; --yellow:#E9C46A;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;font-size:15px}
@@ -156,8 +156,8 @@
 .soc .soc-letter{font-family:"Playfair Display",serif;font-weight:700;font-size:1.05rem}
   .soc .nm{font-size:.66rem;font-weight:600}
   .socials button.soc{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-  h2.sec,h1.sec{font-size:1.3rem;color:var(--maroon);margin:26px 0 12px;text-align:center}
-  h2.sec .en,h1.sec .en{font-family:"Playfair Display",serif;font-size:.9rem;color:var(--gold);display:block;font-style:italic}
+  h2.sec,h1.sec{font-size:1.3rem;color:#2B1D14;margin:26px auto 12px;text-align:center;background:rgba(233,196,106,.55);background:color-mix(in srgb,var(--yellow) 55%,transparent);padding:2px 12px;border-radius:4px;width:fit-content}
+  h2.sec .en,h1.sec .en{font-family:"Playfair Display",serif;font-size:.9rem;color:#2B1D14;display:block;font-style:italic}
   .seointro{max-width:660px;margin:16px auto 2px;padding:0 20px;text-align:center;font-size:.92rem;line-height:1.75;color:var(--soft)}
   /* ---- home: collection cards (the paths) ---- */
   .paths{display:grid;gap:12px;margin-top:18px}
@@ -202,7 +202,7 @@
   @media(max-width:640px){.poempage .imgwrap{height:230px}}
   .poempage .imgwrap img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
   .poempage .inner{padding:20px 24px 22px}
-  .poempage h3,.poempage h1{font-size:1.32rem;color:var(--maroon);text-align:center}
+  .poempage h3,.poempage h1{font-size:1.32rem;color:#2B1D14;text-align:center;background:rgba(233,196,106,.55);background:color-mix(in srgb,var(--yellow) 55%,transparent);padding:2px 12px;border-radius:4px;width:fit-content;margin-left:auto;margin-right:auto}
   .poempage .count{text-align:center;color:var(--gold);font-weight:600;font-size:.86rem;margin-top:2px}
   .poempage .body{white-space:pre-wrap;font-size:1rem;line-height:1.95;margin-top:14px}
   .poempage .sign{text-align:right;color:var(--maroon);font-weight:700;margin-top:12px}
