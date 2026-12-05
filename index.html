@@ -33,7 +33,7 @@
 <style>
   :root{
     --paper:#2B1D14; --card:#3E2C1C; --ink:#F3EAD8; --soft:#C9B797;
-    --maroon:#C08A4B; --maroon2:#8A5E2B; --gold:#C08A4B; --gold2:#D9A86C; --line:#6B4E35; --cream:#F3EAD8;
+    --maroon:#C08A4B; --maroon2:#8A5E2B; --gold:#C08A4B; --gold2:#D9A86C; --yellow:#E9C46A; --line:#6B4E35; --cream:#F3EAD8;
     --on-gold:#2B1D14;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -163,7 +163,7 @@
 .soc .soc-letter{font-family:"Playfair Display",serif;font-weight:700;font-size:1.05rem}
   .soc .nm{font-size:.66rem;font-weight:600}
   .socials button.soc{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-  h2.sec,h1.sec{font-size:1.3rem;color:var(--maroon);margin:26px 0 12px;text-align:center}
+  h2.sec,h1.sec{font-size:1.3rem;color:var(--yellow);margin:26px 0 12px;text-align:center}
   h2.sec .en,h1.sec .en{font-family:"Playfair Display",serif;font-size:.9rem;color:var(--gold);display:block;font-style:italic}
   .seointro{max-width:660px;margin:16px auto 2px;padding:0 20px;text-align:center;font-size:.92rem;line-height:1.75;color:var(--soft)}
   /* ---- home: collection cards (the paths) ---- */
@@ -263,11 +263,11 @@
 .qa-card p{margin:0;line-height:1.8;font-size:.97rem}
 .qa-card a{color:var(--gold2);font-weight:700}
 .allpoems-note{color:var(--soft);font-size:.92rem;margin:0 0 10px}
-.allpoems-sub{color:var(--gold);font-size:1rem;margin:18px 0 4px}
-.poem-list{list-style:none;padding:0;margin:0}
-.poem-list li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.allpoems-sub{color:var(--yellow);font-size:1rem;margin:18px 0 4px}
+.poem-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.poem-list li{padding:5px 0;border-bottom:1px solid var(--line);line-height:1.45}
 .poem-list a{color:var(--maroon);font-weight:700;text-decoration:none}
-.poem-list span{color:var(--soft);font-size:.92rem}
+.poem-list span{color:var(--soft);font-size:.85rem}
 .ai-sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;display:none}
 .ai-sheet.open{display:block}
 .ai-scrim{position:absolute;inset:0;background:rgba(45,45,45,.45)}
