@@ -1012,8 +1012,8 @@ $('aiGo').onclick = async () => {
 .cookie-ok{flex:0 0 auto;background:#c9a227;color:#221a04;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
 </style>
 <div class="cookie-bar" id="cookieBar" hidden>
-  <span>ಈ website cookies ಬಳಸುತ್ತದೆ — ಉತ್ತಮ ಅನುಭವಕ್ಕಾಗಿ. <a href="privacy.html">Privacy Policy</a></span>
-  <button class="cookie-ok" id="cookieOk" type="button">ಒಪ್ಪುತ್ತೇನೆ</button>
+  <span>This site uses necessary cookies.</span>
+  <button class="cookie-ok" id="cookieOk" type="button">OK</button>
 </div>
 <script>
 (function(){try{if(localStorage.getItem('avigyaniCookieOk'))return;}catch(e){}var b=document.getElementById('cookieBar');if(!b)return;b.hidden=false;document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('avigyaniCookieOk','1');}catch(e){}b.hidden=true;};})();
