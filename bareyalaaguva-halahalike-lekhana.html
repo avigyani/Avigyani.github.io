@@ -743,38 +743,6 @@ if (copyUpi) copyUpi.onclick = async () => {
 };
 if ($('toAwards')) $('toAwards').onclick = () => location.href = 'awards.html';
 
-/* ---------- share: site link (footer) + this poem (poem page) ---------- */
-function shareTarget(scope){
-  if (scope === 'poem') {
-    const col = DATA.collections[curCol];
-    return { url: 'https://avigyani.com/' + slideFile(curCol, curSlide), text: col.title + ' — ಅವಿಜ್ಞಾನಿ' };
-  }
-  return { url: 'https://avigyani.com/', text: 'ಫಕೀರನ ಜೋಳಿಗೆ — ಅವಿಜ್ಞಾನಿಯವರ ಕವನಗಳು' };
-}
-document.querySelectorAll('[data-share]').forEach(b => {
-  b.onclick = () => {
-    const t = shareTarget(b.dataset.scope);
-    const u = encodeURIComponent(t.url), x = encodeURIComponent(t.text);
-    const full = encodeURIComponent(t.text + '\n' + t.url);
-    const k = b.dataset.share;
-    if (k === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
-    else if (k === 'x') window.open('https://twitter.com/intent/tweet?text=' + x + '&url=' + u, '_blank');
-    else if (k === 'tg') window.open('https://t.me/share/url?url=' + u + '&text=' + x, '_blank');
-    else if (k === 'wa') window.open('https://wa.me/?text=' + full, '_blank');
-    else if (k === 'mail') location.href = 'mailto:?subject=' + x + '&body=' + full;
-    else if (k === 'ig') {
-      if (navigator.share) { navigator.share({ title: t.text, text: t.text, url: t.url }).catch(() => {}); }
-      else if (navigator.clipboard) {
-        navigator.clipboard.writeText(t.url);
-        const nm = b.querySelector('.nm'), old = nm.textContent;
-        nm.textContent = 'ಕಾಪಿ ಆಯಿತು ✓';
-        setTimeout(() => { nm.textContent = old; }, 1600);
-      }
-    }
-  };
-});
-
-
 /* ---------- AI assistant + translator (Gemini via the KAIMDV proxy) ---------- */
 const AI_API = 'https://kaimdv-api.vercel.app/api/gemini';
 const AI_FIXED = '"ಅವಿಜ್ಞಾನಿ" ಕನ್ನಡದ  ಅಪರೂಪದ ಕವಿ,ಯಾರಿಗೂ ಕಾಣದ,ಕಾಣಲೂ ಇಷ್ಟಪಡದ ಒಂದು ಜಿನ್ನ್,ಅವರ ಪುಸ್ತಕ ಅನಾಮಧೇಯ ಗೀರುಗಳು "ಈ ಹೊತ್ತಿಗೆ ಕಾವ್ಯ ಪ್ರಶಸ್ತಿ" ಪಡೆದು ಪ್ರಕಟವಾಗಿದೆ,ಮಂಗಳೂರಿನ TRF "ಯುವಕವಿ" ಸೇರಿದಂತೆ ನಾಡಿನ ಪ್ರಮುಖ ಪತ್ರಿಕೆಗಳಾದ ವಾರ್ತಾಭಾರತಿ,ವಿಜಯ ಕರ್ನಾಟಕ,ಪ್ರಜಾವಾಣಿಯ ವಿಶೇಷಾಂಕದಲ್ಲಿ ಕವನ ಪ್ರಕಟವಾಗಿದೆ,ಕಥೆ ಕವನಗಳಿಗೆ ಹಲವು ಬಹುಮಾನಗಳು ಸಂದಿವೆ,ಊರಿನಲ್ಲೇ ಕೂಲಿ ಕೆಲಸ ಮಾಡುವ ಅವರು ಈಗಲೂ ಜಗತ್ತಿಗೆ ನಿಗೂಢವಾಗಿ ಬದುಕಲು ಇಷ್ಟ ಪಡುತ್ತಾರೆ';
@@ -889,16 +857,15 @@ function draw(title,text,teaser){
   cx.fillStyle='#f3ead3';cx.font='500 44px "Noto Serif Kannada",serif';
   var y0=PAD+70+tl.length*66+40;
   lines.forEach(function(l,i){cx.fillText(l,W/2,y0+i*LH);});
+  cx.save();cx.translate(W/2,H/2);cx.rotate(-18*Math.PI/180);cx.globalAlpha=0.18;cx.fillStyle='#c9a227';cx.font='700 90px "Noto Serif Kannada",serif';cx.textBaseline='middle';cx.fillText('avigyani.com',0,0);cx.restore();
   cx.fillStyle='#c9a227';cx.font='600 38px "Noto Serif Kannada",serif';
   cx.fillText('— ಅವಿಜ್ಞಾನಿ',W/2,H-105);
-  cx.fillStyle='#b3ac93';cx.font='400 32px "Noto Serif Kannada",serif';
-  cx.fillText('avigyani.com',W/2,H-55);
   cv.toBlob(function(blob){
     if(!blob)return;
     var file=new File([blob],'avigyani.png',{type:'image/png'});
     function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='avigyani.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);}
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file]}).catch(function(e){if(!e||e.name!=='AbortError')dl();});
+      navigator.share({files:[file],title:title,url:location.href}).catch(function(e){if(!e||e.name!=='AbortError')dl();});
     }else dl();
   },'image/png');
 }
