@@ -870,5 +870,19 @@ $('aiGo').onclick = async () => {
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cookie consent (2026-12-05) -->
+<style>
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#0c1830;border-top:1px solid rgba(201,162,39,.6);color:#f3ead3;font-size:.9rem;line-height:1.5}
+.cookie-bar[hidden]{display:none}
+.cookie-bar a{color:#e3c565}
+.cookie-ok{flex:0 0 auto;background:#c9a227;color:#221a04;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+</style>
+<div class="cookie-bar" id="cookieBar" hidden>
+  <span>ಈ website cookies ಬಳಸುತ್ತದೆ — ಉತ್ತಮ ಅನುಭವಕ್ಕಾಗಿ. <a href="privacy.html">Privacy Policy</a></span>
+  <button class="cookie-ok" id="cookieOk" type="button">ಒಪ್ಪುತ್ತೇನೆ</button>
+</div>
+<script>
+(function(){try{if(localStorage.getItem('avigyaniCookieOk'))return;}catch(e){}var b=document.getElementById('cookieBar');if(!b)return;b.hidden=false;document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('avigyaniCookieOk','1');}catch(e){}b.hidden=true;};})();
+</script>
 </body>
 </html>

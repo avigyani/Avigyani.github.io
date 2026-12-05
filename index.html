@@ -426,34 +426,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
 .intro-tr{transform:translateX(60px);transition-delay:.12s}
 .intro-text.show .intro-tl,.intro-text.show .intro-tr{opacity:1;transform:translateX(0)}
 </style>
-<div id="introOv" class="intro-ov">
-  <div class="intro-text" id="introText"><span class="intro-tl">ಅವಿಜ್ಞಾನಿಯ</span><span class="intro-tr">ಲೋಕಕ್ಕೆ ಸ್ವಾಗತ</span></div>
-</div>
-<script>
-(function(){
-  var ov=document.getElementById('introOv'); if(!ov) return;
-  function kill(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }
-  var p=location.pathname.replace(/\/+$/,'');
-  if(!(p===''||p==='/index.html'||p.slice(-11)==='/index.html')){ kill(); return; }
-  try{ if(sessionStorage.getItem('avigyaniIntroSeen')){ kill(); return; } }catch(e){}
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ kill(); return; }
-  var done=false;
-  /* Text-only intro (2026-11-24, his word: video out, 3 sec text):
-     the welcome text on a dark royal background, 3 seconds, then
-     auto-enter. No video, no voice, no tap — once per session. */
-  function finish(){
-    if(done) return; done=true;
-    try{ sessionStorage.setItem('avigyaniIntroSeen','1'); }catch(e){}
-    ov.classList.add('fade');
-    setTimeout(kill,650);
-  }
-  var txt=document.getElementById('introText');
-  setTimeout(function(){ txt.classList.add('show'); },150);
-  setTimeout(finish,3000);
-  setTimeout(function(){ if(!done) finish(); },6000);
-})();
-</script>
-<!-- INTRO-END -->
 <header>
   <div class="bar">
     <a class="brand" href="#" data-goto="poems">ಅವಿಜ್ಞಾನಿ</a>
@@ -492,6 +464,7 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <button data-view="photos">ಚೆಹರೆಗಳು</button>
       <button data-view="awards">ಕಡಿದು ಗುಡ್ಡೆ ಹಾಕಿದ್ದು</button>
       <button data-view="book">ಅಚ್ಚಾಗಿದ್ದು</button>
+      <button data-view="library">ಗ್ರಂಥಾಲಯ</button>
       <button data-view="others">ಇತರರ ಕೆಲಸಗಳು</button>
     </nav>
     <div class="p-follow">
@@ -513,6 +486,7 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <a class="topnav-link" href="ebook.html">ಇ-ಪುಸ್ತಕ</a>
       <a class="topnav-link" href="lekhanegalu.html">ಲೇಖನಗಳು</a>
       <a class="topnav-link" href="stories.html">ಕಥೆಗಳು</a>
+      <a class="topnav-link" href="library.html">ಗ್ರಂಥಾಲಯ</a>
       <a class="topnav-link" href="english.html">English</a>
     </nav>
     <div class="hero">
@@ -640,12 +614,14 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
         <input type="hidden" name="_subject" value="ಹೊಸ ಸಲಹೆ — Avigyani Site">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://avigyani.com/">
+        <input type="text" name="_honeypot" style="display:none">
         <input type="text" name="Name" placeholder="ನಿಮ್ಮ ಹೆಸರು · Your name" required>
         <input type="tel" name="Phone" placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ · Mobile number" required>
         <input type="email" name="Email" placeholder="ಇಮೇಲ್ · Email" required>
         <textarea name="Suggestion" rows="4" placeholder="ನಿಮ್ಮ ಸಲಹೆ · Your suggestion" required></textarea>
         <button type="submit" class="suggest-btn">ಕಳುಹಿಸಿ · Send</button>
       </form>
+    </div>
     </div>
   </section>
 </main>
@@ -909,7 +885,7 @@ try{
   var _sc=$('scrim');if(_sc)_sc.addEventListener('click',function(){panel.classList.remove('open');});
 }catch(e){}
 function showView(name){
-  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', english:'english.html'};
+  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', library:'library.html', english:'english.html'};
   if (M[name]) location.href = M[name];
 }
 document.querySelectorAll('#menuNav button').forEach(b =>
@@ -1172,7 +1148,7 @@ document.querySelectorAll('[data-share]').forEach(b => {
 (function(){
   const id = decodeURIComponent(location.hash.replace('#', ''));
   if (!id) return;
-  const VM = {about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', english:'english.html'};
+  const VM = {about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', library:'library.html', english:'english.html'};
   if (VM[id]) { location.replace(VM[id]); return; }
   const i = DATA.collections.findIndex(c => c.id === id);
   if (i >= 0) location.replace(slideFile(i, 0));
@@ -1243,5 +1219,19 @@ $('aiGo').onclick = async () => {
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cookie consent (2026-12-05) -->
+<style>
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#0c1830;border-top:1px solid rgba(201,162,39,.6);color:#f3ead3;font-size:.9rem;line-height:1.5}
+.cookie-bar[hidden]{display:none}
+.cookie-bar a{color:#e3c565}
+.cookie-ok{flex:0 0 auto;background:#c9a227;color:#221a04;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+</style>
+<div class="cookie-bar" id="cookieBar" hidden>
+  <span>ಈ website cookies ಬಳಸುತ್ತದೆ — ಉತ್ತಮ ಅನುಭವಕ್ಕಾಗಿ. <a href="privacy.html">Privacy Policy</a></span>
+  <button class="cookie-ok" id="cookieOk" type="button">ಒಪ್ಪುತ್ತೇನೆ</button>
+</div>
+<script>
+(function(){try{if(localStorage.getItem('avigyaniCookieOk'))return;}catch(e){}var b=document.getElementById('cookieBar');if(!b)return;b.hidden=false;document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('avigyaniCookieOk','1');}catch(e){}b.hidden=true;};})();
+</script>
 </body>
 </html>
