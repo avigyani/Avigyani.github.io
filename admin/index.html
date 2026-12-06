@@ -43,7 +43,7 @@
 <body>
 <div class="wrap">
   <h1>Admin · ಕವನ ಪ್ರಕಟಿಸಿ</h1>
-  <p class="sub">ಇಲ್ಲಿಂದ ನೇರವಾಗಿ ಕವನ post ಮಾಡಬಹುದು — HTML ಬೇಡ, GitHub app ಬೇಡ. ಶೀರ್ಷಿಕೆ + ಕವನ ಬರೆದು Publish ಒತ್ತಿದರೆ, ಕವನ + sitemap ಎರಡೂ GitHub ಗೆ ಹೋಗಿ 1–2 ನಿಮಿಷದಲ್ಲಿ live ಆಗುತ್ತೆ.</p>
+  <p class="sub">ಇಲ್ಲಿಂದ ನೇರವಾಗಿ ಕವನ post ಮಾಡಬಹುದು — HTML ಬೇಡ, GitHub app ಬೇಡ. ಶೀರ್ಷಿಕೆ + ಕವನ ಬರೆದು Publish ಒತ್ತಿದರೆ, ಕವನ + sitemap + search + homepage ಪಟ್ಟಿ — ಎಲ್ಲವೂ GitHub ಗೆ ಹೋಗಿ 1–2 ನಿಮಿಷದಲ್ಲಿ live ಆಗುತ್ತೆ.</p>
 
   <div class="card">
     <h2 style="font-size:1.1rem;margin:0">GitHub Token <span id="tokenState" class="pill no">ಸೇವ್ ಆಗಿಲ್ಲ</span></h2>
@@ -95,9 +95,9 @@
       <li>Photo ಆರಿಸಿದ್ದರೆ, ಮೊದಲು ಅದನ್ನು <code>Assets/newpoem-<span class="n">39</span>.jpg</code> ಆಗಿ GitHub ಗೆ upload ಮಾಡುತ್ತೆ (1200px ಗೆ resize ಮಾಡಿ, ಚಿಕ್ಕದಾಗಿ).</li>
       <li>ನಂತರ live site ಇಂದ poem-1.html template ತೆಗೆದುಕೊಂಡು, ನಿನ್ನ ಕವನದಿಂದ ಹೊಸ poem-<span class="n">39</span>.html ಮಾಡುತ್ತೆ (photo ಇಲ್ಲದಿದ್ದರೆ site ನ ಸಾಮಾನ್ಯ photo ಬರುತ್ತೆ).</li>
       <li>ನಂತರ sitemap.xml ನಲ್ಲಿ ಹೊಸ ಕವನದ link ಸೇರಿಸುತ್ತೆ.</li>
+      <li>ನಂತರ site search index ಮತ್ತು ಮುಖಪುಟದ "ಎಲ್ಲಾ ಕವನಗಳು" ಪಟ್ಟಿಗೂ ಈ ಕವನ ಸೇರಿಸುತ್ತೆ — ಹಾಗಾಗಿ search ನಲ್ಲಿ ಸಿಗುತ್ತೆ, homepage ನಲ್ಲೂ ಕಾಣುತ್ತೆ.</li>
       <li>ಎಲ್ಲಾ files ನೇರವಾಗಿ GitHub repo ಗೆ ಹೋಗುತ್ತೆ (ನಿನ್ನ token ಬಳಸಿ). 1–2 ನಿಮಿಷದಲ್ಲಿ <code>avigyani.com/poem-<span class="n">39</span>.html</code> live ಆಗುತ್ತೆ.</li>
     </ol>
-    <p class="small">ಗಮನಿಸಿ: site ನ search ಮತ್ತು ಮುಖಪುಟದ "ಎಲ್ಲಾ ಕವನಗಳು" ಪಟ್ಟಿಗೆ ಈ ಕವನ ಸೇರಲು ಇನ್ನೊಂದು ಸಣ್ಣ update ಬೇಕು — ಅದನ್ನು Kmd ಮಾಡಿಕೊಡುತ್ತಾನೆ. ಕವನ live ಆಗಲು ಮೇಲಿನದು ಸಾಕು.</p>
   </div>
 </div>
 
@@ -222,7 +222,7 @@ $('publish').addEventListener('click', async () => {
     let imgRel = 'Assets/og-share.jpg';
     let imgAbs = 'https://avigyani.com/Assets/og-share.jpg';
     if(pickedPhoto){
-      setStatus('1/5 · Photo upload ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+      setStatus('1/7 · Photo upload ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
       const imgB64 = await resizePhoto(pickedPhoto);
       const imgPath = 'Assets/newpoem-' + num + '.jpg';
       const imgPut = await gh(imgPath, 'PUT', {
@@ -237,7 +237,7 @@ $('publish').addEventListener('click', async () => {
       imgAbs = 'https://avigyani.com/' + imgPath;
     }
 
-    setStatus('2/5 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    setStatus('2/7 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
     const res = await fetch('/poem-1.html', {cache:'no-store'});
     if(!res.ok) throw new Error('template ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
     let tpl = await res.text();
@@ -276,7 +276,7 @@ $('publish').addEventListener('click', async () => {
       }catch(e){ return m; }
     });
 
-    setStatus('3/5 · GitHub ಗೆ ' + fname + ' ಕಳಿಸುತ್ತಿದ್ದೇನೆ…', 'info');
+    setStatus('3/7 · GitHub ಗೆ ' + fname + ' ಕಳಿಸುತ್ತಿದ್ದೇನೆ…', 'info');
     // check if the file already exists (to avoid overwriting silently)
     const exists = await gh(fname, 'GET', null, token);
     if(exists.ok){
@@ -291,7 +291,7 @@ $('publish').addEventListener('click', async () => {
       throw new Error('GitHub error ' + put.status + ': ' + ((put.data && put.data.message) || 'upload ಆಗಲಿಲ್ಲ'));
     }
 
-    setStatus('4/5 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    setStatus('4/7 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
     const smGet = await gh('sitemap.xml', 'GET', null, token);
     if(!smGet.ok) throw new Error('sitemap ಓದಲು ಆಗಲಿಲ್ಲ (' + smGet.status + ')');
     const smText = new TextDecoder().decode(Uint8Array.from(atob(smGet.data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
@@ -313,7 +313,62 @@ $('publish').addEventListener('click', async () => {
       }
     }
 
-    setStatus('5/5 · ಮುಗಿತು! ಕವನ live ಆಗುತ್ತಿದೆ.', 'ok');
+    // Search index: add this poem so the site search finds it.
+    // Snippet = first 2 lines of the poem (skip the title line if the body starts with it).
+    const blines = body.split('\n').map(l=>l.trim()).filter(l=>l);
+    const sLines = (blines[0] === title) ? blines.slice(1,3) : blines.slice(0,2);
+    setStatus('5/7 · Search index update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const siGet = await gh('Assets/search-index.json', 'GET', null, token);
+    if(!siGet.ok) throw new Error('search index ಓದಲು ಆಗಲಿಲ್ಲ (' + siGet.status + ')');
+    const siText = new TextDecoder().decode(Uint8Array.from(atob(siGet.data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
+    let si;
+    try{ si = JSON.parse(siText); }catch(e){ throw new Error('search index format ಅರ್ಥವಾಗಲಿಲ್ಲ'); }
+    if(!si.some(e => e.u === fname)){
+      const entry = {t: title, u: fname, y: 'ಕವನ', s: sLines.join(' / ')};
+      const prevIdx = si.findIndex(e => e.u === 'poem-' + (num-1) + '.html');
+      if(prevIdx !== -1) si.splice(prevIdx+1, 0, entry);
+      else {
+        let lastPoem = -1;
+        si.forEach((e,i)=>{ if(/^poem-\d+\.html$/.test(e.u||'')) lastPoem = i; });
+        if(lastPoem !== -1) si.splice(lastPoem+1, 0, entry);
+        else si.push(entry);
+      }
+      const siPut = await gh('Assets/search-index.json', 'PUT', {
+        message: 'Admin: add ' + fname + ' to search index',
+        content: b64utf8(JSON.stringify(si)),
+        sha: siGet.data.sha,
+        branch: 'main'
+      }, token);
+      if(!siPut.ok){
+        throw new Error('ಕವನ ಹೋಯ್ತು, ಆದರೆ search index update ಆಗಲಿಲ್ಲ (' + siPut.status + '). ಕವನ live ಆಗುತ್ತೆ, search ನ್ನು ನಂತರ ಸರಿಪಡಿಸಬಹುದು.');
+      }
+    }
+
+    // Homepage All Poems list: add this poem so it shows on the home page.
+    setStatus('6/7 · Homepage All Poems list update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const hpGet = await gh('index.html', 'GET', null, token);
+    if(!hpGet.ok) throw new Error('homepage ಓದಲು ಆಗಲಿಲ್ಲ (' + hpGet.status + ')');
+    const hpText = new TextDecoder().decode(Uint8Array.from(atob(hpGet.data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
+    if(!hpText.includes('<li><a href="' + fname + '">')){
+      const li = '    <li><a href="' + fname + '">' + esc(title) + '</a> <span>— ' + esc(sLines.join(' ')) + '</span></li>\n';
+      const re = /<li><a href="poem-\d+\.html">.*?<\/li>/g;
+      let m, last = null;
+      while((m = re.exec(hpText)) !== null){ last = m; }
+      if(!last) throw new Error('homepage ನಲ್ಲಿ ಕವನಗಳ ಪಟ್ಟಿ ಸಿಗಲಿಲ್ಲ — homepage ನ್ನು ನಂತರ ಸರಿಪಡಿಸಬಹುದು.');
+      const liEnd = last.index + last[0].length;
+      const hp2 = hpText.slice(0, liEnd) + '\n' + li + hpText.slice(liEnd);
+      const hpPut = await gh('index.html', 'PUT', {
+        message: 'Admin: add ' + fname + ' to homepage All Poems',
+        content: b64utf8(hp2),
+        sha: hpGet.data.sha,
+        branch: 'main'
+      }, token);
+      if(!hpPut.ok){
+        throw new Error('ಕವನ ಹೋಯ್ತು, ಆದರೆ homepage update ಆಗಲಿಲ್ಲ (' + hpPut.status + '). ಕವನ live ಆಗುತ್ತೆ, homepage ನ್ನು ನಂತರ ಸರಿಪಡಿಸಬಹುದು.');
+      }
+    }
+
+    setStatus('7/7 · ಮುಗಿತು! ಕವನ live ಆಗುತ್ತಿದೆ.', 'ok');
     $('liveLink').innerHTML = 'ಕವನದ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
   }catch(err){
     setStatus('ತೊಂದರೆ: ' + err.message, 'err');
