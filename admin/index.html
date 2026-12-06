@@ -80,6 +80,9 @@
     <textarea id="body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ stanza"></textarea>
     <label>ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ (brief) <span class="hint">— 2–3 ಸಾಲು, ಕವನದೊಳಗಿನ ವಿಷಯದಿಂದ ಮಾತ್ರ</span></label>
     <textarea id="brief" class="brief" placeholder="ಈ ಕವನ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು 2–3 ಸಾಲಿನಲ್ಲಿ"></textarea>
+    <label>Photo <span class="hint">(ಬೇಕಿದ್ದರೆ ಮಾತ್ರ — ಇಲ್ಲದಿದ್ದರೆ site ನ ಸಾಮಾನ್ಯ photo ಬರುತ್ತೆ)</span></label>
+    <input id="photo" type="file" accept="image/*">
+    <div id="photoPreview" style="margin-top:10px"></div>
     <div style="height:14px"></div>
     <button id="publish">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
     <div id="status"></div>
@@ -89,9 +92,10 @@
   <div class="card">
     <h2 style="font-size:1.1rem;margin:0 0 6px">ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತೆ?</h2>
     <ol class="steps">
-      <li>Publish ಒತ್ತಿದರೆ, ಈ page ಮೊದಲು live site ಇಂದ poem-1.html template ತೆಗೆದುಕೊಂಡು, ನಿನ್ನ ಕವನದಿಂದ ಹೊಸ poem-<span class="n">39</span>.html ಮಾಡುತ್ತೆ.</li>
+      <li>Photo ಆರಿಸಿದ್ದರೆ, ಮೊದಲು ಅದನ್ನು <code>Assets/newpoem-<span class="n">39</span>.jpg</code> ಆಗಿ GitHub ಗೆ upload ಮಾಡುತ್ತೆ (1200px ಗೆ resize ಮಾಡಿ, ಚಿಕ್ಕದಾಗಿ).</li>
+      <li>ನಂತರ live site ಇಂದ poem-1.html template ತೆಗೆದುಕೊಂಡು, ನಿನ್ನ ಕವನದಿಂದ ಹೊಸ poem-<span class="n">39</span>.html ಮಾಡುತ್ತೆ (photo ಇಲ್ಲದಿದ್ದರೆ site ನ ಸಾಮಾನ್ಯ photo ಬರುತ್ತೆ).</li>
       <li>ನಂತರ sitemap.xml ನಲ್ಲಿ ಹೊಸ ಕವನದ link ಸೇರಿಸುತ್ತೆ.</li>
-      <li>ಎರಡೂ files ನೇರವಾಗಿ GitHub repo ಗೆ ಹೋಗುತ್ತೆ (ನಿನ್ನ token ಬಳಸಿ). 1–2 ನಿಮಿಷದಲ್ಲಿ <code>avigyani.com/poem-<span class="n">39</span>.html</code> live ಆಗುತ್ತೆ.</li>
+      <li>ಎಲ್ಲಾ files ನೇರವಾಗಿ GitHub repo ಗೆ ಹೋಗುತ್ತೆ (ನಿನ್ನ token ಬಳಸಿ). 1–2 ನಿಮಿಷದಲ್ಲಿ <code>avigyani.com/poem-<span class="n">39</span>.html</code> live ಆಗುತ್ತೆ.</li>
     </ol>
     <p class="small">ಗಮನಿಸಿ: site ನ search ಮತ್ತು ಮುಖಪುಟದ "ಎಲ್ಲಾ ಕವನಗಳು" ಪಟ್ಟಿಗೆ ಈ ಕವನ ಸೇರಲು ಇನ್ನೊಂದು ಸಣ್ಣ update ಬೇಕು — ಅದನ್ನು Kmd ಮಾಡಿಕೊಡುತ್ತಾನೆ. ಕವನ live ಆಗಲು ಮೇಲಿನದು ಸಾಕು.</p>
   </div>
@@ -127,6 +131,39 @@ function b64utf8(str){
   bytes.forEach(b => bin += String.fromCharCode(b));
   return btoa(bin);
 }
+// Resize a picked photo (max 1200px on the long side, JPEG 0.85) so the
+// upload stays small; returns a base64 JPEG string (no data: prefix).
+function resizePhoto(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const MAX = 1200;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if(w > MAX || h > MAX){
+        const s = Math.min(MAX / w, MAX / h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL('image/jpeg', 0.85);
+      resolve(dataUrl.split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('photo ಓದಲು ಆಗಲಿಲ್ಲ')); };
+    img.src = url;
+  });
+}
+let pickedPhoto = null;
+$('photo').addEventListener('change', () => {
+  const f = $('photo').files[0];
+  pickedPhoto = f || null;
+  const pv = $('photoPreview');
+  if(!f){ pv.innerHTML = ''; return; }
+  const url = URL.createObjectURL(f);
+  pv.innerHTML = '<img src="' + url + '" alt="photo preview" style="max-width:100%;border-radius:10px;border:1px solid var(--line)"><p class="small">ಆಯ್ಕೆಯಾದ photo: ' + f.name + '</p>';
+});
 async function gh(path, method, body, token){
   const res = await fetch(API + path, {
     method,
@@ -181,7 +218,26 @@ $('publish').addEventListener('click', async () => {
   btn.disabled = true;
   $('liveLink').textContent = '';
   try{
-    setStatus('1/4 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    // Photo: upload first (if picked), else use the site's default share image.
+    let imgRel = 'Assets/og-share.jpg';
+    let imgAbs = 'https://avigyani.com/Assets/og-share.jpg';
+    if(pickedPhoto){
+      setStatus('1/5 · Photo upload ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+      const imgB64 = await resizePhoto(pickedPhoto);
+      const imgPath = 'Assets/newpoem-' + num + '.jpg';
+      const imgPut = await gh(imgPath, 'PUT', {
+        message: 'Admin: photo for ' + fname,
+        content: imgB64,
+        branch: 'main'
+      }, token);
+      if(!imgPut.ok){
+        throw new Error('Photo upload ಆಗಲಿಲ್ಲ (' + imgPut.status + ': ' + ((imgPut.data && imgPut.data.message) || '') + '). Photo ಇಲ್ಲದೆ Publish ಮಾಡಬೇಕಿದ್ದರೆ photo ತೆಗೆದು ಮತ್ತೆ try ಮಾಡಿ.');
+      }
+      imgRel = imgPath;
+      imgAbs = 'https://avigyani.com/' + imgPath;
+    }
+
+    setStatus('2/5 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
     const res = await fetch('/poem-1.html', {cache:'no-store'});
     if(!res.ok) throw new Error('template ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
     let tpl = await res.text();
@@ -190,12 +246,15 @@ $('publish').addEventListener('click', async () => {
     tpl = tpl.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + escAttr(fullTitle) + '$2');
     tpl = tpl.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + escAttr(desc) + '$2');
     tpl = tpl.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + url + '$2');
+    tpl = tpl.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1' + imgAbs + '$2');
+    tpl = tpl.replace(/(<meta name="twitter:image" content=")[^"]*(")/, '$1' + imgAbs + '$2');
     tpl = tpl.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + escAttr(fullTitle) + '$2');
     tpl = tpl.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + escAttr(desc) + '$2');
     tpl = tpl.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + url + '$2');
     tpl = tpl.replace(/<h1 id="ppTitle">.*?<\/h1>/s, '<h1 id="ppTitle">' + esc(title) + '</h1>');
     tpl = tpl.replace(/(<p class="poem-brief"[^>]*>).*?(<\/p>)/s, '$1' + esc(brief) + '$2');
     tpl = tpl.replace(/(<div class="body" id="ppBody">).*?(<\/div>)/s, '$1' + esc(body) + '$2');
+    tpl = tpl.replace(/(<img id="ppImg" src=")[^"]*(" alt=")[^"]*(")/, '$1' + imgRel + '$2' + escAttr(title) + '$3');
     tpl = tpl.replace(/<script type="application\/ld\+json">(.*?)<\/script>/s, (m, raw) => {
       try{
         const ld = JSON.parse(raw);
@@ -203,6 +262,7 @@ $('publish').addEventListener('click', async () => {
         const cw = graph.find(e => e['@type'] === 'CreativeWork');
         if(cw){
           cw['name'] = title; cw['text'] = body; cw['url'] = url;
+          cw['image'] = imgAbs;
           cw['datePublished'] = today; cw['dateModified'] = today;
           if(theme){ cw['about'] = {'@type':'Thing','name':theme}; }
           else { delete cw['about']; }
@@ -216,7 +276,7 @@ $('publish').addEventListener('click', async () => {
       }catch(e){ return m; }
     });
 
-    setStatus('2/4 · GitHub ಗೆ ' + fname + ' ಕಳಿಸುತ್ತಿದ್ದೇನೆ…', 'info');
+    setStatus('3/5 · GitHub ಗೆ ' + fname + ' ಕಳಿಸುತ್ತಿದ್ದೇನೆ…', 'info');
     // check if the file already exists (to avoid overwriting silently)
     const exists = await gh(fname, 'GET', null, token);
     if(exists.ok){
@@ -231,7 +291,7 @@ $('publish').addEventListener('click', async () => {
       throw new Error('GitHub error ' + put.status + ': ' + ((put.data && put.data.message) || 'upload ಆಗಲಿಲ್ಲ'));
     }
 
-    setStatus('3/4 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    setStatus('4/5 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
     const smGet = await gh('sitemap.xml', 'GET', null, token);
     if(!smGet.ok) throw new Error('sitemap ಓದಲು ಆಗಲಿಲ್ಲ (' + smGet.status + ')');
     const smText = new TextDecoder().decode(Uint8Array.from(atob(smGet.data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
@@ -253,7 +313,7 @@ $('publish').addEventListener('click', async () => {
       }
     }
 
-    setStatus('4/4 · ಮುಗಿತು! ಕವನ live ಆಗುತ್ತಿದೆ.', 'ok');
+    setStatus('5/5 · ಮುಗಿತು! ಕವನ live ಆಗುತ್ತಿದೆ.', 'ok');
     $('liveLink').innerHTML = 'ಕವನದ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
   }catch(err){
     setStatus('ತೊಂದರೆ: ' + err.message, 'err');
