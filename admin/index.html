@@ -43,22 +43,19 @@
 <body>
 <div class="wrap">
   <h1>Admin · ಕವನ ಪ್ರಕಟಿಸಿ</h1>
-  <p class="sub">ಇಲ್ಲಿಂದ ನೇರವಾಗಿ ಕವನ post ಮಾಡಬಹುದು — HTML ಬೇಡ, GitHub app ಬೇಡ. ಶೀರ್ಷಿಕೆ + ಕವನ ಬರೆದು Publish ಒತ್ತಿದರೆ, ಕವನ + sitemap + search + homepage ಪಟ್ಟಿ — ಎಲ್ಲವೂ GitHub ಗೆ ಹೋಗಿ 1–2 ನಿಮಿಷದಲ್ಲಿ live ಆಗುತ್ತೆ.</p>
 
   <div class="card">
     <h2 style="font-size:1.1rem;margin:0">GitHub Token <span id="tokenState" class="pill no">ಸೇವ್ ಆಗಿಲ್ಲ</span></h2>
-    <p class="small">Publish ಮಾಡಲು GitHub ಗೆ ಒಂದು key (token) ಬೇಕು. ಇದು ನಿನ್ನ browser ನಲ್ಲಿ ಮಾತ್ರ save ಆಗುತ್ತೆ, ಬೇರೆ ಎಲ್ಲಿಗೂ ಹೋಗಲ್ಲ. ಒಮ್ಮೆ ಮಾತ್ರ ಕೊಡಬೇಕು.</p>
     <label>GitHub Personal Access Token</label>
     <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
     <div style="height:10px"></div>
     <button id="saveToken" class="small-btn">Token Save ಮಾಡಿ</button>
     <button id="clearToken" class="small-btn">Token ಅಳಿಸಿ</button>
-    <p class="small">Token ಹೇಗೆ ತೆಗೆಯುವುದು: GitHub app/website → ನಿನ್ನ photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → ಹೆಸರು "Avigyani admin" → Repository access: <b>Only select repositories → Avigyani.github.io</b> → Permissions: <b>Contents → Read and write</b> → Generate token → ಅದನ್ನು copy ಮಾಡಿ ಇಲ್ಲಿ paste ಮಾಡಿ. (Token ಒಮ್ಮೆ ಮಾತ್ರ ಕಾಣುತ್ತೆ — ಕಳೆದುಕೊಂಡರೆ ಹೊಸದಾಗಿ ಮಾಡಬೇಕು.)</p>
   </div>
 
   <div class="card">
-    <label>ಕವನದ ಸಂಖ್ಯೆ <span class="hint">(ಮುಂದಿನದು 39)</span></label>
-    <input id="num" type="number" value="39" min="1">
+    <label>ಕವನದ ಸಂಖ್ಯೆ</label>
+    <input id="num" type="number" value="40" min="1">
     <label>ಕವನದ ಶೀರ್ಷಿಕೆ</label>
     <input id="title" type="text" placeholder="ಉದಾ: ನಿನ್ನ ನೆನಪು">
     <div class="row">
@@ -76,28 +73,17 @@
         <input id="themeCustom" type="text" placeholder="ಉದಾ: ಮಳೆ">
       </div>
     </div>
-    <label>ಕವನ <span class="hint">(ಪ್ರತಿ ಸಾಲು ಹೊಸ line ನಲ್ಲಿ; stanza ಗೆ ಒಂದು ಖಾಲಿ ಸಾಲು ಬಿಡಿ)</span></label>
+    <label>ಕವನ</label>
     <textarea id="body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ stanza"></textarea>
-    <label>ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ (brief) <span class="hint">— 2–3 ಸಾಲು, ಕವನದೊಳಗಿನ ವಿಷಯದಿಂದ ಮಾತ್ರ</span></label>
+    <label>ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ (brief)</label>
     <textarea id="brief" class="brief" placeholder="ಈ ಕವನ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು 2–3 ಸಾಲಿನಲ್ಲಿ"></textarea>
-    <label>Photo <span class="hint">(ಬೇಕಿದ್ದರೆ ಮಾತ್ರ — ಇಲ್ಲದಿದ್ದರೆ site ನ ಸಾಮಾನ್ಯ photo ಬರುತ್ತೆ)</span></label>
+    <label>Photo</label>
     <input id="photo" type="file" accept="image/*">
     <div id="photoPreview" style="margin-top:10px"></div>
     <div style="height:14px"></div>
     <button id="publish">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
     <div id="status"></div>
     <p id="liveLink" class="small"></p>
-  </div>
-
-  <div class="card">
-    <h2 style="font-size:1.1rem;margin:0 0 6px">ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತೆ?</h2>
-    <ol class="steps">
-      <li>Photo ಆರಿಸಿದ್ದರೆ, ಮೊದಲು ಅದನ್ನು <code>Assets/newpoem-<span class="n">39</span>.jpg</code> ಆಗಿ GitHub ಗೆ upload ಮಾಡುತ್ತೆ (1200px ಗೆ resize ಮಾಡಿ, ಚಿಕ್ಕದಾಗಿ).</li>
-      <li>ನಂತರ live site ಇಂದ poem-1.html template ತೆಗೆದುಕೊಂಡು, ನಿನ್ನ ಕವನದಿಂದ ಹೊಸ poem-<span class="n">39</span>.html ಮಾಡುತ್ತೆ (photo ಇಲ್ಲದಿದ್ದರೆ site ನ ಸಾಮಾನ್ಯ photo ಬರುತ್ತೆ).</li>
-      <li>ನಂತರ sitemap.xml ನಲ್ಲಿ ಹೊಸ ಕವನದ link ಸೇರಿಸುತ್ತೆ.</li>
-      <li>ನಂತರ site search index ಮತ್ತು ಮುಖಪುಟದ "ಎಲ್ಲಾ ಕವನಗಳು" ಪಟ್ಟಿಗೂ ಈ ಕವನ ಸೇರಿಸುತ್ತೆ — ಹಾಗಾಗಿ search ನಲ್ಲಿ ಸಿಗುತ್ತೆ, homepage ನಲ್ಲೂ ಕಾಣುತ್ತೆ.</li>
-      <li>ಎಲ್ಲಾ files ನೇರವಾಗಿ GitHub repo ಗೆ ಹೋಗುತ್ತೆ (ನಿನ್ನ token ಬಳಸಿ). 1–2 ನಿಮಿಷದಲ್ಲಿ <code>avigyani.com/poem-<span class="n">39</span>.html</code> live ಆಗುತ್ತೆ.</li>
-    </ol>
   </div>
 </div>
 
