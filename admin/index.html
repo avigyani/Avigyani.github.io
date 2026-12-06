@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin · ಕವನ ಪ್ರಕಟಿಸಿ — ಅವಿಜ್ಞಾನಿ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&family=Noto+Serif+Kannada:wght@700&display=swap" rel="stylesheet">
+<title>Admin — ಅವಿಜ್ಞಾನಿ</title>
 <style>
   :root{--bg:#F3EAD8;--card:#FFFDF7;--ink:#2B1D14;--soft:#6B5B4C;--line:#E3D6BF;--accent:#C08A4B;--accent-d:#9A6B32;--ok:#2E7D32;--err:#B3261E}
   *{box-sizing:border-box}
@@ -38,11 +39,23 @@
   .pill.ok{background:#E6F2E6;color:var(--ok)}
   .pill.no{background:#FBE9E7;color:var(--err)}
   a{color:var(--accent-d)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab-btn{width:auto;flex:1;padding:10px 6px;font-size:.95rem;background:#EFE6D2;color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pane{display:none}
+.pane.active{display:block}
+.pub-btn{background:var(--accent);color:#fff}
+.pub-btn:active{background:var(--accent-d)}
+.pub-btn:disabled{background:#B9A98F;cursor:not-allowed}
+.tstatus{margin-top:12px;font-size:.95rem;white-space:pre-line}
+.tstatus.err{color:var(--err)}
+.tstatus.ok{color:var(--ok)}
+.tstatus.info{color:var(--soft)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Admin · ಕವನ ಪ್ರಕಟಿಸಿ</h1>
+  <h1>Admin</h1>
 
   <div class="card">
     <h2 style="font-size:1.1rem;margin:0">GitHub Token <span id="tokenState" class="pill no">ಸೇವ್ ಆಗಿಲ್ಲ</span></h2>
@@ -53,6 +66,15 @@
     <button id="clearToken" class="small-btn">Token ಅಳಿಸಿ</button>
   </div>
 
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="poem">ಕವನ</button>
+    <button class="tab-btn" data-tab="letter">ಪ್ರೇಮಪತ್ರ</button>
+    <button class="tab-btn" data-tab="quote">ಕೋಟ್ ಚಿತ್ರ</button>
+    <button class="tab-btn" data-tab="story">ಕಥೆ</button>
+    <button class="tab-btn" data-tab="essay">ಲೇಖನ</button>
+  </div>
+
+  <div id="pane-poem" class="pane active">
   <div class="card">
     <label>ಕವನದ ಸಂಖ್ಯೆ</label>
     <input id="num" type="number" value="40" min="1">
@@ -84,6 +106,72 @@
     <button id="publish">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
     <div id="status"></div>
     <p id="liveLink" class="small"></p>
+  </div>
+  </div>
+
+  <div id="pane-letter" class="pane">
+  <div class="card">
+    <label>ಪ್ರೇಮಪತ್ರದ ಸಂಖ್ಯೆ</label>
+    <input id="lt-num" type="number" value="9" min="1">
+    <label>ಶೀರ್ಷಿಕೆ</label>
+    <input id="lt-title" type="text" placeholder="ಉದಾ: ನಿನ್ನ ನೆನಪು ಬಂದಾಗ">
+    <label>Theme ಪದ (ಬೇಕಿಲ್ಲ)</label>
+    <input id="lt-theme" type="text" placeholder="ಉದಾ: ನೆನಪು">
+    <label>ಪ್ರೇಮಪತ್ರ</label>
+    <textarea id="lt-body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ stanza"></textarea>
+    <label>ಯಾವಾಗ ಕಳುಹಿಸಬೇಕು</label>
+    <input id="lt-when" type="text" placeholder="ಉದಾ: ಒಂಟಿಯಾಗಿ ನೆನಪು ಕಾಡಿದಾಗ ಕಳುಹಿಸಲು">
+    <div style="height:14px"></div>
+    <button id="lt-publish" class="pub-btn">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
+    <div id="lt-status" class="tstatus"></div>
+    <p id="lt-liveLink" class="small"></p>
+  </div>
+  </div>
+
+  <div id="pane-quote" class="pane">
+  <div class="card">
+    <label>ಕೋಟ್</label>
+    <textarea id="qt-quote" placeholder="ಕೋಟಿನ ಸಾಲುಗಳನ್ನು ಬರೆಯಿರಿ"></textarea>
+    <label>Photo (ಬೇಕಿಲ್ಲ)</label>
+    <input id="qt-photo" type="file" accept="image/*">
+    <div id="qt-photoPreview" style="margin-top:10px"></div>
+    <div style="height:14px"></div>
+    <button id="qt-publish" class="pub-btn">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
+    <div id="qt-status" class="tstatus"></div>
+    <p id="qt-liveLink" class="small"></p>
+  </div>
+  </div>
+
+  <div id="pane-story" class="pane">
+  <div class="card">
+    <label>ಕಥೆಯ ಶೀರ್ಷಿಕೆ</label>
+    <input id="st-title" type="text" placeholder="ಉದಾ: ಹೊಸ ಕಥೆ">
+    <label>Slug (a-z, 0-9, - ಮಾತ್ರ)</label>
+    <input id="st-slug" type="text" placeholder="ಉದಾ: hosa-kathe" autocomplete="off">
+    <label>Theme (ಬೇಕಿಲ್ಲ)</label>
+    <input id="st-theme" type="text" placeholder="ಉದಾ: ಸಣ್ಣ ಕಥೆ">
+    <label>ಕಥೆ</label>
+    <textarea id="st-body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ ಭಾಗ"></textarea>
+    <div style="height:14px"></div>
+    <button id="st-publish" class="pub-btn">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
+    <div id="st-status" class="tstatus"></div>
+    <p id="st-liveLink" class="small"></p>
+  </div>
+  </div>
+
+  <div id="pane-essay" class="pane">
+  <div class="card">
+    <label>ಲೇಖನದ ಶೀರ್ಷಿಕೆ</label>
+    <input id="es-title" type="text" placeholder="ಉದಾ: ಹೊಸ ಲೇಖನ">
+    <label>Slug (a-z, 0-9, - ಮಾತ್ರ)</label>
+    <input id="es-slug" type="text" placeholder="ಉದಾ: hosa-lekhana" autocomplete="off">
+    <label>ಲೇಖನ</label>
+    <textarea id="es-body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ ಭಾಗ"></textarea>
+    <div style="height:14px"></div>
+    <button id="es-publish" class="pub-btn">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
+    <div id="es-status" class="tstatus"></div>
+    <p id="es-liveLink" class="small"></p>
+  </div>
   </div>
 </div>
 
@@ -361,6 +449,500 @@ $('publish').addEventListener('click', async () => {
     if(/401|403|Bad credentials/.test(err.message)){
       setStatus('ತೊಂದರೆ: ' + err.message + '\nToken ತಪ್ಪಾಗಿರಬಹುದು ಅಥವಾ ಅದಕ್ಕೆ permission ಇಲ್ಲ. Token ಮತ್ತೆ check ಮಾಡಿ (Contents → Read and write, repo Avigyani.github.io).', 'err');
     }
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + btn.dataset.tab));
+  });
+});
+
+/* ---------- Shared helpers (new tabs) ---------- */
+const BOTTOM_NAV_OPEN = '<nav style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;font-size:.92rem">';
+function replaceOnce(s, oldStr, newStr, what){
+  const parts = s.split(oldStr);
+  if(parts.length !== 2) throw new Error((what || 'ಪಠ್ಯ') + ' ಒಮ್ಮೆ ಸಿಗಲಿಲ್ಲ (' + (parts.length - 1) + ' ಬಾರಿ ಸಿಕ್ಕಿದೆ)');
+  return parts.join(newStr);
+}
+function replaceAllCount(s, oldStr, newStr, minExpected, what){
+  const parts = s.split(oldStr);
+  const n = parts.length - 1;
+  if(n < minExpected) throw new Error((what || 'ಪಠ್ಯ') + ' ಕಡಿಮೆ ಬಾರಿ ಸಿಕ್ಕಿದೆ (' + n + ', ಕನಿಷ್ಠ ' + minExpected + ' ಬೇಕು)');
+  return {text: parts.join(newStr), count: n};
+}
+function insertAfterLastMatch(s, re, insert, what){
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+  let m, last = null;
+  while((m = g.exec(s)) !== null){ last = m; if(m[0] === '') g.lastIndex++; }
+  if(!last) throw new Error((what || 'ಸ್ಥಳ') + ' ಸಿಗಲಿಲ್ಲ');
+  const end = last.index + last[0].length;
+  return s.slice(0, end) + insert + s.slice(end);
+}
+function mustReplace(s, re, fn, what){
+  let changed = false;
+  const next = s.replace(re, function(){
+    changed = true;
+    return fn.apply(null, arguments);
+  });
+  if(!changed) throw new Error((what || 'ಭಾಗ') + ' template ನಲ್ಲಿ ಸಿಗಲಿಲ್ಲ');
+  return next;
+}
+function tabStatus(el, msg, cls){ el.className = 'tstatus' + (cls ? ' ' + cls : ''); el.textContent = msg; }
+function decodeGhText(data){
+  return new TextDecoder().decode(Uint8Array.from(atob(data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
+}
+async function ghGetText(path, token){
+  const r = await gh(path, 'GET', null, token);
+  if(!r.ok) throw new Error(path + ' ಓದಲು ಆಗಲಿಲ್ಲ (' + r.status + ')');
+  return {text: decodeGhText(r.data), sha: r.data.sha};
+}
+async function ghPutText(path, message, text, sha, token){
+  const body = {message: message, content: b64utf8(text), branch: 'main'};
+  if(sha) body.sha = sha;
+  const r = await gh(path, 'PUT', body, token);
+  if(!r.ok) throw new Error(path + ' ಉಳಿಸಲು ಆಗಲಿಲ್ಲ (' + r.status + ': ' + ((r.data && r.data.message) || '') + ')');
+  return r;
+}
+function replaceLd(text, fn, what){
+  const m = text.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+  if(!m) throw new Error((what || 'JSON-LD') + ' ಸಿಗಲಿಲ್ಲ');
+  let ld;
+  try{ ld = JSON.parse(m[1]); }catch(e){ throw new Error((what || 'JSON-LD') + ' format ಅರ್ಥವಾಗಲಿಲ್ಲ'); }
+  fn(ld);
+  const next = '<script type="application/ld+json">' + JSON.stringify(ld) + '<\/script>';
+  return replaceOnce(text, m[0], next, what || 'JSON-LD');
+}
+function findItemList(ld){
+  if(ld['@type'] === 'ItemList') return ld;
+  if(ld.mainEntity && ld.mainEntity['@type'] === 'ItemList') return ld.mainEntity;
+  const graph = ld['@graph'] || [];
+  return graph.find(e => e['@type'] === 'ItemList') || null;
+}
+async function addSearchIndexEntry(token, entry, afterY){
+  const si = await ghGetText('Assets/search-index.json', token);
+  let arr;
+  try{ arr = JSON.parse(si.text); }catch(e){ throw new Error('search index format ಅರ್ಥವಾಗಲಿಲ್ಲ'); }
+  if(arr.some(e => e.u === entry.u)) throw new Error(entry.u + ' search index ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ');
+  let idx = -1;
+  arr.forEach((e,i)=>{ if(e.y === afterY) idx = i; });
+  if(idx !== -1) arr.splice(idx+1, 0, entry);
+  else arr.push(entry);
+  await ghPutText('Assets/search-index.json', 'Admin: add ' + entry.u + ' to search index', JSON.stringify(arr), si.sha, token);
+}
+async function addSitemapUrl(token, url, today){
+  const sm = await ghGetText('sitemap.xml', token);
+  if(sm.text.includes(url)) return false;
+  const entry = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + today + '</lastmod>\n  </url>\n';
+  const i = sm.text.indexOf('</url>');
+  if(i === -1) throw new Error('sitemap format ಅರ್ಥವಾಗಲಿಲ್ಲ');
+  const next = sm.text.slice(0, i + 6) + '\n' + entry + sm.text.slice(i + 6);
+  await ghPutText('sitemap.xml', 'Admin: add ' + url + ' to sitemap', next, sm.sha, token);
+  return true;
+}
+function firstLinesSnippet(body, n){
+  return body.split('\n').map(l=>l.trim()).filter(l=>l).slice(0,n);
+}
+function desc150(body){
+  return body.replace(/\s+/g,' ').trim().slice(0,150);
+}
+function storyGenericNav(){
+  return '<nav style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;font-size:.92rem"><span><a class="pn-link" href="index.html">‹ ಮುಖಪುಟ</a></span><span style="text-align:center"><a class="pn-link" href="kannada-kathegalu.html">ಕನ್ನಡ ಕಥೆಗಳು</a></span><span><a class="pn-link" href="index.html">ಮುಖಪುಟ ›</a></span></nav>';
+}
+function essayGenericNav(){
+  return '<nav style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;font-size:.92rem"><span><a class="pn-link" href="index.html">‹ ಮುಖಪುಟ</a></span><span style="text-align:center"><a class="pn-link" href="lekhanegalu.html">ಲೇಖನಗಳು</a></span><span><a class="pn-link" href="index.html">ಮುಖಪುಟ ›</a></span></nav>';
+}
+function replaceBottomNavIfStoryLinks(tpl, genericNav){
+  const m = tpl.match(/<nav style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;font-size:.92rem">.*?<\/nav>/s);
+  if(!m) return tpl;
+  const hrefs = Array.from(m[0].matchAll(/href="([^"]+)"/g), x => x[1]);
+  const otherPages = hrefs.filter(h => /\.html$/.test(h) && h !== 'index.html');
+  if(!otherPages.length) return tpl;
+  return replaceOnce(tpl, m[0], genericNav, 'bottom nav');
+}
+const KN_MONTHS = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+function knDigits(s){ return String(s).replace(/[0-9]/g, d => '೦೧೨೩೪೫೬೭೮೯'[+d]); }
+function todayKannada(){
+  const iso = todayIST();
+  return knDigits(+iso.slice(8,10)) + ' ' + KN_MONTHS[+iso.slice(5,7) - 1] + ' ' + knDigits(iso.slice(0,4));
+}
+function transformArticleTemplate(tpl, opts){
+  let t = tpl;
+  t = mustReplace(t, /<title>.*?<\/title>/s, () => '<title>' + escAttr(opts.fullTitle) + '</title>', 'ಶೀರ್ಷಿಕೆ');
+  t = mustReplace(t, /(<meta name="description" content=")[^"]*(")/, (m,g1,g2) => g1 + escAttr(opts.desc) + g2, 'ವಿವರಣೆ');
+  t = mustReplace(t, /(<meta property="og:title" content=")[^"]*(")/, (m,g1,g2) => g1 + escAttr(opts.fullTitle) + g2, 'og ಶೀರ್ಷಿಕೆ');
+  t = mustReplace(t, /(<meta property="og:description" content=")[^"]*(")/, (m,g1,g2) => g1 + escAttr(opts.desc) + g2, 'og ವಿವರಣೆ');
+  t = mustReplace(t, /(<meta property="og:url" content=")[^"]*(")/, (m,g1,g2) => g1 + opts.url + g2, 'og URL');
+  t = t.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1' + 'https://avigyani.com/Assets/og-share.jpg' + '$2');
+  t = t.replace(/(<meta name="twitter:image" content=")[^"]*(")/, '$1' + 'https://avigyani.com/Assets/og-share.jpg' + '$2');
+  t = mustReplace(t, /(<meta name="twitter:title" content=")[^"]*(")/, (m,g1,g2) => g1 + escAttr(opts.fullTitle) + g2, 'twitter ಶೀರ್ಷಿಕೆ');
+  t = mustReplace(t, /(<meta name="twitter:description" content=")[^"]*(")/, (m,g1,g2) => g1 + escAttr(opts.desc) + g2, 'twitter ವಿವರಣೆ');
+  t = mustReplace(t, /(<link rel="canonical" href=")[^"]*(")/, (m,g1,g2) => g1 + opts.url + g2, 'canonical');
+  t = mustReplace(t, /<h1 class="sec">.*?<\/h1>/s, () => '<h1 class="sec">' + esc(opts.title) + '</h1>', 'H1');
+  if(opts.afterH1 !== undefined){
+    t = mustReplace(t, /(<p style="margin:2px 0 14px;font-size:.92rem;color:var\(--soft\)">).*?(<\/p>)/s, (m,g1,g2) => g1 + esc(opts.afterH1) + g2, 'ದಿನಾಂಕ/ವಿಷಯ ಸಾಲು');
+  }
+  t = t.replace(/<figure[^>]*>.*?<\/figure>/s, '');
+  if(t.includes('<figure')) throw new Error('template ನಲ್ಲಿ figure ಉಳಿದಿದೆ');
+  t = mustReplace(t, /(<div class="body">).*?(<\/div>)/s, (m,g1,g2) => g1 + esc(opts.body) + g2, 'ಪಠ್ಯ');
+  t = replaceLd(t, (ld) => {
+    const graph = ld['@graph'] || [ld];
+    const art = graph.find(e => e['@type'] === 'Article');
+    if(!art) throw new Error('JSON-LD Article ಸಿಗಲಿಲ್ಲ');
+    art.headline = opts.title;
+    art.articleBody = opts.body;
+    art.url = opts.url;
+    art.datePublished = opts.today;
+    delete art.dateModified;
+    const crumb = graph.find(e => e['@type'] === 'BreadcrumbList');
+    if(crumb && crumb.itemListElement){
+      if(opts.crumb2){
+        const second = crumb.itemListElement[1];
+        if(second){ second.name = opts.crumb2.name; second.item = opts.crumb2.item; }
+      }
+      const last = crumb.itemListElement[crumb.itemListElement.length - 1];
+      last.name = opts.title;
+      last.item = opts.url;
+    }
+  }, 'JSON-LD');
+  return t;
+}
+
+/* ---------- Letter (ಪ್ರೇಮಪತ್ರ) ---------- */
+$('lt-publish').addEventListener('click', async () => {
+  const token = getToken();
+  const st = $('lt-status');
+  if(!token){ tabStatus(st, 'ಮೊದಲು GitHub Token save ಮಾಡಿ (ಮೇಲಿನ box).', 'err'); return; }
+  const num = parseInt($('lt-num').value, 10);
+  const title = $('lt-title').value.trim();
+  const theme = $('lt-theme').value.trim();
+  const body = $('lt-body').value.replace(/\r\n/g,'\n').trim();
+  const whenRaw = $('lt-when').value.replace(/\r\n/g,'\n').trim();
+  if(!num || !title){ tabStatus(st, 'ದಯವಿಟ್ಟು ಪ್ರೇಮಪತ್ರದ ಸಂಖ್ಯೆ ಮತ್ತು ಶೀರ್ಷಿಕೆ ನೀಡಿ.', 'err'); return; }
+  if(!body){ tabStatus(st, 'ಪ್ರೇಮಪತ್ರದ ಸಾಲುಗಳನ್ನು ಬರೆಯಿರಿ.', 'err'); return; }
+  if(!whenRaw){ tabStatus(st, 'ಯಾವಾಗ ಕಳುಹಿಸಬೇಕು ಎಂದು ಬರೆಯಿರಿ.', 'err'); return; }
+  const when = '✦ ' + whenRaw.replace(/✦/g,'').trim() + ' ✦';
+  const btn = $('lt-publish');
+  btn.disabled = true;
+  $('lt-liveLink').textContent = '';
+  try{
+    tabStatus(st, '1/2 · ಪ್ರೇಮಪತ್ರ ಪುಟ ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    const pg = await ghGetText('kannada-prema-patra.html', token);
+    if(pg.text.includes('id="patra-' + num + '"')) throw new Error('patra-' + num + ' ಈಗಾಗಲೇ ಇದೆ! ಬೇರೆ ಸಂಖ್ಯೆ ಬಳಸಿ.');
+    const cm = pg.text.match(/ಪರಿವಿಡಿ · (\d+) ಪ್ರೇಮಪತ್ರಗಳು/);
+    if(!cm) throw new Error('ಪ್ರೇಮಪತ್ರಗಳ ಸಂಖ್ಯೆ ಪುಟದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ');
+    const old = parseInt(cm[1], 10);
+    const N = old + 1;
+    if(num !== N) throw new Error('ಸಂಖ್ಯೆ ' + N + ' ಆಗಿರಬೇಕು (ಈಗ ' + old + ' ಪ್ರೇಮಪತ್ರಗಳಿವೆ). ಸಂಖ್ಯೆ ಸರಿಪಡಿಸಿ ಮತ್ತೆ try ಮಾಡಿ.');
+    const tocTheme = theme || title.split(/\s+/)[0];
+    const blines = firstLinesSnippet(body, 2);
+    const snippet = blines.join(' / ');
+    const block = '    <article class="poempage">\n      <div class="inner">\n        <h2 id="patra-' + N + '">' + N + '. ' + esc(title) + '</h2>\n        <div class="ptheme">ಪ್ರೇಮ ಪತ್ರ</div>\n        <div class="body">' + esc(body) + '</div>\n        <div class="sign">-ಅವಿಜ್ಞಾನಿ</div>\n        <div style="text-align:center;margin-top:14px;color:var(--soft);font-size:.92rem">' + esc(when) + '</div>\n      </div>\n    </article>';
+    let text = pg.text;
+    text = insertAfterLastMatch(text, /<li><a href="#patra-\d+">.*?<\/a><\/li>/g, '\n      <li><a href="#patra-' + N + '">' + N + '. ' + esc(title) + ' <span class="toc-theme">· ' + esc(tocTheme) + '</span></a></li>', 'ಪರಿವಿಡಿ');
+    text = replaceOnce(text, 'ಈ ' + old + ' ಕನ್ನಡ ಪ್ರೇಮಪತ್ರಗಳು', 'ಈ ' + N + ' ಕನ್ನಡ ಪ್ರೇಮಪತ್ರಗಳು', 'ಎಣಿಕೆ');
+    const r1 = replaceAllCount(text, old + ' ಪ್ರೇಮಪತ್ರಗಳು', N + ' ಪ್ರೇಮಪತ್ರಗಳು', 2, 'ಎಣಿಕೆ');
+    if(r1.count !== 2) throw new Error('ಎಣಿಕೆ ' + r1.count + ' ಬಾರಿ ಸಿಕ್ಕಿದೆ (2 ಬೇಕು)');
+    text = r1.text;
+    const r2 = replaceAllCount(text, old + ' ಹೃದಯಸ್ಪರ್ಶಿ', N + ' ಹೃದಯಸ್ಪರ್ಶಿ', 3, 'ಎಣಿಕೆ');
+    text = r2.text;
+    text = replaceLd(text, (ld) => {
+      const list = findItemList(ld);
+      if(!list) throw new Error('JSON-LD ItemList ಸಿಗಲಿಲ್ಲ');
+      list.numberOfItems = N;
+      list.itemListElement = list.itemListElement || [];
+      list.itemListElement.push({'@type':'ListItem', position: N, name: title, url: 'https://avigyani.com/kannada-prema-patra.html#patra-' + N});
+    }, 'JSON-LD');
+    text = replaceOnce(text, BOTTOM_NAV_OPEN, block + '\n    ' + BOTTOM_NAV_OPEN, 'bottom nav');
+    await ghPutText('kannada-prema-patra.html', 'Admin: add patra-' + N + ' — ' + title, text, pg.sha, token);
+    tabStatus(st, '2/2 · Search index update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    await addSearchIndexEntry(token, {t: title, u: 'kannada-prema-patra.html#patra-' + N, y: 'ಪ್ರೇಮಪತ್ರ', s: snippet}, 'ಪ್ರೇಮಪತ್ರ');
+    tabStatus(st, 'ಮುಗಿತು! ಪ್ರೇಮಪತ್ರ live ಆಗುತ್ತಿದೆ.', 'ok');
+    const url = 'https://avigyani.com/kannada-prema-patra.html#patra-' + N;
+    $('lt-liveLink').innerHTML = 'ಪ್ರೇಮಪತ್ರದ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+  }catch(err){
+    tabStatus(st, 'ತೊಂದರೆ: ' + err.message, 'err');
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Quote image (ಕೋಟ್ ಚಿತ್ರ) ---------- */
+function loadPickedImage(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('photo ಓದಲು ಆಗಲಿಲ್ಲ')); };
+    img.src = url;
+  });
+}
+function renderQuoteImage(quote, photoImg){
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1080;
+  const ctx = cv.getContext('2d');
+  const BG = '#F5EEDD', GOLD = '#C08A4B', INK = '#2B1D14';
+  if(photoImg){
+    const iw = photoImg.naturalWidth, ih = photoImg.naturalHeight;
+    const s = Math.max(1080 / iw, 1080 / ih);
+    const dw = iw * s, dh = ih * s;
+    ctx.drawImage(photoImg, (1080 - dw) / 2, (1080 - dh) / 2, dw, dh);
+    ctx.fillStyle = 'rgba(245,238,221,0.85)';
+    ctx.fillRect(0, 0, 1080, 1080);
+  } else {
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, 1080, 1080);
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    for(let i = 0; i < 2500; i++){
+      ctx.fillRect(Math.floor(Math.random() * 1080), Math.floor(Math.random() * 1080), 1, 1);
+    }
+  }
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(36, 36, 1008, 1008);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(48, 48, 984, 984);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = GOLD;
+  ctx.font = '150px "Noto Serif Kannada", serif';
+  ctx.fillText('“', 540, 120);
+  const words = quote.split(/\s+/).filter(Boolean);
+  function wrap(size){
+    ctx.font = 'bold ' + size + 'px "Noto Serif Kannada", "Noto Sans Kannada", serif';
+    const lines = [];
+    let line = '';
+    for(const w of words){
+      const test = line ? line + ' ' + w : w;
+      if(ctx.measureText(test).width <= 860) line = test;
+      else { if(line) lines.push(line); line = w; }
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+  let size = 76, lines = wrap(size);
+  while(size > 34 && (lines.length > 7 || lines.length * size * 1.55 > 560)){
+    size -= 2;
+    lines = wrap(size);
+  }
+  const lineH = size * 1.55;
+  const totalH = lines.length * lineH;
+  const textTop = 250 + (580 - totalH) / 2;
+  ctx.fillStyle = INK;
+  ctx.font = 'bold ' + size + 'px "Noto Serif Kannada", "Noto Sans Kannada", serif';
+  lines.forEach((ln, i) => ctx.fillText(ln, 540, textTop + i * lineH));
+  const sigY = textTop + totalH + 56;
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(450, sigY);
+  ctx.lineTo(630, sigY);
+  ctx.stroke();
+  ctx.fillStyle = INK;
+  ctx.font = 'bold 44px "Noto Sans Kannada", sans-serif';
+  ctx.fillText('-ಅವಿಜ್ಞಾನಿ', 540, sigY + 24);
+  ctx.font = '26px "Noto Sans Kannada", sans-serif';
+  ctx.fillStyle = 'rgb(120,96,70)';
+  ctx.fillText('avigyani.com', 540, 992);
+  return cv.toDataURL('image/jpeg', 0.90);
+}
+let qtPickedPhoto = null;
+$('qt-photo').addEventListener('change', () => {
+  const f = $('qt-photo').files[0];
+  qtPickedPhoto = f || null;
+  const pv = $('qt-photoPreview');
+  if(!f){ pv.innerHTML = ''; return; }
+  const url = URL.createObjectURL(f);
+  pv.innerHTML = '<img src="' + url + '" alt="photo preview" style="max-width:100%;border-radius:10px;border:1px solid var(--line)"><p class="small">ಆಯ್ಕೆಯಾದ photo: ' + f.name + '</p>';
+});
+$('qt-publish').addEventListener('click', async () => {
+  const token = getToken();
+  const st = $('qt-status');
+  if(!token){ tabStatus(st, 'ಮೊದಲು GitHub Token save ಮಾಡಿ (ಮೇಲಿನ box).', 'err'); return; }
+  const quote = $('qt-quote').value.replace(/\r\n/g,'\n').trim();
+  if(!quote){ tabStatus(st, 'ಕೋಟ್ ಬರೆಯಿರಿ.', 'err'); return; }
+  const btn = $('qt-publish');
+  btn.disabled = true;
+  $('qt-liveLink').textContent = '';
+  try{
+    tabStatus(st, '1/2 · ಚಿತ್ರದ ಸಂಖ್ಯೆ ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    const res = await fetch('/kannada-quotes.html', {cache:'no-store'});
+    if(!res.ok) throw new Error('quotes ಪುಟ ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
+    const liveQ = await res.text();
+    const nums = Array.from(liveQ.matchAll(/avigyani-quote-(\d+)/g), m => parseInt(m[1], 10));
+    if(!nums.length) throw new Error('quotes ಪುಟದಲ್ಲಿ ಚಿತ್ರಗಳ ಸಂಖ್ಯೆ ಸಿಗಲಿಲ್ಲ');
+    const NN = Math.max.apply(null, nums) + 1;
+    let photoImg = null;
+    if(qtPickedPhoto) photoImg = await loadPickedImage(qtPickedPhoto);
+    const dataUrl = renderQuoteImage(quote, photoImg);
+    const imgB64 = dataUrl.split(',')[1];
+    const imgPath = 'Assets/quotes/avigyani-quote-' + NN + '.jpg';
+    const imgPut = await gh(imgPath, 'PUT', {
+      message: 'Admin: quote image avigyani-quote-' + NN + '.jpg',
+      content: imgB64,
+      branch: 'main'
+    }, token);
+    if(!imgPut.ok){
+      throw new Error('ಚಿತ್ರ upload ಆಗಲಿಲ್ಲ (' + imgPut.status + ': ' + ((imgPut.data && imgPut.data.message) || '') + ')');
+    }
+    tabStatus(st, '2/2 · Quotes ಪುಟ update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const pg = await ghGetText('kannada-quotes.html', token);
+    const old = NN - 1;
+    let text = pg.text;
+    text = replaceOnce(text, '· ' + old + ' ಚಿತ್ರಗಳು', '· ' + NN + ' ಚಿತ್ರಗಳು', 'ಎಣಿಕೆ');
+    const r1 = replaceAllCount(text, old + ' quote ಚಿತ್ರಗಳು', NN + ' quote ಚಿತ್ರಗಳು', 2, 'ಎಣಿಕೆ');
+    text = r1.text;
+    text = replaceOnce(text, 'avigyani-quote-' + old + '.jpg ವರೆಗೆ', 'avigyani-quote-' + NN + '.jpg ವರೆಗೆ', 'ಎಣಿಕೆ');
+    text = insertAfterLastMatch(text, /<a href="Assets\/quotes\/avigyani-quote-\d+\.jpg"[^>]*>avigyani-quote-\d+<\/a>/g, ' · <a href="Assets/quotes/avigyani-quote-' + NN + '.jpg" style="color:var(--gold2)">avigyani-quote-' + NN + '</a>', 'ಚಿತ್ರಗಳ ಪಟ್ಟಿ');
+    await ghPutText('kannada-quotes.html', 'Admin: add avigyani-quote-' + NN + ' to quotes page', text, pg.sha, token);
+    tabStatus(st, 'ಮುಗಿತು! ಕೋಟ್ ಚಿತ್ರ live ಆಗುತ್ತಿದೆ.', 'ok');
+    const url = 'https://avigyani.com/kannada-quotes.html#quote-images';
+    $('qt-liveLink').innerHTML = 'Quotes ಪುಟ (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+  }catch(err){
+    tabStatus(st, 'ತೊಂದರೆ: ' + err.message, 'err');
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Story (ಕಥೆ) ---------- */
+$('st-publish').addEventListener('click', async () => {
+  const token = getToken();
+  const st = $('st-status');
+  if(!token){ tabStatus(st, 'ಮೊದಲು GitHub Token save ಮಾಡಿ (ಮೇಲಿನ box).', 'err'); return; }
+  const title = $('st-title').value.trim();
+  const slug = $('st-slug').value.trim();
+  const theme = $('st-theme').value.trim() || 'ಸಣ್ಣ ಕಥೆ';
+  const body = $('st-body').value.replace(/\r\n/g,'\n').trim();
+  if(!title){ tabStatus(st, 'ದಯವಿಟ್ಟು ಕಥೆಯ ಶೀರ್ಷಿಕೆ ನೀಡಿ.', 'err'); return; }
+  if(!/^[a-z0-9-]+$/.test(slug)){ tabStatus(st, 'slug ನಲ್ಲಿ a-z, 0-9 ಮತ್ತು - ಮಾತ್ರ ಇರಬೇಕು.', 'err'); return; }
+  if(!body){ tabStatus(st, 'ಕಥೆಯನ್ನು ಬರೆಯಿರಿ.', 'err'); return; }
+  const fname = slug + '.html';
+  const url = 'https://avigyani.com/' + fname;
+  const today = todayIST();
+  const btn = $('st-publish');
+  btn.disabled = true;
+  $('st-liveLink').textContent = '';
+  try{
+    tabStatus(st, '1/4 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    const res = await fetch('/jameela.html', {cache:'no-store'});
+    if(!res.ok) throw new Error('template ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
+    let tpl = await res.text();
+    const fullTitle = title + ' | Kannada Short Story — ಅವಿಜ್ಞಾನಿ';
+    const desc = desc150(body);
+    tpl = transformArticleTemplate(tpl, {fullTitle: fullTitle, desc: desc, url: url, title: title, body: body, today: today, afterH1: 'ಕಥೆ · ' + theme, crumb2: {name: 'ಕನ್ನಡ ಕಥೆಗಳು', item: 'https://avigyani.com/kannada-kathegalu.html'}});
+    tpl = replaceBottomNavIfStoryLinks(tpl, storyGenericNav());
+    const exists = await gh(fname, 'GET', null, token);
+    if(exists.ok) throw new Error(fname + ' ಈಗಾಗಲೇ ಇದೆ! ಬೇರೆ slug ಬಳಸಿ.');
+    const put = await gh(fname, 'PUT', {
+      message: 'Admin: publish ' + fname + ' — ' + title,
+      content: b64utf8(tpl),
+      branch: 'main'
+    }, token);
+    if(!put.ok) throw new Error('GitHub error ' + put.status + ': ' + ((put.data && put.data.message) || 'upload ಆಗಲಿಲ್ಲ'));
+    tabStatus(st, '2/4 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    await addSitemapUrl(token, url, today);
+    tabStatus(st, '3/4 · Search index update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const blines = firstLinesSnippet(body, 2);
+    await addSearchIndexEntry(token, {t: title, u: fname, y: 'ಕಥೆ', s: blines.join(' / ')}, 'ಕಥೆ');
+    tabStatus(st, '4/4 · ಕಥೆಗಳ ಪಟ್ಟಿ update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const pg = await ghGetText('kannada-kathegalu.html', token);
+    const cm = pg.text.match(/ಪರಿವಿಡಿ · (\d+) ಕಥೆಗಳು/);
+    if(!cm) throw new Error('ಕಥೆಗಳ ಸಂಖ್ಯೆ ಪುಟದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ');
+    const old = parseInt(cm[1], 10);
+    const N = old + 1;
+    let text = pg.text;
+    text = insertAfterLastMatch(text, /<li><a href="#story-[^"]+">.*?<\/a><\/li>/g, '\n      <li><a href="#story-' + slug + '">' + N + '. ' + esc(title) + ' <span class="toc-theme">· ' + esc(theme) + '</span></a></li>', 'ಪರಿವಿಡಿ');
+    const rc = replaceAllCount(text, old + ' ಕಥೆಗಳು', N + ' ಕಥೆಗಳು', 3, 'ಎಣಿಕೆ');
+    if(rc.count !== 3) throw new Error('ಎಣಿಕೆ ' + rc.count + ' ಬಾರಿ ಸಿಕ್ಕಿದೆ (3 ಬೇಕು)');
+    text = rc.text;
+    let dc = 0;
+    text = text.replace(/ಅವಿಜ್ಞಾನಿ ಅವರ \d+ ಕನ್ನಡ ಕಥೆಗಳು — ([^.]*)\./g, (m, list) => { dc++; return 'ಅವಿಜ್ಞಾನಿ ಅವರ ' + N + ' ಕನ್ನಡ ಕಥೆಗಳು — ' + list + ', ' + title + '.'; });
+    if(dc < 3) throw new Error('ವಿವರಣೆಗಳು ' + dc + ' ಬಾರಿ ಮಾತ್ರ ಸಿಕ್ಕಿವೆ (ಕನಿಷ್ಠ 3 ಬೇಕು)');
+    const ptheme = theme.endsWith('ಕಥೆ') ? theme : theme + ' ಕಥೆ';
+    const brief = blines.join(' ').slice(0, 160);
+    const preview = body.slice(0, 600) + '…';
+    const block = '    <article class="poempage">\n      <div class="inner">\n        <h2 id="story-' + slug + '">' + N + '. ' + esc(title) + '</h2>\n        <div class="ptheme">' + esc(ptheme) + '</div>\n        <p class="poem-brief" style="font-size:.92rem;line-height:1.8;color:var(--soft);margin:12px 0 0">' + esc(brief) + '</p>\n        <div class="body">' + esc(preview) + '</div>\n        <div class="sign">-ಅವಿಜ್ಞಾನಿ</div>\n        <div style="text-align:center;margin-top:16px"><a class="pn-link" href="' + fname + '">ಪೂರ್ಣ ಕಥೆ ಓದಿ ›</a></div>\n      </div>\n    </article>';
+    text = replaceOnce(text, BOTTOM_NAV_OPEN, block + '\n    ' + BOTTOM_NAV_OPEN, 'bottom nav');
+    text = replaceLd(text, (ld) => {
+      const list = findItemList(ld);
+      if(!list) throw new Error('JSON-LD ItemList ಸಿಗಲಿಲ್ಲ');
+      list.numberOfItems = N;
+      list.itemListElement = list.itemListElement || [];
+      list.itemListElement.push({'@type':'ListItem', position: N, name: title, url: url});
+    }, 'JSON-LD');
+    await ghPutText('kannada-kathegalu.html', 'Admin: add ' + fname + ' to story list', text, pg.sha, token);
+    tabStatus(st, 'ಮುಗಿತು! ಕಥೆ live ಆಗುತ್ತಿದೆ.', 'ok');
+    $('st-liveLink').innerHTML = 'ಕಥೆಯ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+  }catch(err){
+    tabStatus(st, 'ತೊಂದರೆ: ' + err.message, 'err');
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+/* ---------- Essay (ಲೇಖನ) ---------- */
+$('es-publish').addEventListener('click', async () => {
+  const token = getToken();
+  const st = $('es-status');
+  if(!token){ tabStatus(st, 'ಮೊದಲು GitHub Token save ಮಾಡಿ (ಮೇಲಿನ box).', 'err'); return; }
+  const title = $('es-title').value.trim();
+  const slug = $('es-slug').value.trim();
+  const body = $('es-body').value.replace(/\r\n/g,'\n').trim();
+  if(!title){ tabStatus(st, 'ದಯವಿಟ್ಟು ಲೇಖನದ ಶೀರ್ಷಿಕೆ ನೀಡಿ.', 'err'); return; }
+  if(!/^[a-z0-9-]+$/.test(slug)){ tabStatus(st, 'slug ನಲ್ಲಿ a-z, 0-9 ಮತ್ತು - ಮಾತ್ರ ಇರಬೇಕು.', 'err'); return; }
+  if(!body){ tabStatus(st, 'ಲೇಖನವನ್ನು ಬರೆಯಿರಿ.', 'err'); return; }
+  const fname = slug + '-lekhana.html';
+  const url = 'https://avigyani.com/' + fname;
+  const today = todayIST();
+  const btn = $('es-publish');
+  btn.disabled = true;
+  $('es-liveLink').textContent = '';
+  try{
+    tabStatus(st, '1/4 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    const res = await fetch('/kalita-hennina-darpa-lekhana.html', {cache:'no-store'});
+    if(!res.ok) throw new Error('template ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
+    let tpl = await res.text();
+    const fullTitle = title + ' | Kannada Article — ಅವಿಜ್ಞಾನಿ';
+    const desc = desc150(body);
+    tpl = transformArticleTemplate(tpl, {fullTitle: fullTitle, desc: desc, url: url, title: title, body: body, today: today, afterH1: todayKannada()});
+    tpl = replaceBottomNavIfStoryLinks(tpl, essayGenericNav());
+    const exists = await gh(fname, 'GET', null, token);
+    if(exists.ok) throw new Error(fname + ' ಈಗಾಗಲೇ ಇದೆ! ಬೇರೆ slug ಬಳಸಿ.');
+    const put = await gh(fname, 'PUT', {
+      message: 'Admin: publish ' + fname + ' — ' + title,
+      content: b64utf8(tpl),
+      branch: 'main'
+    }, token);
+    if(!put.ok) throw new Error('GitHub error ' + put.status + ': ' + ((put.data && put.data.message) || 'upload ಆಗಲಿಲ್ಲ'));
+    tabStatus(st, '2/4 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    await addSitemapUrl(token, url, today);
+    tabStatus(st, '3/4 · Search index update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const blines = firstLinesSnippet(body, 2);
+    await addSearchIndexEntry(token, {t: title, u: fname, y: 'ಲೇಖನ', s: blines.join(' / ')}, 'ಲೇಖನ');
+    tabStatus(st, '4/4 · ಲೇಖನಗಳ ಪಟ್ಟಿ update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const pg = await ghGetText('lekhanegalu.html', token);
+    let text = pg.text;
+    const brief = blines.join(' ').slice(0, 160);
+    const entry = '<article class="others-entry"><h3 style="margin:0 0 6px"><a href="' + fname + '">' + esc(title) + '</a></h3><div style="line-height:1.9">' + esc(brief) + '</div><p style="margin:10px 0 0"><a href="' + fname + '">ಪೂರ್ತಿ ಲೇಖನ ಓದಿ ›</a></p></article>';
+    text = insertAfterLastMatch(text, /<article class="others-entry">.*?<\/article>/gs, '\n' + entry, 'ಲೇಖನಗಳ ಪಟ್ಟಿ');
+    text = replaceLd(text, (ld) => {
+      const list = findItemList(ld);
+      if(!list) throw new Error('JSON-LD ItemList ಸಿಗಲಿಲ್ಲ');
+      const items = list.itemListElement || [];
+      const pos = items.length + 1;
+      items.push({'@type':'ListItem', position: pos, name: title, url: url});
+      list.itemListElement = items;
+    }, 'JSON-LD');
+    await ghPutText('lekhanegalu.html', 'Admin: add ' + fname + ' to essay list', text, pg.sha, token);
+    tabStatus(st, 'ಮುಗಿತು! ಲೇಖನ live ಆಗುತ್ತಿದೆ.', 'ok');
+    $('es-liveLink').innerHTML = 'ಲೇಖನದ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+  }catch(err){
+    tabStatus(st, 'ತೊಂದರೆ: ' + err.message, 'err');
   }finally{
     btn.disabled = false;
   }
