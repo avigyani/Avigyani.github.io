@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · ಕವನ ಪ್ರಕಟಿಸಿ — ಅವಿಜ್ಞಾನಿ</title>
+<style>
+  :root{--bg:#F3EAD8;--card:#FFFDF7;--ink:#2B1D14;--soft:#6B5B4C;--line:#E3D6BF;--accent:#C08A4B;--accent-d:#9A6B32;--ok:#2E7D32;--err:#B3261E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Kannada",sans-serif;line-height:1.6;padding:16px}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-size:1.5rem;margin:6px 0 2px}
+  p.sub{color:var(--soft);margin:0 0 18px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  label{display:block;font-weight:700;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;font-size:.85rem;color:var(--soft)}
+  input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{line-height:1.8;min-height:180px;resize:vertical}
+  textarea.brief{min-height:84px}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1}
+  button{width:100%;padding:14px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer}
+  #publish{background:var(--accent);color:#fff}
+  #publish:active{background:var(--accent-d)}
+  #publish:disabled{background:#B9A98F;cursor:not-allowed}
+  .small-btn{width:auto;padding:9px 16px;font-size:.95rem;background:#EFE6D2;color:var(--ink);border:1px solid var(--line)}
+  #status{margin-top:12px;font-size:.95rem;white-space:pre-line}
+  #status.err{color:var(--err)}
+  #status.ok{color:var(--ok)}
+  #status.info{color:var(--soft)}
+  ol.steps{margin:8px 0 0;padding-left:22px}
+  ol.steps li{margin:8px 0}
+  code{background:#EFE6D2;padding:1px 6px;border-radius:6px;font-size:.9rem}
+  .small{font-size:.88rem;color:var(--soft)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.85rem;font-weight:700}
+  .pill.ok{background:#E6F2E6;color:var(--ok)}
+  .pill.no{background:#FBE9E7;color:var(--err)}
+  a{color:var(--accent-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Admin · ಕವನ ಪ್ರಕಟಿಸಿ</h1>
+  <p class="sub">ಇಲ್ಲಿಂದ ನೇರವಾಗಿ ಕವನ post ಮಾಡಬಹುದು — HTML ಬೇಡ, GitHub app ಬೇಡ. ಶೀರ್ಷಿಕೆ + ಕವನ ಬರೆದು Publish ಒತ್ತಿದರೆ, ಕವನ + sitemap ಎರಡೂ GitHub ಗೆ ಹೋಗಿ 1–2 ನಿಮಿಷದಲ್ಲಿ live ಆಗುತ್ತೆ.</p>
+
+  <div class="card">
+    <h2 style="font-size:1.1rem;margin:0">GitHub Token <span id="tokenState" class="pill no">ಸೇವ್ ಆಗಿಲ್ಲ</span></h2>
+    <p class="small">Publish ಮಾಡಲು GitHub ಗೆ ಒಂದು key (token) ಬೇಕು. ಇದು ನಿನ್ನ browser ನಲ್ಲಿ ಮಾತ್ರ save ಆಗುತ್ತೆ, ಬೇರೆ ಎಲ್ಲಿಗೂ ಹೋಗಲ್ಲ. ಒಮ್ಮೆ ಮಾತ್ರ ಕೊಡಬೇಕು.</p>
+    <label>GitHub Personal Access Token</label>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div style="height:10px"></div>
+    <button id="saveToken" class="small-btn">Token Save ಮಾಡಿ</button>
+    <button id="clearToken" class="small-btn">Token ಅಳಿಸಿ</button>
+    <p class="small">Token ಹೇಗೆ ತೆಗೆಯುವುದು: GitHub app/website → ನಿನ್ನ photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → ಹೆಸರು "Avigyani admin" → Repository access: <b>Only select repositories → Avigyani.github.io</b> → Permissions: <b>Contents → Read and write</b> → Generate token → ಅದನ್ನು copy ಮಾಡಿ ಇಲ್ಲಿ paste ಮಾಡಿ. (Token ಒಮ್ಮೆ ಮಾತ್ರ ಕಾಣುತ್ತೆ — ಕಳೆದುಕೊಂಡರೆ ಹೊಸದಾಗಿ ಮಾಡಬೇಕು.)</p>
+  </div>
+
+  <div class="card">
+    <label>ಕವನದ ಸಂಖ್ಯೆ <span class="hint">(ಮುಂದಿನದು 39)</span></label>
+    <input id="num" type="number" value="39" min="1">
+    <label>ಕವನದ ಶೀರ್ಷಿಕೆ</label>
+    <input id="title" type="text" placeholder="ಉದಾ: ನಿನ್ನ ನೆನಪು">
+    <div class="row">
+      <div>
+        <label>ವಿಷಯ (theme)</label>
+        <select id="theme">
+          <option value="">— ಆಯ್ಕೆ ಮಾಡಿ (ಬೇಕಿಲ್ಲ) —</option>
+          <option>ಪ್ರೇಮ</option><option>ಬದುಕು</option><option>ನೋವು</option>
+          <option>ತತ್ವ</option><option>ಹಸಿವು</option><option>ವಿರಹ</option>
+          <option>ಪ್ರಕೃತಿ</option><option>ಸಮಾಜ</option>
+        </select>
+      </div>
+      <div>
+        <label>ಅಥವಾ ನಿಮ್ಮದೇ theme</label>
+        <input id="themeCustom" type="text" placeholder="ಉದಾ: ಮಳೆ">
+      </div>
+    </div>
+    <label>ಕವನ <span class="hint">(ಪ್ರತಿ ಸಾಲು ಹೊಸ line ನಲ್ಲಿ; stanza ಗೆ ಒಂದು ಖಾಲಿ ಸಾಲು ಬಿಡಿ)</span></label>
+    <textarea id="body" placeholder="ಮೊದಲ ಸಾಲು&#10;ಎರಡನೇ ಸಾಲು&#10;&#10;ಹೊಸ stanza"></textarea>
+    <label>ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ (brief) <span class="hint">— 2–3 ಸಾಲು, ಕವನದೊಳಗಿನ ವಿಷಯದಿಂದ ಮಾತ್ರ</span></label>
+    <textarea id="brief" class="brief" placeholder="ಈ ಕವನ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು 2–3 ಸಾಲಿನಲ್ಲಿ"></textarea>
+    <div style="height:14px"></div>
+    <button id="publish">Publish — GitHub ಗೆ ಕಳಿಸಿ</button>
+    <div id="status"></div>
+    <p id="liveLink" class="small"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.1rem;margin:0 0 6px">ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತೆ?</h2>
+    <ol class="steps">
+      <li>Publish ಒತ್ತಿದರೆ, ಈ page ಮೊದಲು live site ಇಂದ poem-1.html template ತೆಗೆದುಕೊಂಡು, ನಿನ್ನ ಕವನದಿಂದ ಹೊಸ poem-<span class="n">39</span>.html ಮಾಡುತ್ತೆ.</li>
+      <li>ನಂತರ sitemap.xml ನಲ್ಲಿ ಹೊಸ ಕವನದ link ಸೇರಿಸುತ್ತೆ.</li>
+      <li>ಎರಡೂ files ನೇರವಾಗಿ GitHub repo ಗೆ ಹೋಗುತ್ತೆ (ನಿನ್ನ token ಬಳಸಿ). 1–2 ನಿಮಿಷದಲ್ಲಿ <code>avigyani.com/poem-<span class="n">39</span>.html</code> live ಆಗುತ್ತೆ.</li>
+    </ol>
+    <p class="small">ಗಮನಿಸಿ: site ನ search ಮತ್ತು ಮುಖಪುಟದ "ಎಲ್ಲಾ ಕವನಗಳು" ಪಟ್ಟಿಗೆ ಈ ಕವನ ಸೇರಲು ಇನ್ನೊಂದು ಸಣ್ಣ update ಬೇಕು — ಅದನ್ನು Kmd ಮಾಡಿಕೊಡುತ್ತಾನೆ. ಕವನ live ಆಗಲು ಮೇಲಿನದು ಸಾಕು.</p>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const statusEl = $('status');
+const API = 'https://api.github.com/repos/avigyani/Avigyani.github.io/contents/';
+const TOKEN_KEY = 'avigyani_admin_token';
+
+function getToken(){ return localStorage.getItem(TOKEN_KEY) || ''; }
+function refreshTokenState(){
+  const has = !!getToken();
+  const el = $('tokenState');
+  el.textContent = has ? 'ಸೇವ್ ಆಗಿದೆ' : 'ಸೇವ್ ಆಗಿಲ್ಲ';
+  el.className = 'pill ' + (has ? 'ok' : 'no');
+  if(has) $('token').value = '';
+}
+function setStatus(msg, cls){
+  statusEl.className = cls || '';
+  statusEl.textContent = msg;
+}
+function todayIST(){
+  const d = new Date(Date.now() + (330 + new Date().getTimezoneOffset())*60000);
+  return d.toISOString().slice(0,10);
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
+function b64utf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+async function gh(path, method, body, token){
+  const res = await fetch(API + path, {
+    method,
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = null;
+  try { data = await res.json(); } catch(e){}
+  return {ok: res.ok, status: res.status, data};
+}
+
+$('saveToken').addEventListener('click', () => {
+  const t = $('token').value.trim();
+  if(!t){ setStatus('Token paste ಮಾಡಿ, ನಂತರ Save ಒತ್ತಿ.', 'err'); return; }
+  localStorage.setItem(TOKEN_KEY, t);
+  $('token').value = '';
+  refreshTokenState();
+  setStatus('Token save ಆಯ್ತು. ಈಗ ಕವನ Publish ಮಾಡಬಹುದು.', 'ok');
+});
+$('clearToken').addEventListener('click', () => {
+  localStorage.removeItem(TOKEN_KEY);
+  refreshTokenState();
+  setStatus('Token ಅಳಿಸಲಾಗಿದೆ.', 'info');
+});
+refreshTokenState();
+
+$('publish').addEventListener('click', async () => {
+  const token = getToken();
+  if(!token){ setStatus('ಮೊದಲು GitHub Token save ಮಾಡಿ (ಮೇಲಿನ box).', 'err'); return; }
+  const num = parseInt($('num').value, 10);
+  const title = $('title').value.trim();
+  const body = $('body').value.replace(/\r\n/g,'\n').trim();
+  const theme = $('themeCustom').value.trim() || $('theme').value;
+  let brief = $('brief').value.trim();
+  if(!num || !title){ setStatus('ದಯವಿಟ್ಟು ಕವನದ ಸಂಖ್ಯೆ ಮತ್ತು ಶೀರ್ಷಿಕೆ ನೀಡಿ.', 'err'); return; }
+  if(!body){ setStatus('ಕವನದ ಸಾಲುಗಳನ್ನು ಬರೆಯಿರಿ.', 'err'); return; }
+  if(!brief){
+    const lines = body.split('\n').filter(l=>l.trim());
+    brief = lines.slice(0,2).join(' ');
+  }
+  document.querySelectorAll('.n').forEach(el=>el.textContent=num);
+  const today = todayIST();
+  const fname = 'poem-' + num + '.html';
+  const url = 'https://avigyani.com/' + fname;
+  const fullTitle = theme ? (title + ' | ' + theme + ' ಕನ್ನಡ ಕವನ — ಅವಿಜ್ಞಾನಿ') : (title + ' | ಕನ್ನಡ ಕವನ — ಅವಿಜ್ಞಾನಿ');
+  const desc = brief.length > 155 ? brief.slice(0,152) + '…' : brief;
+  const btn = $('publish');
+  btn.disabled = true;
+  $('liveLink').textContent = '';
+  try{
+    setStatus('1/4 · Template ತರುತ್ತಿದ್ದೇನೆ…', 'info');
+    const res = await fetch('/poem-1.html', {cache:'no-store'});
+    if(!res.ok) throw new Error('template ಸಿಗಲಿಲ್ಲ (' + res.status + ')');
+    let tpl = await res.text();
+    tpl = tpl.replace(/<title>.*?<\/title>/s, '<title>' + escAttr(fullTitle) + '</title>');
+    tpl = tpl.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + escAttr(desc) + '$2');
+    tpl = tpl.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + escAttr(fullTitle) + '$2');
+    tpl = tpl.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + escAttr(desc) + '$2');
+    tpl = tpl.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + url + '$2');
+    tpl = tpl.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + escAttr(fullTitle) + '$2');
+    tpl = tpl.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + escAttr(desc) + '$2');
+    tpl = tpl.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + url + '$2');
+    tpl = tpl.replace(/<h1 id="ppTitle">.*?<\/h1>/s, '<h1 id="ppTitle">' + esc(title) + '</h1>');
+    tpl = tpl.replace(/(<p class="poem-brief"[^>]*>).*?(<\/p>)/s, '$1' + esc(brief) + '$2');
+    tpl = tpl.replace(/(<div class="body" id="ppBody">).*?(<\/div>)/s, '$1' + esc(body) + '$2');
+    tpl = tpl.replace(/<script type="application\/ld\+json">(.*?)<\/script>/s, (m, raw) => {
+      try{
+        const ld = JSON.parse(raw);
+        const graph = ld['@graph'] || [ld];
+        const cw = graph.find(e => e['@type'] === 'CreativeWork');
+        if(cw){
+          cw['name'] = title; cw['text'] = body; cw['url'] = url;
+          cw['datePublished'] = today; cw['dateModified'] = today;
+          if(theme){ cw['about'] = {'@type':'Thing','name':theme}; }
+          else { delete cw['about']; }
+          const crumb = graph.find(e => e['@type'] === 'BreadcrumbList');
+          if(crumb && crumb['itemListElement']){
+            const last = crumb['itemListElement'][crumb['itemListElement'].length-1];
+            last['name'] = title; last['item'] = url;
+          }
+        }
+        return '<script type="application/ld+json">' + JSON.stringify(ld) + '<\/script>';
+      }catch(e){ return m; }
+    });
+
+    setStatus('2/4 · GitHub ಗೆ ' + fname + ' ಕಳಿಸುತ್ತಿದ್ದೇನೆ…', 'info');
+    // check if the file already exists (to avoid overwriting silently)
+    const exists = await gh(fname, 'GET', null, token);
+    if(exists.ok){
+      throw new Error(fname + ' ಈಗಾಗಲೇ ಇದೆ! ಬೇರೆ ಸಂಖ್ಯೆ ಬಳಸಿ (ಅಥವಾ GitHub ನಲ್ಲಿ ಹಳೆಯದನ್ನು delete ಮಾಡಿ).');
+    }
+    const put = await gh(fname, 'PUT', {
+      message: 'Admin: publish ' + fname + ' — ' + title,
+      content: b64utf8(tpl),
+      branch: 'main'
+    }, token);
+    if(!put.ok){
+      throw new Error('GitHub error ' + put.status + ': ' + ((put.data && put.data.message) || 'upload ಆಗಲಿಲ್ಲ'));
+    }
+
+    setStatus('3/4 · Sitemap update ಮಾಡುತ್ತಿದ್ದೇನೆ…', 'info');
+    const smGet = await gh('sitemap.xml', 'GET', null, token);
+    if(!smGet.ok) throw new Error('sitemap ಓದಲು ಆಗಲಿಲ್ಲ (' + smGet.status + ')');
+    const smText = new TextDecoder().decode(Uint8Array.from(atob(smGet.data.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
+    if(smText.includes('/' + fname)){
+      setStatus('ಕವನ live ಆಯ್ತು, ಆದರೆ sitemap ನಲ್ಲಿ ಈಗಾಗಲೇ ಇತ್ತು — ಸರಿ ಇದೆ.', 'ok');
+    } else {
+      const entry = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + today + '</lastmod>\n  </url>\n';
+      const i = smText.indexOf('</url>');
+      if(i === -1) throw new Error('sitemap format ಅರ್ಥವಾಗಲಿಲ್ಲ');
+      const sm2 = smText.slice(0, i + 6) + '\n' + entry + smText.slice(i + 6);
+      const smPut = await gh('sitemap.xml', 'PUT', {
+        message: 'Admin: add ' + fname + ' to sitemap',
+        content: b64utf8(sm2),
+        sha: smGet.data.sha,
+        branch: 'main'
+      }, token);
+      if(!smPut.ok){
+        throw new Error('ಕವನ ಹೋಯ್ತು, ಆದರೆ sitemap update ಆಗಲಿಲ್ಲ (' + smPut.status + '). ಸರಿ — ಕವನ live ಆಗುತ್ತೆ, sitemap ನ್ನು ನಂತರ ಸರಿಪಡಿಸಬಹುದು.');
+      }
+    }
+
+    setStatus('4/4 · ಮುಗಿತು! ಕವನ live ಆಗುತ್ತಿದೆ.', 'ok');
+    $('liveLink').innerHTML = 'ಕವನದ link (1–2 ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯುತ್ತೆ): <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+  }catch(err){
+    setStatus('ತೊಂದರೆ: ' + err.message, 'err');
+    if(/401|403|Bad credentials/.test(err.message)){
+      setStatus('ತೊಂದರೆ: ' + err.message + '\nToken ತಪ್ಪಾಗಿರಬಹುದು ಅಥವಾ ಅದಕ್ಕೆ permission ಇಲ್ಲ. Token ಮತ್ತೆ check ಮಾಡಿ (Contents → Read and write, repo Avigyani.github.io).', 'err');
+    }
+  }finally{
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
