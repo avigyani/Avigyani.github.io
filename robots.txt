@@ -6,3 +6,4 @@ Sitemap: https://avigyani.com/video-sitemap.xml
 Sitemap: https://avigyani.com/Prompt-engineering/sitemap.xml
 Sitemap: https://avigyani.com/world-news-live/sitemap.xml
 Sitemap: https://avigyani.com/kannada-dictionary/sitemap.xml
+Sitemap: https://avigyani.com/specarena/sitemap.xml
