@@ -465,7 +465,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <button data-view="photos">ಚೆಹರೆಗಳು</button>
       <button data-view="awards">ಕಡಿದು ಗುಡ್ಡೆ ಹಾಕಿದ್ದು</button>
       <button data-view="book">ಅಚ್ಚಾಗಿದ್ದು</button>
-      <button data-view="others">ಇತರರ ಕೆಲಸಗಳು</button>
     </nav>
     <div class="p-follow">
       <div class="p-follow-t">ಹಿಂಬಾಲಿಸಿ</div>
@@ -778,7 +777,7 @@ try{
   var _sc=$('scrim');if(_sc)_sc.addEventListener('click',function(){panel.classList.remove('open');});
 }catch(e){}
 function showView(name){
-  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', library:'library.html', english:'english.html'};
+  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', lekhanegalu:'lekhanegalu.html', library:'library.html', english:'english.html'};
   if (M[name]) location.href = M[name];
 }
 document.querySelectorAll('#menuNav button').forEach(b =>
