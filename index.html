@@ -478,7 +478,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <button data-view="photos">ಚೆಹರೆಗಳು</button>
       <button data-view="awards">ಕಡಿದು ಗುಡ್ಡೆ ಹಾಕಿದ್ದು</button>
       <button data-view="book">ಅಚ್ಚಾಗಿದ್ದು</button>
-      <button data-view="others">ಇತರರ ಕೆಲಸಗಳು</button>
       <button data-view="mentions">ಉಳಿದವರು ಕಂಡಂತೆ</button>
     </nav>
     <div class="p-follow">
@@ -520,7 +519,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <div class="ntrack" id="notifTrack">
         <div class="nslide" data-act="comment">ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ🙂</div>
         <div class="nslide" data-goto="book">ಪುಸ್ತಕ ಕೊಂಡಿದ್ದೀರಾ🙂!?</div>
-        <div class="nslide" data-goto="others">ಇತರರ ಕೆಲಸಗಳು🙂</div>
         <a class="nslide" href="stories.html">ಕಥೆಗಳು🙂</a>
         <a class="nslide" href="lekhanegalu.html">ಲೇಖನಗಳು🙂</a>
         <div class="nslide" data-act="comment">ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ🙂</div>
@@ -541,12 +539,6 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
       <span class="pos" id="pgPos"></span>
       <button id="pgNext">ಮುಂದೆ ›</button>
     </div>
-
-    <a class="others-card" href="itarara-kelasagalu.html" data-goto="others">
-      <span class="others-t">✍️ ಇತರರ ಕೆಲಸಗಳು</span>
-      <span class="others-s">ಸ್ನೇಹಿತರ ಕವನಗಳು, ಲೇಖನಗಳು</span>
-      <span class="others-arrow">›</span>
-    </a>
 
     <div style="margin:22px 0 2px">
       <div style="font-size:.85rem;color:var(--soft);margin-bottom:8px">ವಿಷಯವಾರು ಕವನಗಳು · Browse by theme</div>
@@ -1091,7 +1083,7 @@ try{
   var _sc=$('scrim');if(_sc)_sc.addEventListener('click',function(){panel.classList.remove('open');});
 }catch(e){}
 function showView(name){
-  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', english:'english.html', mentions:'ulidavaru-kandante.html'};
+  var M = {poems:'index.html', about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', lekhanegalu:'lekhanegalu.html', english:'english.html', mentions:'ulidavaru-kandante.html'};
   if (M[name]) location.href = M[name];
 }
 document.querySelectorAll('#menuNav button').forEach(b =>
@@ -1314,7 +1306,7 @@ document.querySelectorAll('[data-share]').forEach(b => {
 (function(){
   const id = decodeURIComponent(location.hash.replace('#', ''));
   if (!id) return;
-  const VM = {about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', others:'itarara-kelasagalu.html', lekhanegalu:'lekhanegalu.html', english:'english.html'};
+  const VM = {about:'about.html', photos:'photos.html', awards:'awards.html', book:'book.html', ebook:'ebook.html', chaya:'chaya.html', lekhanegalu:'lekhanegalu.html', english:'english.html'};
   if (VM[id]) { location.replace(VM[id]); return; }
   const i = DATA.collections.findIndex(c => c.id === id);
   if (i >= 0) location.replace(slideFile(i, 0));
