@@ -15,7 +15,6 @@
 - [ಕನ್ನಡ ಕಥೆಗಳು](https://avigyani.com/kannada-kathegalu.html): ಕವಿಯ 6 ಸಾಹಿತ್ಯಿಕ ಕಥೆಗಳು. Kannada Stories.
 - [ಕನ್ನಡ ಲೇಖನಗಳು](https://avigyani.com/kannada-lekhanagalu.html): 14 ಸಾಹಿತ್ಯಿಕ ಲೇಖನಗಳು. Kannada Essays.
 - [ಕನ್ನಡ ಹನಿಗಳು](https://avigyani.com/kannada-hanigalu.html): 45 ಸಣ್ಣ ಹನಿಗವನಗಳು — ಪೂರ್ಣ ಪಠ್ಯ. Kannada Short Poems.
-- [Free Kannada Books](https://avigyani.com/kannada-free-books.html): 53 ಉಚಿತ ಕನ್ನಡ ಪುಸ್ತಕಗಳು — archive.org ನಲ್ಲಿ ಉಚಿತವಾಗಿ ಓದುವುದು ಹೇಗೆ ಎಂಬ ಮಾರ್ಗದರ್ಶಿ. Free Kannada Books guide.
 
 ## ಅನುವಾದಕ (Translator)
 
@@ -56,7 +55,7 @@
 - ಪ್ರೇಮ ಮತ್ತು ಎರಡು ಸಾಲಿನ ಕವನಗಳು: [ಪ್ರೇಮ ಕವನಗಳು](https://avigyani.com/preeti-kavanagalu.html), [ಕನ್ನಡ ಕೋಟ್ಸ್](https://avigyani.com/kannada-quotes.html).
 - ಕವನ ವಾಚನ ವಿಡಿಯೋಗಳು: [ವಿಡಿಯೋಗಳು](https://avigyani.com/videos.html).
 - ನೋವು, ಒಂಟಿತನ, ಕನಸು: [ನೋವಿನ ಕವನಗಳು](https://avigyani.com/novu-kavanagalu.html), [ಒಂಟಿತನದ ಕವನಗಳು](https://avigyani.com/ontitana-kavanagalu.html), [ಕನಸಿನ ಕವನಗಳು](https://avigyani.com/kanasu-kavanagalu.html).
-- ಕಥೆಗಳು: [ಲೇಖನಗಳು](https://avigyani.com/lekhanegalu.html), [ಕಥೆಗಳು](https://avigyani.com/stories.html) — ಕವಿಯ ಸ್ವಂತ ಕಥೆಗಳು; [ಪಂಚತಂತ್ರ ಕಥೆಗಳು](https://avigyani.com/library-panchatantra-kathegalu.html) (ಗ್ರಂಥಾಲಯ).
+- ಕಥೆಗಳು: [ಲೇಖನಗಳು](https://avigyani.com/lekhanegalu.html), [ಕಥೆಗಳು](https://avigyani.com/stories.html) — ಕವಿಯ ಸ್ವಂತ ಕಥೆಗಳು.
 - ಕೋಟ್ಸ್: ದೀಪಾವಳಿ, ದೇಶಭಕ್ತಿ, ಶಿಕ್ಷಕರು, ಹುಟ್ಟುಹಬ್ಬ, ಗುಡ್ ನೈಟ್, ಭಾವನಾತ್ಮಕ ಸಾಲುಗಳು — [ಕನ್ನಡ ಕೋಟ್ಸ್](https://avigyani.com/kannada-quotes.html).
 
 ## 2018ರ ಕವನಗಳು (2018 Kannada poems)
@@ -126,7 +125,6 @@
 ## ಇತರ ಪುಟಗಳು
 
 - [ವಿಡಿಯೋಗಳು](https://avigyani.com/videos.html): @homosep YouTube ಚಾನಲ್‌ನ ಕವನ ಶಾರ್ಟ್ಸ್.
-- [ಇತರರ ಕೆಲಸಗಳು](https://avigyani.com/itarara-kelasagalu.html): ಸ್ನೇಹಿತರ ಕವನಗಳು ಮತ್ತು ಲೇಖನಗಳು.
 - [ಚೆಹರೆಗಳು](https://avigyani.com/photos.html): ಪುಸ್ತಕ ಬಿಡುಗಡೆ ಮತ್ತು ಪ್ರಶಸ್ತಿ ಸಮಾರಂಭದ ಫೋಟೋಗಳು.
 - [ಚಾಯ ಕೊಡಿಸಿ](https://avigyani.com/chaya.html): ಕವಿಗೆ ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಚಾಯ ಕೊಡಿಸಿ ಬೆಂಬಲಿಸುವ ಪುಟ.
 - [Privacy Policy](https://avigyani.com/privacy.html): English privacy policy.
@@ -138,6 +136,7 @@
 - [World News Live](https://avigyani.com/world-news-live/): Daily world news briefs, short and clear.
 - [Prompt Engineering](https://avigyani.com/Prompt-engineering/): Free prompt library + ₹49 advanced course.
 - [SpecArena](https://avigyani.com/specarena/): Compare mobiles, tablets, laptops and PCs, with phone reviews.
+- [Kannada Baby Name Meaning](https://avigyani.com/name/): 95,846 baby names with meanings, Kannada names included.
 - [ಉಳಿದವರು ಕಂಡಂತೆ](https://avigyani.com/ulidavaru-kandante.html): Mentions of ಅವಿಜ್ಞಾನಿ by others on Facebook and Instagram.
 
 ## ಹಿಂಬಾಲಿಸಿ
