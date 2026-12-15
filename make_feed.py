@@ -16,7 +16,7 @@ def meta(s, prop):
 
 # Extra pages that are not *-kavana/poem-* but should still Pin
 # (filename, pubDate) — full-work rule: new page = feed + llms + sitemap + IndexNow.
-EXTRA = [("badukida-hanigalu-quotes.html", "2026-12-15")]
+EXTRA = [("badukida-hanigalu-quotes.html", "2026-12-15"), ("bagada-mandi-kathe.html", "2026-12-15")]
 
 items = []
 for f in sorted(glob.glob(str(ROOT / "*-kavana.html")) + glob.glob(str(ROOT / "poem-*.html"))
