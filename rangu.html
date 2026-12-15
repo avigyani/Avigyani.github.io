@@ -516,6 +516,7 @@ header .bar .dots{position:relative;left:auto;right:auto;top:auto;bottom:auto;wi
     <div class="comments" id="poemComments">
       <h3>ಪ್ರತಿಕ್ರಿಯೆಗಳು · Comments</h3>
       <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <style>#waline{--waline-color:#f3e6d0;--waline-bgcolor:#2B1D14;--waline-bgcolor-light:#3E2C1C;--waline-bgcolor-hover:#4A3524;--waline-border-color:rgba(192,138,75,.45);--waline-disable-bgcolor:#2B1D14;--waline-disable-color:#C9B797;--waline-info-bgcolor:#3E2C1C;--waline-info-color:#C9B797;--waline-theme-color:#D9A86C;--waline-active-color:#F0D9A8}#waline .wl-nick{color:#D9A86C}#waline .wl-content,#waline .wl-content p{color:#f3e6d0}</style>
       <div id="waline"></div>
     </div>
   </section>
@@ -823,7 +824,7 @@ function loadComments(col){
         login: 'disable',
         pageSize: 10,
         commentSorting: 'latest',
-        dark: false,
+        dark: true,
         search: false,
         reaction: false
       });
