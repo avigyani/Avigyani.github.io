@@ -2167,6 +2167,6 @@ Instagram bio, status ಮತ್ತು story ಗಾಗಿ ಸಣ್ಣ ಕನ್�
 - [FAQ](https://avigyani.com/faq.html): 43 ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು.
 - [ಕನ್ನಡ ಕೋಟ್ಸ್](https://avigyani.com/kannada-quotes.html): ಕವನಗಳಿಂದ ಆಯ್ದ ಸಾಲುಗಳು.
 - [ಲೇಖನಗಳು](https://avigyani.com/articles.html): ಕವಿಯ ಲೇಖನಗಳು.
-- [ಕಥೆಗಳು](https://avigyani.com/stories.html): ಕವಿಯ ಕಥೆಗಳು.
+- [ಕನ್ನಡ ಕಥೆಗಳು](https://avigyani.com/kannada-kathegalu.html): ಕವಿಯ 7 ಕಥೆಗಳು.
 - [ವಿಡಿಯೋಗಳು](https://avigyani.com/videos.html): ಕವನ ವಿಡಿಯೋಗಳು.
 - [English](https://avigyani.com/english.html): About the poet in English.
