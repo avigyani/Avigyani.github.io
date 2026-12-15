@@ -5,18 +5,18 @@
 <link>https://avigyani.com/</link>
 <description>ಅವಿಜ್ಞಾನಿ ಅವರ ಕನ್ನಡ ಕವನಗಳು, ಚಿತ್ರಗಳೊಂದಿಗೆ. Kannada poems by Avigyani with images.</description>
 <language>kn</language>
-<lastBuildDate>Tue, 15 Dec 2026 05:51:19 +0000</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 16:40:59 +0000</lastBuildDate>
 <atom:link href="https://avigyani.com/feed.xml" rel="self" type="application/rss+xml"/>
 <image><url>https://avigyani.com/Assets/og-share.jpg</url><title>ಅವಿಜ್ಞಾನಿ</title><link>https://avigyani.com/</link></image>
 <item>
-<title>ಮುಂಗುರುಳು | ಪ್ರೇಮ ಕನ್ನಡ ಕವನ — ಅವಿಜ್ಞಾನಿ</title>
-<link>https://avigyani.com/poem-41.html</link>
-<guid isPermaLink="true">https://avigyani.com/poem-41.html</guid>
-<pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-<description>ದೂರವಾಗಿರುವ ಪ್ರೇಮಿಯ ಮನದಾಳದ ಮಾತು ಕಾವ್ಯವಾಗಿ ಹರಿದಾಗ....</description>
-<enclosure url="https://avigyani.com/Assets/newpoem-41.jpg" type="image/jpeg"/>
-<media:content url="https://avigyani.com/Assets/newpoem-41.jpg" medium="image" type="image/jpeg"/>
-<media:thumbnail url="https://avigyani.com/Assets/newpoem-41.jpg"/>
+<title>ಬದುಕಿದ ಹನಿಗಳು — ಅವಿಜ್ಞಾನಿ ಕನ್ನಡ quotes</title>
+<link>https://avigyani.com/badukida-hanigalu-quotes.html</link>
+<guid isPermaLink="true">https://avigyani.com/badukida-hanigalu-quotes.html</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>ಬದುಕಿದ ಹನಿಗಳು: ಅವಿಜ್ಞಾನಿ ಅವರ 40 ಕನ್ನಡ ಹನಿ ಕವನಗಳು / quotes, photo ಸಹಿತ.</description>
+<enclosure url="https://avigyani.com/Assets/quotes/avigyani-quote-01.jpg" type="image/jpeg"/>
+<media:content url="https://avigyani.com/Assets/quotes/avigyani-quote-01.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://avigyani.com/Assets/quotes/avigyani-quote-01.jpg"/>
 </item>
 <item>
 <title>ಬದುಕಿನ ಕವನ | ಬದುಕು ಕನ್ನಡ ಕವನ — ಅವಿಜ್ಞಾನಿ</title>
@@ -1037,6 +1037,16 @@
 <enclosure url="https://avigyani.com/Assets/kavana/swarga-avala-kaaladiyalli-kavana.jpg" type="image/jpeg"/>
 <media:content url="https://avigyani.com/Assets/kavana/swarga-avala-kaaladiyalli-kavana.jpg" medium="image" type="image/jpeg"/>
 <media:thumbnail url="https://avigyani.com/Assets/kavana/swarga-avala-kaaladiyalli-kavana.jpg"/>
+</item>
+<item>
+<title>ಮುಂಗುರುಳು | ಪ್ರೇಮ ಕನ್ನಡ ಕವನ — ಅವಿಜ್ಞಾನಿ</title>
+<link>https://avigyani.com/poem-41.html</link>
+<guid isPermaLink="true">https://avigyani.com/poem-41.html</guid>
+<pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+<description>ದೂರವಾಗಿರುವ ಪ್ರೇಮಿಯ ಮನದಾಳದ ಮಾತು ಕಾವ್ಯವಾಗಿ ಹರಿದಾಗ....</description>
+<enclosure url="https://avigyani.com/Assets/newpoem-41.jpg" type="image/jpeg"/>
+<media:content url="https://avigyani.com/Assets/newpoem-41.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://avigyani.com/Assets/newpoem-41.jpg"/>
 </item>
 </channel>
 </rss>

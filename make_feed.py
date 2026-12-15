@@ -14,8 +14,13 @@ def meta(s, prop):
     m = re.search(rf'{prop}"[^>]*content="([^"]*)"', s) or re.search(rf'content="([^"]*)"[^>]*{prop}"', s)
     return html.unescape(m.group(1)).strip() if m else ""
 
+# Extra pages that are not *-kavana/poem-* but should still Pin
+# (filename, pubDate) — full-work rule: new page = feed + llms + sitemap + IndexNow.
+EXTRA = [("badukida-hanigalu-quotes.html", "2026-12-15")]
+
 items = []
-for f in sorted(glob.glob(str(ROOT / "*-kavana.html")) + glob.glob(str(ROOT / "poem-*.html"))):
+for f in sorted(glob.glob(str(ROOT / "*-kavana.html")) + glob.glob(str(ROOT / "poem-*.html"))
+                + [str(ROOT / name) for name, _ in EXTRA]):
     s = Path(f).read_text(encoding="utf-8", errors="ignore")
     name = Path(f).name
     # Library stays hidden until AdSense approval: never Pin it.
@@ -26,7 +31,13 @@ for f in sorted(glob.glob(str(ROOT / "*-kavana.html")) + glob.glob(str(ROOT / "p
     desc = meta(s, 'name="description') or title
     img = meta(s, 'property="og:image') or BASE + "Assets/og-share.jpg"
     d = re.search(r'datePublished":"(\d{4}-\d{2}-\d{2})', s)
-    date = datetime.fromisoformat(d.group(1)).replace(tzinfo=timezone.utc) if d else datetime(2026, 11, 27, tzinfo=timezone.utc)
+    extra_date = dict(EXTRA).get(name)
+    if extra_date:
+        date = datetime.fromisoformat(extra_date).replace(tzinfo=timezone.utc)
+    elif d:
+        date = datetime.fromisoformat(d.group(1)).replace(tzinfo=timezone.utc)
+    else:
+        date = datetime(2026, 11, 27, tzinfo=timezone.utc)
     items.append((date, title[:100], BASE + name, desc[:500], img))
 items.sort(key=lambda x: x[0], reverse=True)
 
