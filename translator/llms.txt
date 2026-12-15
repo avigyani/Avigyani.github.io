@@ -10,7 +10,7 @@
 ## Related sites by Avigyani
 
 - [Avigyani Poetry](https://avigyani.com/): Kannada poems by ಅವಿಜ್ಞಾನಿ.
-- [Kannada Dictionary](https://avigyani.com/kannada-dictionary/): 139,991 Kannada words with English meanings.
+- [Kannada Dictionary](https://avigyani.com/kannada-dictionary/): 150k+ Kannada words (151,280) with English meanings.
 - [World News Live](https://avigyani.com/world-news-live/): Daily world news briefs.
 - [Prompt Engineering](https://avigyani.com/Prompt-engineering/): Free prompt library + advanced course.
 - [SpecArena](https://avigyani.com/specarena/): Compare mobiles, tablets, laptops and PCs, with phone reviews.
