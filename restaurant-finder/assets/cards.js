@@ -197,6 +197,16 @@ function enhanceStatic(){
   wireGallery(card.querySelector(".gal"));
  });
 }
+document.addEventListener("DOMContentLoaded",function(){
+ var nav=document.querySelector("header.top nav");
+ if(nav&&!nav.querySelector(".homebtn")){
+  var inR=location.pathname.indexOf("/restaurant-finder/r/")>-1;
+  var a=document.createElement("a");a.className="homebtn";a.href=inR?"../":"./";a.textContent="\u2302 Home";a.setAttribute("aria-label","Resto Guru home");
+  nav.insertBefore(a,nav.firstChild);
+ }
+ var logo=document.querySelector("header.top .logo");
+ if(logo){logo.setAttribute("aria-label","Resto Guru home");logo.title="Home";}
+});
 document.addEventListener("DOMContentLoaded",function(){if(location.pathname.indexOf("/r/")>-1){var h=document.querySelector("h1");var nm=h?h.textContent:"";var p=document.createElement("p");p.className="rg-note";p.innerHTML='🚫 Closed or wrong info? <a href="mailto:hospitalityabhi01@gmail.com?subject='+encodeURIComponent("Resto Guru report: "+nm)+"&body="+encodeURIComponent("Restaurant: "+nm+" ("+location.href+")\nIssue (closed / wrong phone / wrong address): ")+'">Report closed / wrong info</a> — we will check and remove or fix it.';var info=document.querySelector(".rg-info");if(info)info.appendChild(p);}});
 
 document.addEventListener("DOMContentLoaded",function(){

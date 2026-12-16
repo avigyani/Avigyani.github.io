@@ -57,7 +57,7 @@ document.querySelectorAll("#citychips .chip").forEach(ch=>ch.onclick=()=>{docume
    }
    const list=[...areas.values()].sort((a,b)=>a.pre-b.pre||a.label.localeCompare(b.label)).slice(0,4)
      .concat([...cuis].sort().slice(0,2).map(c=>({label:c,kind:"Cuisine",value:c})))
-     .concat(rests.sort((a,b)=>a.pre-b.pre||(b.rt||0)-(a.rt||0)||b.rv-a.rv).slice(0,6));
+     .concat(rests.sort((a,b)=>a.pre-b.pre||(b.rt||0)-(a.rt||0)||b.rv-a.rv||a.label.length-b.label.length).slice(0,6));
    render(list.slice(0,10));
  }
  q.addEventListener("input",suggest);
