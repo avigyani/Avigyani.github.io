@@ -1,4 +1,4 @@
-# Restaurant Guru — Bengaluru & Mangaluru
+# Resto Guru — Bengaluru & Mangaluru
 > Free directory of 6,696 restaurants, cafes and fast-food places in Bengaluru (6,475) and Mangaluru (221), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
 - Home / search: https://avigyani.com/restaurant-finder/
 - Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru.html

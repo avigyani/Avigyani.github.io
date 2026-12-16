@@ -1,4 +1,4 @@
-# Restaurant Guru — Bengaluru & Mangaluru (full)
+# Resto Guru — Bengaluru & Mangaluru (full)
 
 Free directory of restaurants, cafes and fast-food places in Bengaluru and Mangaluru, India. Data: OpenStreetMap (ODbL). Phone numbers shown only where present in OSM; never invented. Search: https://avigyani.com/restaurant-finder/
 List your restaurant FREE: https://avigyani.com/restaurant-finder/list-your-restaurant.html
