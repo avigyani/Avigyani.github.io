@@ -212,6 +212,7 @@ document.addEventListener("DOMContentLoaded",function(){if(location.pathname.ind
 document.addEventListener("DOMContentLoaded",function(){
  var form=document.getElementById("photoForm"); if(!form)return;
  var slug=(location.pathname.split("/").pop()||"").replace(".html","");
+ // Cloudflare KV photo worker (auto-add). Falls back to email if worker is down.
  var EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
  // minimal form: photo + Customer/Owner tick only
  form.querySelectorAll("label").forEach(function(l){var tx=l.textContent;if(/Your name|Your phone|Restaurant name|confirm I own/.test(tx))l.remove();});
@@ -223,13 +224,15 @@ document.addEventListener("DOMContentLoaded",function(){
  form.insertBefore(who,form.querySelector("button[type=submit]"));
  var btn=form.querySelector("button[type=submit]"); if(btn)btn.textContent="Upload photo";
  function status(s){var el=document.getElementById("upStatus");if(el)el.textContent=s;}
- function showPhoto(url,label){
+ function showPhoto(url,label,key){
    var gal=document.getElementById("gal"); if(!gal)return;
-   var d=document.createElement("div"); d.innerHTML='<figure style="margin:8px 0"><img src="'+url+'" alt="'+label+' photo" style="width:100%;border-radius:14px"><figcaption class="rg-note">'+label+' photo</figcaption></figure>';
+   var d=document.createElement("div"); d.innerHTML='<figure style="margin:8px 0"><img src="'+url+'" alt="'+label+' photo" loading="lazy" style="width:100%;border-radius:14px"><figcaption class="rg-note">'+label+' photo'+(key?' · <a href="#" class="rg-report">Report</a>':'')+'</figcaption></figure>';
    gal.appendChild(d);
+   var rb=d.querySelector(".rg-report");
+   if(rb)rb.addEventListener("click",function(e){e.preventDefault();fetch(EP+"/report?key="+encodeURIComponent(key),{method:"POST"}).then(function(){rb.textContent="Reported ✓";}).catch(function(){});});
  }
  // load existing auto photos
- fetch(EP+"/list?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer")})}).catch(function(){});
+ fetch(EP+"/list?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)})}).catch(function(){});
  form.addEventListener("submit",function(ev){
    ev.preventDefault();
    if(!file||!file.files[0])return;
@@ -244,7 +247,7 @@ document.addEventListener("DOMContentLoaded",function(){
        status("Upload ಆಗ್ತಿದೆ… "+Math.round(blob.size/1024)+" KB");
        var fd=new FormData(); fd.append("photo",blob,"photo.jpg"); fd.append("slug",slug); fd.append("who",whoVal);
        fetch(EP+"/upload",{method:"POST",body:fd}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
-         status("✅ Photo add ಆಯ್ತು!"); showPhoto(j.url,whoVal); form.reset();
+         status("✅ Photo add ಆಯ್ತು!"); showPhoto(j.url,whoVal,j.key); form.reset();
        }).catch(function(){
          status("Auto-upload ಇನ್ನೂ live ಇಲ್ಲ — email ಮೂಲಕ ಕಳಿಸ್ತಿದೆ…");
          // fallback: attach compressed blob to email form
