@@ -192,6 +192,56 @@ function enhanceStatic(){
  });
 }
 document.addEventListener("DOMContentLoaded",function(){if(location.pathname.indexOf("/r/")>-1){var h=document.querySelector("h1");var nm=h?h.textContent:"";var p=document.createElement("p");p.className="rg-note";p.innerHTML='🚫 Closed or wrong info? <a href="mailto:hospitalityabhi01@gmail.com?subject='+encodeURIComponent("Resto Guru report: "+nm)+"&body="+encodeURIComponent("Restaurant: "+nm+" ("+location.href+")\nIssue (closed / wrong phone / wrong address): ")+'">Report closed / wrong info</a> — we will check and remove or fix it.';var info=document.querySelector(".rg-info");if(info)info.appendChild(p);}});
+
+document.addEventListener("DOMContentLoaded",function(){
+ var form=document.getElementById("photoForm"); if(!form)return;
+ var slug=(location.pathname.split("/").pop()||"").replace(".html","");
+ var EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
+ // minimal form: photo + Customer/Owner tick only
+ form.querySelectorAll("label").forEach(function(l){var tx=l.textContent;if(/Your name|Your phone|Restaurant name|confirm I own/.test(tx))l.style.display="none";});
+ form.querySelectorAll("input").forEach(function(i){i.required=false;});
+ var file=form.querySelector('input[type=file]'); if(file)file.required=true;
+ var note=form.querySelector(".rg-note"); if(note)note.textContent="Photo compress ಆಗಿ upload ಆಗುತ್ತದೆ, page ನಲ್ಲಿ ತಕ್ಷಣ ಕಾಣುತ್ತದೆ.";
+ var who=document.createElement("div");
+ who.innerHTML='<label style="display:inline-block;margin-right:16px"><input type="radio" name="Who" value="Customer" checked> Customer</label><label style="display:inline-block"><input type="radio" name="Who" value="Owner"> Owner</label><p class="rg-note" id="upStatus"></p>';
+ form.insertBefore(who,form.querySelector("button[type=submit]"));
+ var btn=form.querySelector("button[type=submit]"); if(btn)btn.textContent="Upload photo";
+ function status(s){var el=document.getElementById("upStatus");if(el)el.textContent=s;}
+ function showPhoto(url,label){
+   var gal=document.getElementById("gal"); if(!gal)return;
+   var d=document.createElement("div"); d.innerHTML='<figure style="margin:8px 0"><img src="'+url+'" alt="'+label+' photo" style="width:100%;border-radius:14px"><figcaption class="rg-note">'+label+' photo</figcaption></figure>';
+   gal.appendChild(d);
+ }
+ // load existing auto photos
+ fetch(EP+"/list?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer")})}).catch(function(){});
+ form.addEventListener("submit",function(ev){
+   ev.preventDefault();
+   if(!file||!file.files[0])return;
+   var whoVal=(form.querySelector('input[name=Who]:checked')||{}).value||"Customer";
+   status("Compress ಮಾಡ್ತಿದೆ…");
+   var img=new Image(); var url=URL.createObjectURL(file.files[0]);
+   img.onload=function(){
+     var scale=Math.min(1,1200/Math.max(img.width,img.height));
+     var c=document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+     c.toBlob(function(blob){
+       status("Upload ಆಗ್ತಿದೆ… "+Math.round(blob.size/1024)+" KB");
+       var fd=new FormData(); fd.append("photo",blob,"photo.jpg"); fd.append("slug",slug); fd.append("who",whoVal);
+       fetch(EP+"/upload",{method:"POST",body:fd}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+         status("✅ Photo add ಆಯ್ತು!"); showPhoto(j.url,whoVal); form.reset();
+       }).catch(function(){
+         status("Auto-upload ಇನ್ನೂ live ಇಲ್ಲ — email ಮೂಲಕ ಕಳಿಸ್ತಿದೆ…");
+         // fallback: attach compressed blob to email form
+         var dt=new DataTransfer(); dt.items.add(new File([blob],"photo.jpg",{type:"image/jpeg"})); file.files=dt.files;
+         var h=document.createElement("input");h.type="hidden";h.name="Who";h.value=whoVal;form.appendChild(h);
+         form.submit();
+       });
+     },"image/jpeg",0.8);
+   };
+   img.src=url;
+ });
+});
+
 window.RG={gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhanceStatic);
 else enhanceStatic();
