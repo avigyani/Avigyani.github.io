@@ -108,10 +108,10 @@ function addPhotoSlide(gal,url,label,key){
  if(rb)rb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
   fetch(PHOTO_EP+"/report?key="+encodeURIComponent(key),{method:"POST"}).then(function(){rb.textContent="Reported ✓";}).catch(function(){});});
 }
-function loadWorkerPhotos(gal,slug){
+function loadWorkerPhotos(gal,slug,once){
  if(!gal||!slug)return;
  try{JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]").forEach(function(ph){addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key)});}catch(e){}
- [0,8000,20000].forEach(function(delay){
+ (once?[0]:[0,8000,20000]).forEach(function(delay){
   setTimeout(function(){
    fetch(PHOTO_EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"})
     .then(function(r){return r.json()})
@@ -122,6 +122,16 @@ function loadWorkerPhotos(gal,slug){
     })}).catch(function(){});
   },delay);
  });
+}
+
+/* card slider: load uploaded photos only when card scrolls into view */
+var cardPhotoIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){cardPhotoIO.unobserve(e.target);
+  loadWorkerPhotos(e.target,e.target.dataset.photoslug,true);}});
+},{rootMargin:"200px"}):null;
+function lazyCardPhotos(gal,slug){
+ if(!gal||!slug||gal.dataset.photoload)return;gal.dataset.photoload="1";gal.dataset.photoslug=slug;
+ if(cardPhotoIO)cardPhotoIO.observe(gal);else loadWorkerPhotos(gal,slug,true);
 }
 
 /* ---- detail modal ---- */
@@ -245,6 +255,7 @@ function enhanceStatic(){
     var h3=card.querySelector("h3")||card.querySelector("h2");
     if(h3&&!h3.querySelector("a"))h3.innerHTML='<a href="r/'+slug+'.html">'+h3.innerHTML+'</a>';
     if(rec&&rec.rt&&h3&&!card.querySelector(".rating"))h3.insertAdjacentHTML("afterend",ratingHtml(rec.rt,rec.rv,rec.rs));
+    lazyCardPhotos(card.querySelector(".gal"),slug);
     card.addEventListener("click",function(e){
      if(e.target.closest(".gal,.call,a"))return;location.href="r/"+slug+".html";});
    }else{
@@ -324,7 +335,7 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 
-window.RG={rating:ratingHtml,gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
+window.RG={rating:ratingHtml,gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc,lazyCardPhotos:lazyCardPhotos,loadWorkerPhotos:loadWorkerPhotos};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhanceStatic);
 else enhanceStatic();
 })();
