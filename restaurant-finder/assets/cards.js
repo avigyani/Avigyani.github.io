@@ -126,6 +126,35 @@ function openDetail(d){
  modal.querySelector(".rg-sheet").scrollTop=0;
 }
 
+
+/* ---- resolve a static card to its own restaurant page ---- */
+var dataPromise=null;
+function loadData(){
+ if(!dataPromise){
+  dataPromise=Promise.all(["data/bengaluru.json","data/mangaluru.json"].map(function(u){
+   return fetch(u).then(function(r){return r.json()});}))
+   .then(function(parts){return parts[0].concat(parts[1])})
+   .catch(function(){return []});
+ }
+ return dataPromise;
+}
+function resolveSlug(d,cb){
+ loadData().then(function(all){
+  var best=null,bestScore=0;
+  for(var i=0;i<all.length;i++){
+   var r=all[i];if(r.n!==d.name)continue;
+   var sc=0;
+   if(d.phone&&r.p===d.phone)sc+=8;
+   if(d.address&&r.ad===d.address)sc+=8;
+   if(d.address===(r.a+", "+r.c))sc+=4;
+   if(d.cuisine&&d.cuisine===(r.cu.length?r.cu.join(" \u00b7 "):r.t))sc+=2;
+   if(d.type===r.t)sc+=1;
+   if(d.hours&&r.h===d.hours)sc+=2;
+   if(sc>bestScore){bestScore=sc;best=r}
+  }
+  cb(best&&best.s?best.s:null);
+ });
+}
 /* ---- enhance static landing-page cards ---- */
 function enhanceStatic(){
  document.querySelectorAll(".card:not([data-rg])").forEach(function(card){
@@ -138,12 +167,23 @@ function enhanceStatic(){
   var call=card.querySelector(".call");
   var phone=call?call.getAttribute("href").replace(/^tel:/,""):"";
   card.insertAdjacentHTML("afterbegin",gallery(cu,tag));
-  var row=card.querySelector(".row");
-  if(row)row.insertAdjacentHTML("beforeend",'<button class="morebtn" type="button">More ›</button>');
   var d={name:name.trim(),cuisine:cu.trim(),type:tag.trim(),area:"",address:loc.trim(),hours:hours.trim(),phone:phone};
-  card.querySelector(".morebtn")&&card.querySelector(".morebtn").addEventListener("click",function(e){e.stopPropagation();openDetail(d)});
-  card.addEventListener("click",function(e){
-   if(e.target.closest(".gal,.call,.morebtn"))return;openDetail(d);});
+  var rowEl=card.querySelector(".row");
+  if(rowEl)rowEl.insertAdjacentHTML("beforeend",'<a class="morebtn" href="#">More ›</a>');
+  var moreLink=card.querySelector("a.morebtn");
+  resolveSlug(d,function(slug){
+   if(slug){
+    moreLink.href="r/"+slug+".html";
+    var h3=card.querySelector("h3");
+    if(h3&&!h3.querySelector("a"))h3.innerHTML='<a href="r/'+slug+'.html">'+h3.innerHTML+'</a>';
+    card.addEventListener("click",function(e){
+     if(e.target.closest(".gal,.call,a"))return;location.href="r/"+slug+".html";});
+   }else{
+    moreLink.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();openDetail(d)});
+    card.addEventListener("click",function(e){
+     if(e.target.closest(".gal,.call,.morebtn"))return;openDetail(d);});
+   }
+  });
   wireGallery(card.querySelector(".gal"));
  });
 }

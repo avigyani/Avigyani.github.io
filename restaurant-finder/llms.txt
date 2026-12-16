@@ -349,3 +349,6 @@
 - Best Restaurants in Kulai, Mangaluru: https://avigyani.com/restaurant-finder/best-restaurants-in-kulai-mangaluru.html
 - Best Restaurants in Mukka, Mangaluru: https://avigyani.com/restaurant-finder/best-restaurants-in-mukka-mangaluru.html
 - Best Restaurants in Surathkal, Mangaluru: https://avigyani.com/restaurant-finder/best-restaurants-in-surathkal-mangaluru.html
+
+## Restaurant pages
+Every restaurant has its own page at https://avigyani.com/restaurant-finder/r/<slug>.html with phone number, address, cuisine, area and opening hours where available in OpenStreetMap data (6,696 pages: Bengaluru 6,475, Mangaluru 221).
