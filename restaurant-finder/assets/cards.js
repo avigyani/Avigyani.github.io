@@ -106,9 +106,23 @@ function openDetail(d){
   +'<div class="rg-info"><h2>'+esc(d.name)+'</h2>'+rows
   +(d.phone?'<a class="call big" href="tel:'+esc(d.phone)+'">📞 Call '+esc(d.phone)+'</a>'
             :'<p class="nophone">Phone number not listed yet. Is this your restaurant? List it free on Resto Guru.</p>')
+  +'<button class="addphoto" type="button">📷 Missing your photo? Add here</button>'
+  +'<form class="photoform" hidden action="https://formsubmit.co/nizampj23@gmail.com" method="POST" enctype="multipart/form-data">'
+  +'<input type="hidden" name="_subject" value="Resto Guru photo submission">'
+  +'<input type="hidden" name="_captcha" value="false">'
+  +'<input type="hidden" name="_next" value="https://avigyani.com/restaurant-finder/?photo=thanks">'
+  +'<label>Restaurant name<input name="Restaurant" readonly value="'+esc(d.name)+'"></label>'
+  +'<label>Your name *<input name="Your name" required></label>'
+  +'<label>Your phone *<input name="Your phone" type="tel" required></label>'
+  +'<label>Photo *<input name="attachment" type="file" accept="image/*" required></label>'
+  +'<label class="consent"><input type="checkbox" required> I confirm I own this photo / have permission to share it.</label>'
+  +'<p class="rg-note">Photos are reviewed before publishing — they do not appear on the site automatically.</p>'
+  +'<button class="btn" type="submit">Send photo for review</button></form>'
   +'<p class="rg-note">Photos shown are generic cuisine illustrations, not photos of this restaurant.</p></div>';
  modal.hidden=false;document.body.style.overflow="hidden";
  wireGallery(modal.querySelector(".gal"));
+ var ap=modal.querySelector(".addphoto"),pf=modal.querySelector(".photoform");
+ if(ap&&pf)ap.addEventListener("click",function(){pf.hidden=!pf.hidden;ap.textContent=pf.hidden?"📷 Missing your photo? Add here":"✕ Close photo form"});
  modal.querySelector(".rg-sheet").scrollTop=0;
 }
 
