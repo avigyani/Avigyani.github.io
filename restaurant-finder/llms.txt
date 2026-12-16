@@ -1,5 +1,5 @@
 # Resto Guru — Bengaluru & Mangaluru
-> Free directory of 6,696 restaurants, cafes and fast-food places in Bengaluru (6,475) and Mangaluru (221), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
+> Free directory of 6,698 restaurants, cafes and fast-food places in Bengaluru (6,477) and Mangaluru (221), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
 - Home / search: https://avigyani.com/restaurant-finder/
 - Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru.html
 - Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru-restaurants.html
@@ -351,4 +351,4 @@
 - Best Restaurants in Surathkal, Mangaluru: https://avigyani.com/restaurant-finder/best-restaurants-in-surathkal-mangaluru.html
 
 ## Restaurant pages
-Every restaurant has its own page at https://avigyani.com/restaurant-finder/r/<slug>.html with phone number, address, cuisine, area and opening hours where available in OpenStreetMap data (6,696 pages: Bengaluru 6,475, Mangaluru 221).
+Every restaurant has its own page at https://avigyani.com/restaurant-finder/r/<slug>.html with phone number, address, cuisine, area and opening hours where available in OpenStreetMap data (6,698 pages: Bengaluru 6,477, Mangaluru 221).
