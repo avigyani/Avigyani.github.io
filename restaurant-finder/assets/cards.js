@@ -1,5 +1,7 @@
 /* Cloudflare Web Analytics (same token as avigyani.com) */
 (function(){var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",JSON.stringify({token:"2b2821f9a88e46babf6dc936bd78f0c9"}));document.head.appendChild(s);})();
+/* Accessibility: ensure every select/input has an accessible name */
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("select,input,textarea").forEach(function(e){if(!e.getAttribute("aria-label")&&!e.id){e.setAttribute("aria-label",e.name||e.placeholder||"Form field");}else if(!e.getAttribute("aria-label")&&e.id&&!document.querySelector('label[for="'+e.id+'"]')){e.setAttribute("aria-label",e.id.replace(/[-_]/g," "));}});});
 /* Resto Guru card gallery + detail view.
    Visuals are generic cuisine illustrations (SVG), NOT photos of the restaurant.
    Real photos would need the restaurant's own permission; GBP/Google photos are not used. */
