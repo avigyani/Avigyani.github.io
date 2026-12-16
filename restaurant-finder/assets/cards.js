@@ -224,15 +224,28 @@ document.addEventListener("DOMContentLoaded",function(){
  form.insertBefore(who,form.querySelector("button[type=submit]"));
  var btn=form.querySelector("button[type=submit]"); if(btn)btn.textContent="Upload photo";
  function status(s){var el=document.getElementById("upStatus");if(el)el.textContent=s;}
+ var shown={};
+ function cachePhoto(url,label,key){
+   try{var k="rg-photos-"+slug;var arr=JSON.parse(localStorage.getItem(k)||"[]");
+   if(!arr.some(function(p){return p.key===key||p.url===url})){arr.push({url:url,who:label,key:key});localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}}catch(e){}
+ }
  function showPhoto(url,label,key){
    var gal=document.getElementById("gal"); if(!gal)return;
+   var id=key||url; if(shown[id])return; shown[id]=1;
+   cachePhoto(url,label,key);
    var d=document.createElement("div"); d.innerHTML='<figure style="margin:8px 0"><img src="'+url+'" alt="'+label+' photo" loading="lazy" style="width:100%;border-radius:14px"><figcaption class="rg-note">'+label+' photo'+(key?' · <a href="#" class="rg-report">Report</a>':'')+'</figcaption></figure>';
    gal.appendChild(d);
    var rb=d.querySelector(".rg-report");
    if(rb)rb.addEventListener("click",function(e){e.preventDefault();fetch(EP+"/report?key="+encodeURIComponent(key),{method:"POST"}).then(function(){rb.textContent="Reported ✓";}).catch(function(){});});
  }
- // load existing auto photos
- fetch(EP+"/list?slug="+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)})}).catch(function(){});
+ // show locally-known photos at once (KV list can take ~1 min to propagate after upload)
+ try{JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]").forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)});}catch(e){}
+ // load existing auto photos; retry a few times for KV eventual consistency
+ [0,8000,20000].forEach(function(delay){
+   setTimeout(function(){
+     fetch(EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)})}).catch(function(){});
+   },delay);
+ });
  form.addEventListener("submit",function(ev){
    ev.preventDefault();
    if(!file||!file.files[0])return;
