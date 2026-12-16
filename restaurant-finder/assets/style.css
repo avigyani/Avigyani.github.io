@@ -33,3 +33,38 @@ main{max-width:1100px;margin:auto;padding:0 16px 40px}
 .faq details{border-bottom:1px solid #eee;padding:12px 0}.faq summary{font-weight:700;cursor:pointer}
 .linkcloud{display:flex;flex-wrap:wrap;gap:8px}.linkcloud a{background:#fff3e0;color:#bf360c;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:14px}
 footer{text-align:center;padding:26px 16px;color:#666;font-size:14px}footer a{color:#c62828}
+
+/* Resto Guru EazyDiner-style cards: swipe gallery + More details */
+.card{padding:0;overflow:hidden;gap:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0002}
+.card h3{padding:14px 16px 2px;font-size:19px}
+.card .cu{padding:0 16px}
+.card .loc,.card .hours{padding:2px 16px 0}
+.card .row{padding:12px 16px 16px}
+.gal{position:relative;overflow:hidden;background:#eee}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .slide{flex:0 0 100%;scroll-snap-align:start}
+.gal .slide svg{display:block;width:100%;height:168px}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gbtn.prev{left:8px}.gbtn.next{right:8px}
+.gal .dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.gal .dots i{width:7px;height:7px;border-radius:50%;background:#fff9}
+.gal .dots i.on{background:#fff;width:18px;border-radius:4px}
+.gal .illus{position:absolute;top:9px;left:9px;background:#0008;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:4px 9px;border-radius:20px}
+.morebtn{border:2px solid #c62828;background:#fff;color:#c62828;font-weight:800;padding:8px 16px;border-radius:30px;cursor:pointer;font-size:14px}
+.morebtn:hover{background:#c62828;color:#fff}
+.rg-modal{position:fixed;inset:0;z-index:50}
+.rg-modal[hidden]{display:none}
+.rg-back{position:absolute;inset:0;background:#000a}
+.rg-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px #0006}
+.rg-sheet .gal .slide svg{height:230px}
+.rg-x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:17px;cursor:pointer}
+.rg-info{padding:18px 22px 24px}
+.rg-info h2{margin:0 0 12px;font-size:25px}
+.drow{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f0e6da;font-size:15px}
+.drow span{flex:0 0 118px;color:#888;font-weight:700}
+.drow b{font-weight:600;color:#333}
+.call.big{display:block;text-align:center;margin-top:18px;padding:15px;font-size:17px}
+.rg-note{color:#999;font-size:12.5px;margin:14px 0 0}
+@media(max-width:560px){.gal .slide svg{height:150px}.rg-sheet .gal .slide svg{height:190px}.grid{grid-template-columns:1fr}}

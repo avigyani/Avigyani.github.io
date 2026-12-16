@@ -1,0 +1,139 @@
+/* Resto Guru card gallery + detail view.
+   Visuals are generic cuisine illustrations (SVG), NOT photos of the restaurant.
+   Real photos would need the restaurant's own permission; GBP/Google photos are not used. */
+(function(){
+"use strict";
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+
+/* cuisine -> [label, hue, icon] */
+var RULES=[
+ [/seafood|fish|coastal|mangalorean|tulu/i,"Seafood",199,"fish"],
+ [/pizza|italian/i,"Pizza & Italian",16,"pizza"],
+ [/burger/i,"Burgers",32,"burger"],
+ [/biryani|mughlai|hyderabadi/i,"Biryani",36,"pot"],
+ [/chinese|asian|thai|noodle|momos|tibetan|korean|japanese|sushi/i,"Asian",4,"bowl"],
+ [/coffee|cafe|tea/i,"Cafe & Coffee",26,"coffee"],
+ [/bakery|cake|dessert|sweet|ice.?cream/i,"Bakery & Desserts",330,"cake"],
+ [/south.?indian|dosa|idli|udupi|kerala|malabar/i,"South Indian",96,"dosa"],
+ [/north.?indian|punjabi|tandoor|kebab|barbecue|bbq/i,"North Indian",22,"skewer"],
+ [/andhra|telugu/i,"Andhra",8,"thali"],
+ [/bar|pub|brew/i,"Bar & Kitchen",262,"glass"],
+ [/fast.?food|snack|chaat|street/i,"Fast Food",44,"burger"],
+ [/veg|jain/i,"Pure Veg",122,"thali"],
+ [/continental|american|mexican|european/i,"Continental",210,"cloche"],
+ [/arab|lebanese|middle/i,"Arabian",42,"skewer"],
+ [/juice|shake/i,"Juices & Shakes",160,"glass"]
+];
+function theme(cu,type){
+ var s=(cu||"")+" "+(type||"");
+ for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(s))return{label:RULES[i][1],hue:RULES[i][2],icon:RULES[i][3]};
+ if(/cafe/i.test(type||""))return{label:"Cafe",hue:26,icon:"coffee"};
+ if(/fast/i.test(type||""))return{label:"Fast Food",hue:44,icon:"burger"};
+ return{label:"Restaurant",hue:14,icon:"cloche"};
+}
+var ICONS={
+ cloche:'<path d="M20 78a40 40 0 0 1 80 0Z" fill="#fff"/><rect x="12" y="82" width="96" height="6" rx="3" fill="#fff"/><circle cx="60" cy="34" r="6" fill="#fff"/>',
+ pizza:'<path d="M22 30h76L60 98Z" fill="#fff"/><circle cx="48" cy="48" r="7" fill="HUE"/><circle cx="72" cy="48" r="7" fill="HUE"/><circle cx="60" cy="68" r="7" fill="HUE"/>',
+ burger:'<path d="M24 52a36 22 0 0 1 72 0Z" fill="#fff"/><rect x="22" y="58" width="76" height="8" rx="4" fill="#fff"/><path d="M24 72h72a36 16 0 0 1-72 0Z" fill="#fff"/>',
+ fish:'<path d="M14 60Q44 28 78 60Q44 92 14 60Z" fill="#fff"/><path d="M78 60l26-18v36Z" fill="#fff"/><circle cx="34" cy="54" r="5" fill="HUE"/>',
+ coffee:'<path d="M28 44h52v28a18 18 0 0 1-18 18H46a18 18 0 0 1-18-18Z" fill="#fff"/><path d="M80 50h8a12 12 0 0 1 0 24h-10" fill="none" stroke="#fff" stroke-width="7"/><path d="M44 32c0-6 8-6 8-12M62 32c0-6 8-6 8-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ cake:'<rect x="26" y="58" width="68" height="34" rx="5" fill="#fff"/><path d="M26 58c8 10 14-4 22 4s14-6 22 0 14-4 24-4v-8H26Z" fill="#fff"/><rect x="56" y="30" width="7" height="20" fill="#fff"/><circle cx="60" cy="24" r="6" fill="#fff"/>',
+ bowl:'<path d="M18 56h84a42 34 0 0 1-84 0Z" fill="#fff"/><path d="M34 44c6-10 16-10 26-4M62 40c8-8 18-8 26-2" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M78 16l14 22M92 14l8 24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ dosa:'<path d="M60 16 102 92H18Z" fill="#fff"/><circle cx="60" cy="66" r="13" fill="HUE"/><circle cx="60" cy="66" r="6" fill="#fff"/>',
+ pot:'<path d="M26 52h68l-6 38a8 8 0 0 1-8 7H40a8 8 0 0 1-8-7Z" fill="#fff"/><ellipse cx="60" cy="50" rx="38" ry="9" fill="#fff"/><circle cx="46" cy="44" r="6" fill="#fff"/><circle cx="62" cy="40" r="7" fill="#fff"/><circle cx="76" cy="45" r="5" fill="#fff"/>',
+ skewer:'<path d="M34 96 84 24" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="74" r="13" fill="#fff"/><circle cx="62" cy="56" r="13" fill="#fff"/><circle cx="76" cy="38" r="13" fill="#fff"/>',
+ thali:'<circle cx="60" cy="60" r="42" fill="#fff"/><circle cx="44" cy="48" r="11" fill="HUE"/><circle cx="76" cy="48" r="11" fill="HUE"/><circle cx="60" cy="76" r="13" fill="HUE"/>',
+ glass:'<path d="M38 22h44l-6 70H44Z" fill="#fff"/><path d="M66 22l16-14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="52" r="6" fill="HUE"/><circle cx="68" cy="70" r="5" fill="HUE"/>'
+};
+function slide(t,variant,label){
+ var h=t.hue,icon=ICONS[t.icon].split("HUE").join("hsl("+h+",72%,42%)");
+ var bg=["linear-gradient(135deg,hsl("+h+",78%,46%),hsl("+((h+38)%360)+",82%,34%))",
+         "linear-gradient(150deg,hsl("+((h+24)%360)+",76%,40%),hsl("+h+",80%,30%))",
+         "linear-gradient(120deg,hsl("+h+",70%,34%),hsl("+((h+55)%360)+",78%,44%))"][variant];
+ var deco=variant===1
+  ?'<circle cx="88%" cy="16%" r="46" fill="#ffffff22"/><circle cx="8%" cy="88%" r="60" fill="#ffffff1a"/>'
+  :variant===2?'<circle cx="12%" cy="14%" r="34" fill="#ffffff20"/><circle cx="92%" cy="86%" r="52" fill="#ffffff18"/>'
+  :'<circle cx="90%" cy="84%" r="58" fill="#ffffff1c"/><circle cx="6%" cy="12%" r="30" fill="#ffffff16"/>';
+ var main=variant===1
+  ?'<text x="50%" y="54%" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#fff">'+esc(label)+'</text><text x="50%" y="66%" text-anchor="middle" font-size="11" letter-spacing="3" fill="#ffffffcc">RESTO GURU</text>'
+  :'<g transform="translate(70,26) scale(1.0)">'+icon+'</g>';
+ return '<div class="slide" style="background:'+bg+'"><svg viewBox="0 0 260 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+deco+main+'</svg></div>';
+}
+function gallery(cu,type){
+ var t=theme(cu,type);
+ return '<div class="gal"><div class="track">'+slide(t,0)+slide(t,1,t.label)+slide(t,2)+'</div>'
+  +'<button class="gbtn prev" type="button" aria-label="Previous">‹</button><button class="gbtn next" type="button" aria-label="Next">›</button>'
+  +'<span class="illus">Cuisine illustration</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>';
+}
+function wireGallery(gal){
+ if(!gal||gal.dataset.wired)return;gal.dataset.wired="1";
+ var track=gal.querySelector(".track"),dots=gal.querySelectorAll(".dots i");
+ function go(d){track.scrollBy({left:d*track.clientWidth,behavior:"smooth"})}
+ gal.querySelector(".prev").addEventListener("click",function(e){e.stopPropagation();go(-1)});
+ gal.querySelector(".next").addEventListener("click",function(e){e.stopPropagation();go(1)});
+ var tick=false;
+ track.addEventListener("scroll",function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){tick=false;
+   var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+   dots.forEach(function(d,j){d.classList.toggle("on",j===i)});});
+ },{passive:true});
+}
+
+/* ---- detail modal ---- */
+var modal=null;
+function ensureModal(){
+ if(modal)return modal;
+ modal=document.createElement("div");modal.className="rg-modal";modal.hidden=true;
+ modal.innerHTML='<div class="rg-back"></div><div class="rg-sheet" role="dialog" aria-modal="true">'
+  +'<button class="rg-x" type="button" aria-label="Close">✕</button><div class="rg-body"></div></div>';
+ document.body.appendChild(modal);
+ modal.querySelector(".rg-back").addEventListener("click",close);
+ modal.querySelector(".rg-x").addEventListener("click",close);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+ return modal;
+}
+function close(){if(modal){modal.hidden=true;document.body.style.overflow=""}}
+function openDetail(d){
+ ensureModal();
+ var rows="";
+ if(d.cuisine)rows+='<div class="drow"><span>Cuisine</span><b>'+esc(d.cuisine)+'</b></div>';
+ if(d.type)rows+='<div class="drow"><span>Type</span><b>'+esc(d.type)+'</b></div>';
+ if(d.area)rows+='<div class="drow"><span>Area</span><b>'+esc(d.area)+'</b></div>';
+ if(d.address)rows+='<div class="drow"><span>Address</span><b>'+esc(d.address)+'</b></div>';
+ if(d.hours)rows+='<div class="drow"><span>Opening hours</span><b>'+esc(d.hours)+'</b></div>';
+ modal.querySelector(".rg-body").innerHTML=gallery(d.cuisine,d.type)
+  +'<div class="rg-info"><h2>'+esc(d.name)+'</h2>'+rows
+  +(d.phone?'<a class="call big" href="tel:'+esc(d.phone)+'">📞 Call '+esc(d.phone)+'</a>'
+            :'<p class="nophone">Phone number not listed yet. Is this your restaurant? List it free on Resto Guru.</p>')
+  +'<p class="rg-note">Photos shown are generic cuisine illustrations, not photos of this restaurant.</p></div>';
+ modal.hidden=false;document.body.style.overflow="hidden";
+ wireGallery(modal.querySelector(".gal"));
+ modal.querySelector(".rg-sheet").scrollTop=0;
+}
+
+/* ---- enhance static landing-page cards ---- */
+function enhanceStatic(){
+ document.querySelectorAll(".card:not([data-rg])").forEach(function(card){
+  card.dataset.rg="1";
+  var name=(card.querySelector("h3")||{}).textContent||"";
+  var cu=(card.querySelector(".cu")||{}).textContent||"";
+  var loc=((card.querySelector(".loc")||{}).textContent||"").replace(/^📍\s*/,"");
+  var hours=((card.querySelector(".hours")||{}).textContent||"").replace(/^🕐\s*/,"");
+  var tag=(card.querySelector(".tag")||{}).textContent||"";
+  var call=card.querySelector(".call");
+  var phone=call?call.getAttribute("href").replace(/^tel:/,""):"";
+  card.insertAdjacentHTML("afterbegin",gallery(cu,tag));
+  var row=card.querySelector(".row");
+  if(row)row.insertAdjacentHTML("beforeend",'<button class="morebtn" type="button">More ›</button>');
+  var d={name:name.trim(),cuisine:cu.trim(),type:tag.trim(),area:"",address:loc.trim(),hours:hours.trim(),phone:phone};
+  card.querySelector(".morebtn")&&card.querySelector(".morebtn").addEventListener("click",function(e){e.stopPropagation();openDetail(d)});
+  card.addEventListener("click",function(e){
+   if(e.target.closest(".gal,.call,.morebtn"))return;openDetail(d);});
+  wireGallery(card.querySelector(".gal"));
+ });
+}
+window.RG={gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhanceStatic);
+else enhanceStatic();
+})();
