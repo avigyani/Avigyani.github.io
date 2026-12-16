@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avigyani.com/restaurant-finder/sitemap.xml

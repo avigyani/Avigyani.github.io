@@ -1,0 +1,82 @@
+# Restaurant Finder — Bengaluru & Mangaluru (full)
+
+Free directory of restaurants, cafes and fast-food places in Bengaluru and Mangaluru, India. Data: OpenStreetMap (ODbL). Phone numbers shown only where present in OSM; never invented. Search: https://avigyani.com/restaurant-finder/
+
+## Bengaluru (6200 places) — sample with phone numbers
+- 1882 Restaurant — Global, Whitefield — Phone: +916366435034
+- 1947 Restaurant — Indian — Phone: 08026791213
+- 1966 — Indian, Marathi — Phone: +918387081111
+- 23rd Street Pizza — Pizza, Ashok Nagar — Phone: +919902866933
+- 24th Main Pan Indian Bistro — Indian, Chinese — Phone: +919900092564
+- 3 Ediots — Chinese, Indian — Phone: +919620633312
+- 69 Second — Restaurant — Phone: +919986383678
+- 7 Plates — Regional — Phone: 07829779997
+- A1 Biryani Restaurant — Regional — Phone: +917411144480
+- ASEAN - On The Edge — Asian — Phone: +918025136611
+- Aaha Bhojanam — Indian, Chinese — Phone: +918125592559
+- Abc Resto — Indian, Japanese — Phone: +9180425655
+- Absolute Barbecue — Barbecue, Marathahalli — Phone: +918088922203
+- Addiction — Pizza, Burger, Italian, Ice Cream — Phone: +919538172727
+- Adyar Ananda Bhavan — Regional — Phone: +917795073031
+- Adyar Ananda Bhavan — Regional — Phone: +919902990811
+- Adyar Ananda Bhavan — Regional — Phone: +918042123599
+- Adyar Ananda Bhavan — Regional — Phone: +918041515454
+- Adyar Ananda Bhavan — Regional — Phone: +918041673999
+- Adyar Ananda Bhavan — Regional — Phone: +914442333333
+- Adyar Ananda Bhavan — Regional — Phone: +919886952681
+- Adyar Ananda Bhavan — Regional — Phone: 918025448999
+- Adyar Ananda Bhavan — Regional — Phone: 918041280909
+- Adyar Ananda Bhavan — Regional — Phone: +918041203999
+- Adyar Ananda Bhavan — South Indian — Phone: +918026746999
+- Adyar Ananda Bhavan — Regional — Phone: 919886823031
+- Adyar Ananda Bhavan — Regional — Phone: +918042058999
+- Adyar Ananda Bhavan — Regional — Phone: +918041518999
+- Adyar Ananda Bhavan — Regional — Phone: +918041485899
+- Adyar Ananda Bhavan — Regional — Phone: +918041242999
+- Adyar Ananda Bhavan — Regional — Phone: +9107338816688
+- Ahaar Family Restaurant — Restaurant — Phone: +919739505169
+- Aioli BBQ & Grill Smoke House — Mediterranean — Phone: 08069990174
+- Aioli BBQ & Grill Smoke House — Regional — Phone: 08069990174
+- Al Bek — Restaurant — Phone: 08023461077
+- Al Khair Restaurant — Regional — Phone: 08023651666
+- Ali's Juice Centre — Juice — Phone: +91953855539
+- Alt Pizza — Pizza, Koramangala — Phone: +918123892268
+- Amandé Patisserie — Regional — Phone: 08026761080
+- Amaravathi Palace — Indian — Phone: +917337791777
+- Ambika Veg Restaurant — Regional — Phone: 08041214708
+- Amiel Gourmet — French, Sahakar Nagar — Phone: +918884441259
+- Ammi's Biryani — Regional — Phone: +918067977777
+- Ammis Biryani — Regional — Phone: 08039457777
+- Andhra Mess — Restaurant — Phone: +918105484344
+- Andrea's Brasserie — Italian, Yelahanka — Phone: 8588823878
+- Antarastriya — Regional — Phone: +919741412613
+- Aramane Hotel — Regional — Phone: +919986626663
+- Asha Sweet Center — Fast Food — Phone: 08042067320
+- Asha Tiffins — Restaurant — Phone: +917406960748
+- Ayda Restaurant — Indian — Phone: 08042124293
+- Ayodhya Upachar — Regional — Phone: 09901393214
+- BNG Dining — Chinese, Chicken, Asian, Indian — Phone: 7259452829
+- Baan Phad Thai — Thai — Phone: 8971202645
+- Babai Tiffins — Restaurant — Phone: +918050000612
+- Bageecha Family Restaurant — Restaurant — Phone: +918028525124
+- Bahuka — Indian — Phone: +918747889996
+- Baisakhi Vegetarian Restaurant — Regional — Phone: +918065339999
+- Bakasur — Restaurant — Phone: +918792000390
+- Bakery World — Regional — Phone: 08040937384
+
+## Mangaluru (187 places) — sample with phone numbers
+- Bake Studio — Pizza, Burger, Sandwich, Cake — Phone: +918151913000
+- Cafe Coffee Day — Coffee Shop — Phone: 08246450670
+- Chefs Chinese Restaurant — Chinese — Phone: 08242203303
+- Dinki Dine — Regional — Phone: +9108242222213
+- Hotel Sri Devi — Indian, Regional — Phone: 08242485997
+- Indian Fast Food — Chinese — Phone: +919851491244
+- Kobe Sizzlers — Pizza, Sizzlers, Burger, Steak House — Phone: 08244261234
+- Midnight Bistro — Pizza, Burger, Italian, Chinese — Phone: +919741428235
+- New City Lunch Home — Indian, South Indian — Phone: +918050825253
+- Ramen House 1974 — Ramen — Phone: +919019891974
+- Scoopz & Smilez — Cafe — Phone: +917022106029
+- The Cafe Lounge — Cafe — Phone: 08242432422
+- The Chocolate Confectionery — Cafe — Phone: +918884918744
+- The Sailors Bistro — Cafe — Phone: 9110417327
+- Whiteroom Deli — Cafe — Phone: +918095525555

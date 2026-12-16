@@ -1,0 +1,38 @@
+# Restaurant Finder — Bengaluru & Mangaluru
+> Free directory of 6,387 restaurants, cafes and fast-food places in Bengaluru (6,200) and Mangaluru (187), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
+- Home / search: https://avigyani.com/restaurant-finder/
+- Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru.html
+- Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru-restaurants.html
+- Cafes in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru-cafes.html
+- Fast Food Places in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru-fast-food-places.html
+- Indian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/indian-restaurants-in-bengaluru.html
+- Coffee Shop Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/coffee-shop-restaurants-in-bengaluru.html
+- Pizza Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/pizza-restaurants-in-bengaluru.html
+- Burger Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/burger-restaurants-in-bengaluru.html
+- Chinese Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/chinese-restaurants-in-bengaluru.html
+- Juice Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/juice-restaurants-in-bengaluru.html
+- Chicken Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/chicken-restaurants-in-bengaluru.html
+- South Indian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/south-indian-restaurants-in-bengaluru.html
+- Sandwich Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/sandwich-restaurants-in-bengaluru.html
+- Asian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/asian-restaurants-in-bengaluru.html
+- Italian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/italian-restaurants-in-bengaluru.html
+- Tea Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/tea-restaurants-in-bengaluru.html
+- Ice Cream Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/ice-cream-restaurants-in-bengaluru.html
+- Mexican Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/mexican-restaurants-in-bengaluru.html
+- American Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/american-restaurants-in-bengaluru.html
+- North Indian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/north-indian-restaurants-in-bengaluru.html
+- International Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/international-restaurants-in-bengaluru.html
+- Restaurants in Ashok Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ashok-nagar-bengaluru.html
+- Restaurants in Yelahanka, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-yelahanka-bengaluru.html
+- Restaurants in Indiranagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-indiranagar-bengaluru.html
+- Restaurants in Koramangala, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-koramangala-bengaluru.html
+- Restaurants in Sampangi Rama Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sampangi-rama-nagar-bengaluru.html
+- Restaurants in Kalyan Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kalyan-nagar-bengaluru.html
+- Restaurants in Shanthala Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-shanthala-nagar-bengaluru.html
+- Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru.html
+- Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru-restaurants.html
+- Cafes in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru-cafes.html
+- Fast Food Places in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru-fast-food-places.html
+- Indian Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/indian-restaurants-in-mangaluru.html
+- Pizza Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/pizza-restaurants-in-mangaluru.html
+- Chinese Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/chinese-restaurants-in-mangaluru.html
