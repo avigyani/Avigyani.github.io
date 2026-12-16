@@ -191,6 +191,7 @@ function enhanceStatic(){
   wireGallery(card.querySelector(".gal"));
  });
 }
+document.addEventListener("DOMContentLoaded",function(){if(location.pathname.indexOf("/r/")>-1){var h=document.querySelector("h1");var nm=h?h.textContent:"";var p=document.createElement("p");p.className="rg-note";p.innerHTML='🚫 Closed or wrong info? <a href="mailto:hospitalityabhi01@gmail.com?subject='+encodeURIComponent("Resto Guru report: "+nm)+"&body="+encodeURIComponent("Restaurant: "+nm+" ("+location.href+")\nIssue (closed / wrong phone / wrong address): ")+'">Report closed / wrong info</a> — we will check and remove or fix it.';var info=document.querySelector(".rg-info");if(info)info.appendChild(p);}});
 window.RG={gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhanceStatic);
 else enhanceStatic();
