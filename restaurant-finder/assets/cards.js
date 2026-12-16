@@ -8,6 +8,14 @@ document.addEventListener("DOMContentLoaded",function(){document.querySelectorAl
 (function(){
 "use strict";
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function ratingHtml(rt,rv,src){
+ if(!rt)return "";
+ var full=Math.floor(rt+0.5),stars="";
+ for(var i=1;i<=5;i++)stars+=i<=full?"\u2605":"\u2606";
+ return '<div class="rating" aria-label="Rated '+rt+' out of 5"><span class="stars" aria-hidden="true">'+stars+'</span><span>'+Number(rt).toFixed(1)+'</span>'
+  +(rv?'<span class="rcount">('+Number(rv).toLocaleString("en-IN")+' reviews)</span>':"")
+  +'<span class="rsrc">'+esc(src||"Google")+' rating</span></div>';
+}
 
 /* cuisine -> [label, hue, icon] */
 var RULES=[
@@ -107,7 +115,7 @@ function openDetail(d){
  if(d.address)rows+='<div class="drow"><span>Address</span><b>'+esc(d.address)+'</b></div>';
  if(d.hours)rows+='<div class="drow"><span>Opening hours</span><b>'+esc(d.hours)+'</b></div>';
  modal.querySelector(".rg-body").innerHTML=gallery(d.cuisine,d.type)
-  +'<div class="rg-info"><h2>'+esc(d.name)+'</h2>'+rows
+  +'<div class="rg-info"><h2>'+esc(d.name)+'</h2>'+ratingHtml(d.rating,d.reviews,d.rsrc)+rows
   +(d.phone?'<a class="call big" href="tel:'+esc(d.phone)+'">📞 Call '+esc(d.phone)+'</a>'
             :'<p class="nophone">Phone number not listed yet. Is this your restaurant? List it free on Resto Guru.</p>')
   +'<button class="addphoto" type="button">📷 Missing your photo? Add here</button>'
@@ -115,13 +123,10 @@ function openDetail(d){
   +'<input type="hidden" name="_subject" value="Resto Guru photo submission">'
   +'<input type="hidden" name="_captcha" value="false">'
   +'<input type="hidden" name="_next" value="https://avigyani.com/restaurant-finder/?photo=thanks">'
-  +'<label>Restaurant name<input name="Restaurant" readonly value="'+esc(d.name)+'"></label>'
-  +'<label>Your name *<input name="Your name" required></label>'
-  +'<label>Your phone *<input name="Your phone" type="tel" required></label>'
-  +'<label>Photo *<input name="attachment" type="file" accept="image/*" required></label>'
-  +'<label class="consent"><input type="checkbox" required> I confirm I own this photo / have permission to share it.</label>'
-  +'<p class="rg-note">Photos are reviewed before publishing — they do not appear on the site automatically.</p>'
-  +'<button class="btn" type="submit">Send photo for review</button></form>'
+  +'<input type="hidden" name="Restaurant" value="'+esc(d.name)+'">'
+  +'<label>Photo<input name="attachment" type="file" accept="image/*" required></label>'
+  +'<div><label style="display:inline-block;margin-right:16px"><input type="radio" name="Who" value="Customer" checked> Customer</label><label style="display:inline-block"><input type="radio" name="Who" value="Owner"> Owner</label></div>'
+  +'<button class="btn" type="submit">Upload photo</button></form>'
   +'<p class="rg-note">Photos shown are generic cuisine illustrations, not photos of this restaurant.</p></div>';
  modal.hidden=false;document.body.style.overflow="hidden";
  wireGallery(modal.querySelector(".gal"));
@@ -156,7 +161,7 @@ function resolveSlug(d,cb){
    if(d.hours&&r.h===d.hours)sc+=2;
    if(sc>bestScore){bestScore=sc;best=r}
   }
-  cb(best&&best.s?best.s:null);
+  cb(best&&best.s?best.s:null,best);
  });
 }
 /* ---- enhance static landing-page cards ---- */
@@ -175,11 +180,12 @@ function enhanceStatic(){
   var rowEl=card.querySelector(".row");
   if(rowEl)rowEl.insertAdjacentHTML("beforeend",'<a class="morebtn" href="#">More ›</a>');
   var moreLink=card.querySelector("a.morebtn");
-  resolveSlug(d,function(slug){
+  resolveSlug(d,function(slug,rec){
    if(slug){
     moreLink.href="r/"+slug+".html";
-    var h3=card.querySelector("h3");
+    var h3=card.querySelector("h3")||card.querySelector("h2");
     if(h3&&!h3.querySelector("a"))h3.innerHTML='<a href="r/'+slug+'.html">'+h3.innerHTML+'</a>';
+    if(rec&&rec.rt&&h3&&!card.querySelector(".rating"))h3.insertAdjacentHTML("afterend",ratingHtml(rec.rt,rec.rv,rec.rs));
     card.addEventListener("click",function(e){
      if(e.target.closest(".gal,.call,a"))return;location.href="r/"+slug+".html";});
    }else{
@@ -198,7 +204,7 @@ document.addEventListener("DOMContentLoaded",function(){
  var slug=(location.pathname.split("/").pop()||"").replace(".html","");
  var EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
  // minimal form: photo + Customer/Owner tick only
- form.querySelectorAll("label").forEach(function(l){var tx=l.textContent;if(/Your name|Your phone|Restaurant name|confirm I own/.test(tx))l.style.display="none";});
+ form.querySelectorAll("label").forEach(function(l){var tx=l.textContent;if(/Your name|Your phone|Restaurant name|confirm I own/.test(tx))l.remove();});
  form.querySelectorAll("input").forEach(function(i){i.required=false;});
  var file=form.querySelector('input[type=file]'); if(file)file.required=true;
  var note=form.querySelector(".rg-note"); if(note)note.textContent="Photo compress ಆಗಿ upload ಆಗುತ್ತದೆ, page ನಲ್ಲಿ ತಕ್ಷಣ ಕಾಣುತ್ತದೆ.";
@@ -242,7 +248,7 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 
-window.RG={gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
+window.RG={rating:ratingHtml,gallery:gallery,wireGallery:wireGallery,openDetail:openDetail,enhanceStatic:enhanceStatic,esc:esc};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enhanceStatic);
 else enhanceStatic();
 })();
