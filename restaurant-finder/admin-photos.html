@@ -29,7 +29,9 @@ button.alt{background:#333}
 
 <label>ADMIN_KEY</label>
 <input id="key" type="password" placeholder="Cloudflare Worker ADMIN_KEY" autocomplete="off">
-<button id="saveKey">Save key</button>
+<button id="saveKey" type="button">Save key</button>
+<button id="showKey" type="button" class="alt">👁️ ತೋರಿಸು</button>
+<p id="keyStatus" class="note" style="font-weight:800;color:#2e7d32"></p>
 
 <label>Restaurant ಹುಡುಕು (ಹೆಸರು type ಮಾಡು)</label>
 <input id="q" placeholder="ಉದಾ: Krabi" autocomplete="off">
@@ -47,9 +49,30 @@ button.alt{background:#333}
 <script>
 var EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
 var $=function(id){return document.getElementById(id)};
-$("key").value=localStorage.getItem("rg-admin-key")||"";
-$("saveKey").onclick=function(){localStorage.setItem("rg-admin-key",$("key").value.trim());$("status").textContent="✅ Key save ಆಯ್ತು";};
-function key(){return $("key").value.trim()||localStorage.getItem("rg-admin-key")||""}
+function storedKey(){try{return localStorage.getItem("rg-admin-key")||""}catch(e){return ""}}
+$("key").value=storedKey();
+if(storedKey())$("keyStatus").textContent="✅ Key ಈಗಾಗಲೇ save ಆಗಿದೆ";
+$("saveKey").addEventListener("click",function(){
+ var v=$("key").value.trim();
+ if(!v){$("keyStatus").style.color="#b71c1c";$("keyStatus").textContent="⚠️ ಮೊದಲು key type ಮಾಡು, ಆಮೇಲೆ Save ಒತ್ತು";$("key").focus();return}
+ try{
+  localStorage.setItem("rg-admin-key",v);
+  if(localStorage.getItem("rg-admin-key")!==v)throw new Error("verify");
+  $("keyStatus").style.color="#2e7d32";
+  $("keyStatus").textContent="✅ Saved ✓ — ಈ phone ನಲ್ಲಿ save ಆಯ್ತು";
+ }catch(e){
+  $("keyStatus").style.color="#b71c1c";
+  $("keyStatus").textContent="❌ ಈ browser ನಲ್ಲಿ save ಆಗ್ತಿಲ್ಲ — page close ಮಾಡಬೇಡ, key ಹೀಗೇ ಇರುತ್ತೆ, delete ಕೆಲಸ ಮಾಡುತ್ತೆ";
+ }
+});
+$("key").addEventListener("input",function(){
+ var v=$("key").value.trim();
+ if(v){try{localStorage.setItem("rg-admin-key",v)}catch(e){}}
+});
+$("showKey").addEventListener("click",function(){
+ $("key").type=$("key").type==="password"?"text":"password";
+});
+function key(){return $("key").value.trim()||storedKey()}
 function show(photos,title){
  $("status").textContent=title+": "+photos.length+" photo";
  $("list").innerHTML="";
