@@ -1,5 +1,5 @@
-# Restaurant Finder — Bengaluru & Mangaluru
-> Free directory of 6,387 restaurants, cafes and fast-food places in Bengaluru (6,200) and Mangaluru (187), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
+# Restaurant Guru — Bengaluru & Mangaluru
+> Free directory of 6,696 restaurants, cafes and fast-food places in Bengaluru (6,475) and Mangaluru (221), with phone numbers where available in OpenStreetMap data (ODbL). Search by name, cuisine, area or type; tap to call. No sign-up.
 - Home / search: https://avigyani.com/restaurant-finder/
 - Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru.html
 - Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/bengaluru-restaurants.html
@@ -19,16 +19,147 @@
 - Tea Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/tea-restaurants-in-bengaluru.html
 - Ice Cream Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/ice-cream-restaurants-in-bengaluru.html
 - Mexican Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/mexican-restaurants-in-bengaluru.html
-- American Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/american-restaurants-in-bengaluru.html
-- North Indian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/north-indian-restaurants-in-bengaluru.html
 - International Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/international-restaurants-in-bengaluru.html
-- Restaurants in Ashok Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ashok-nagar-bengaluru.html
-- Restaurants in Yelahanka, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-yelahanka-bengaluru.html
+- North Indian Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/north-indian-restaurants-in-bengaluru.html
+- American Restaurants in Bengaluru: https://avigyani.com/restaurant-finder/american-restaurants-in-bengaluru.html
 - Restaurants in Indiranagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-indiranagar-bengaluru.html
 - Restaurants in Koramangala, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-koramangala-bengaluru.html
-- Restaurants in Sampangi Rama Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sampangi-rama-nagar-bengaluru.html
+- Restaurants in MG Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-mg-road-bengaluru.html
+- Restaurants in Jayanagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jayanagar-bengaluru.html
+- Restaurants in HSR Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hsr-layout-bengaluru.html
+- Restaurants in Kundalahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kundalahalli-bengaluru.html
+- Restaurants in Brookefield, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-brookefield-bengaluru.html
+- Restaurants in Domlur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-domlur-bengaluru.html
 - Restaurants in Kalyan Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kalyan-nagar-bengaluru.html
+- Restaurants in Shivajinagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-shivajinagar-bengaluru.html
+- Restaurants in Rajajinagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-rajajinagar-bengaluru.html
 - Restaurants in Shanthala Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-shanthala-nagar-bengaluru.html
+- Restaurants in BTM Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-btm-layout-bengaluru.html
+- Restaurants in Basavanagudi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-basavanagudi-bengaluru.html
+- Restaurants in Sanjaynagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sanjaynagar-bengaluru.html
+- Restaurants in Ashok Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ashok-nagar-bengaluru.html
+- Restaurants in Marathahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-marathahalli-bengaluru.html
+- Restaurants in Kadubeesanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kadubeesanahalli-bengaluru.html
+- Restaurants in Thanisandra, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-thanisandra-bengaluru.html
+- Restaurants in JP Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jp-nagar-bengaluru.html
+- Restaurants in Yelahanka, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-yelahanka-bengaluru.html
+- Restaurants in Electronic City, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-electronic-city-bengaluru.html
+- Restaurants in Yelahanka New Town, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-yelahanka-new-town-bengaluru.html
+- Restaurants in Devanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-devanahalli-bengaluru.html
+- Restaurants in Majestic, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-majestic-bengaluru.html
+- Restaurants in Jeevan Bima Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jeevan-bima-nagar-bengaluru.html
+- Restaurants in Varthur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-varthur-bengaluru.html
+- Restaurants in Varthur Kodi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-varthur-kodi-bengaluru.html
+- Restaurants in Frazer Town, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-frazer-town-bengaluru.html
+- Restaurants in Malleshwaram, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-malleshwaram-bengaluru.html
+- Restaurants in Ejipura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ejipura-bengaluru.html
+- Restaurants in Whitefield, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-whitefield-bengaluru.html
+- Restaurants in Mahadevapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-mahadevapura-bengaluru.html
+- Restaurants in Seshadripuram, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-seshadripuram-bengaluru.html
+- Restaurants in Sahakara Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sahakara-nagar-bengaluru.html
+- Restaurants in HSR Sector 1, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hsr-sector-1-bengaluru.html
+- Restaurants in Mathikere, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-mathikere-bengaluru.html
+- Restaurants in ISRO Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-isro-layout-bengaluru.html
+- Restaurants in Kaikondrahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kaikondrahalli-bengaluru.html
+- Restaurants in Moodalapalya, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-moodalapalya-bengaluru.html
+- Restaurants in Bilekahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bilekahalli-bengaluru.html
+- Restaurants in Hebbal Kempapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hebbal-kempapura-bengaluru.html
+- Restaurants in HAL, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hal-bengaluru.html
+- Restaurants in Hoodi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hoodi-bengaluru.html
+- Restaurants in Wilson Garden, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-wilson-garden-bengaluru.html
+- Restaurants in Hanumanthnagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hanumanthnagar-bengaluru.html
+- Restaurants in Ulsoor, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ulsoor-bengaluru.html
+- Restaurants in Rajajinagar Industrial, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-rajajinagar-industrial-bengaluru.html
+- Restaurants in Sadashivanagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sadashivanagar-bengaluru.html
+- Restaurants in Bellandur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bellandur-bengaluru.html
+- Restaurants in Airport Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-airport-road-bengaluru.html
+- Restaurants in Hope Farm, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hope-farm-bengaluru.html
+- Restaurants in Kengeri, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kengeri-bengaluru.html
+- Restaurants in Iblur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-iblur-bengaluru.html
+- Restaurants in Lalbagh, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-lalbagh-bengaluru.html
+- Restaurants in Cox Town, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-cox-town-bengaluru.html
+- Restaurants in Nagawara, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-nagawara-bengaluru.html
+- Restaurants in Banaswadi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-banaswadi-bengaluru.html
+- Restaurants in Mahalakshmi Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-mahalakshmi-layout-bengaluru.html
+- Restaurants in Kadugodi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kadugodi-bengaluru.html
+- Restaurants in Palace Guttahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-palace-guttahalli-bengaluru.html
+- Restaurants in Puttenahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-puttenahalli-bengaluru.html
+- Restaurants in Agara, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-agara-bengaluru.html
+- Restaurants in Vyalikaval, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-vyalikaval-bengaluru.html
+- Restaurants in Whitefield Kadugodi Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-whitefield-kadugodi-road-bengaluru.html
+- Restaurants in Girinagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-girinagar-bengaluru.html
+- Restaurants in HBR Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hbr-layout-bengaluru.html
+- Restaurants in RT Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-rt-nagar-bengaluru.html
+- Restaurants in Vijayanagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-vijayanagar-bengaluru.html
+- Restaurants in Kanakapura Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kanakapura-road-bengaluru.html
+- Restaurants in KR Puram, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kr-puram-bengaluru.html
+- Restaurants in Madiwala, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-madiwala-bengaluru.html
+- Restaurants in CV Raman Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-cv-raman-nagar-bengaluru.html
+- Restaurants in Talaghattapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-talaghattapura-bengaluru.html
+- Restaurants in Doddaballapur Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-doddaballapur-road-bengaluru.html
+- Restaurants in Kengeri Satellite Town, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kengeri-satellite-town-bengaluru.html
+- Restaurants in Electronic City Phase 2, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-electronic-city-phase-2-bengaluru.html
+- Restaurants in Silk Board, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-silk-board-bengaluru.html
+- Restaurants in Attibele, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-attibele-bengaluru.html
+- Restaurants in ITPL, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-itpl-bengaluru.html
+- Restaurants in Banashankari, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-banashankari-bengaluru.html
+- Restaurants in Bannerghatta Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bannerghatta-road-bengaluru.html
+- Restaurants in Jakkur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jakkur-bengaluru.html
+- Restaurants in Kammanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kammanahalli-bengaluru.html
+- Restaurants in Tindlu, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-tindlu-bengaluru.html
+- Restaurants in Dommasandra, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-dommasandra-bengaluru.html
+- Restaurants in Hosur Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hosur-road-bengaluru.html
+- Restaurants in Kumaraswamy Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kumaraswamy-layout-bengaluru.html
+- Restaurants in RR Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-rr-nagar-bengaluru.html
+- Restaurants in Richmond Town, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-richmond-town-bengaluru.html
+- Restaurants in Yeshwanthpur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-yeshwanthpur-bengaluru.html
+- Restaurants in Rajankunte, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-rajankunte-bengaluru.html
+- Restaurants in Sarjapur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sarjapur-bengaluru.html
+- Restaurants in Konanakunte, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-konanakunte-bengaluru.html
+- Restaurants in Nagarbhavi, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-nagarbhavi-bengaluru.html
+- Restaurants in Sarjapur Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sarjapur-road-bengaluru.html
+- Restaurants in TC Palya, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-tc-palya-bengaluru.html
+- Restaurants in Kasavanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kasavanahalli-bengaluru.html
+- Restaurants in Chamarajpet, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-chamarajpet-bengaluru.html
+- Restaurants in Chandapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-chandapura-bengaluru.html
+- Restaurants in Bommasandra, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bommasandra-bengaluru.html
+- Restaurants in Ramamurthy Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ramamurthy-nagar-bengaluru.html
+- Restaurants in Banashankari 6th Stage, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-banashankari-6th-stage-bengaluru.html
+- Restaurants in Nelamangala, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-nelamangala-bengaluru.html
+- Restaurants in Vidyaranyapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-vidyaranyapura-bengaluru.html
+- Restaurants in Begur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-begur-bengaluru.html
+- Restaurants in Horamavu, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-horamavu-bengaluru.html
+- Restaurants in Vasanthapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-vasanthapura-bengaluru.html
+- Restaurants in KR Market, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kr-market-bengaluru.html
+- Restaurants in Nayandahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-nayandahalli-bengaluru.html
+- Restaurants in Carmelaram, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-carmelaram-bengaluru.html
+- Restaurants in Deepanjali Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-deepanjali-nagar-bengaluru.html
+- Restaurants in Hulimavu, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hulimavu-bengaluru.html
+- Restaurants in Arekere, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-arekere-bengaluru.html
+- Restaurants in Ganganagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-ganganagar-bengaluru.html
+- Restaurants in Kalasipalya, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kalasipalya-bengaluru.html
+- Restaurants in Cottonpet, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-cottonpet-bengaluru.html
+- Restaurants in Kodigehalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-kodigehalli-bengaluru.html
+- Restaurants in Bagalakunte, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bagalakunte-bengaluru.html
+- Restaurants in Haralur, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-haralur-bengaluru.html
+- Restaurants in Magadi Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-magadi-road-bengaluru.html
+- Restaurants in Sampangi Rama Nagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sampangi-rama-nagar-bengaluru.html
+- Restaurants in Soladevanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-soladevanahalli-bengaluru.html
+- Restaurants in Doddakannelli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-doddakannelli-bengaluru.html
+- Restaurants in Mysore Road, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-mysore-road-bengaluru.html
+- Restaurants in Sarakki, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-sarakki-bengaluru.html
+- Restaurants in Attur Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-attur-layout-bengaluru.html
+- Restaurants in Bommanahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-bommanahalli-bengaluru.html
+- Restaurants in Hebbal, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-hebbal-bengaluru.html
+- Restaurants in Jalahalli, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jalahalli-bengaluru.html
+- Restaurants in Padmanabhanagar, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-padmanabhanagar-bengaluru.html
+- Restaurants in Gangamma Circle, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-gangamma-circle-bengaluru.html
+- Restaurants in Gottigere, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-gottigere-bengaluru.html
+- Restaurants in Gunjur Palya, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-gunjur-palya-bengaluru.html
+- Restaurants in Peenya, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-peenya-bengaluru.html
+- Restaurants in Anjanapura, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-anjanapura-bengaluru.html
+- Restaurants in Jigani, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-jigani-bengaluru.html
+- Restaurants in Vijaya Bank Layout, Bengaluru: https://avigyani.com/restaurant-finder/restaurants-in-vijaya-bank-layout-bengaluru.html
 - Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru.html
 - Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru-restaurants.html
 - Cafes in Mangaluru: https://avigyani.com/restaurant-finder/mangaluru-cafes.html
@@ -36,3 +167,20 @@
 - Indian Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/indian-restaurants-in-mangaluru.html
 - Pizza Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/pizza-restaurants-in-mangaluru.html
 - Chinese Restaurants in Mangaluru: https://avigyani.com/restaurant-finder/chinese-restaurants-in-mangaluru.html
+- Restaurants in Surathkal, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-surathkal-mangaluru.html
+- Restaurants in Balmatta, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-balmatta-mangaluru.html
+- Restaurants in Hampankatta, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-hampankatta-mangaluru.html
+- Restaurants in Kulai, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-kulai-mangaluru.html
+- Restaurants in BC Road, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-bc-road-mangaluru.html
+- Restaurants in Gurupura, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-gurupura-mangaluru.html
+- Restaurants in Jyothi, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-jyothi-mangaluru.html
+- Restaurants in Mukka, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-mukka-mangaluru.html
+- Restaurants in Falnir, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-falnir-mangaluru.html
+- Restaurants in Kudroli, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-kudroli-mangaluru.html
+- Restaurants in Deralakatte, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-deralakatte-mangaluru.html
+- Restaurants in Karavali, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-karavali-mangaluru.html
+- Restaurants in Kavoor, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-kavoor-mangaluru.html
+- Restaurants in Katipalla, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-katipalla-mangaluru.html
+- Restaurants in Nanthoor, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-nanthoor-mangaluru.html
+- Restaurants in Urwa, Mangaluru: https://avigyani.com/restaurant-finder/restaurants-in-urwa-mangaluru.html
+- List your restaurant FREE: https://avigyani.com/restaurant-finder/list-your-restaurant.html
