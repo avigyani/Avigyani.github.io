@@ -1,3 +1,5 @@
+/* Cloudflare Web Analytics (same token as avigyani.com) */
+(function(){var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",JSON.stringify({token:"2b2821f9a88e46babf6dc936bd78f0c9"}));document.head.appendChild(s);})();
 /* Resto Guru card gallery + detail view.
    Visuals are generic cuisine illustrations (SVG), NOT photos of the restaurant.
    Real photos would need the restaurant's own permission; GBP/Google photos are not used. */
