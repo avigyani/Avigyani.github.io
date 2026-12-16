@@ -107,7 +107,7 @@ function openDetail(d){
   +(d.phone?'<a class="call big" href="tel:'+esc(d.phone)+'">📞 Call '+esc(d.phone)+'</a>'
             :'<p class="nophone">Phone number not listed yet. Is this your restaurant? List it free on Resto Guru.</p>')
   +'<button class="addphoto" type="button">📷 Missing your photo? Add here</button>'
-  +'<form class="photoform" hidden action="https://formsubmit.co/nizampj23@gmail.com" method="POST" enctype="multipart/form-data">'
+  +'<form class="photoform" hidden action="https://formsubmit.co/hospitalityabhi01@gmail.com" method="POST" enctype="multipart/form-data">'
   +'<input type="hidden" name="_subject" value="Resto Guru photo submission">'
   +'<input type="hidden" name="_captcha" value="false">'
   +'<input type="hidden" name="_next" value="https://avigyani.com/restaurant-finder/?photo=thanks">'
