@@ -79,7 +79,7 @@ function gallery(cu,type){
 }
 function wireGallery(gal){
  if(!gal||gal.dataset.wired)return;gal.dataset.wired="1";
- var track=gal.querySelector(".track"),dots=gal.querySelectorAll(".dots i");
+ var track=gal.querySelector(".track");
  function go(d){track.scrollBy({left:d*track.clientWidth,behavior:"smooth"})}
  gal.querySelector(".prev").addEventListener("click",function(e){e.stopPropagation();go(-1)});
  gal.querySelector(".next").addEventListener("click",function(e){e.stopPropagation();go(1)});
@@ -88,8 +88,40 @@ function wireGallery(gal){
   if(tick)return;tick=true;
   requestAnimationFrame(function(){tick=false;
    var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
-   dots.forEach(function(d,j){d.classList.toggle("on",j===i)});});
+   gal.querySelectorAll(".dots i").forEach(function(d,j){d.classList.toggle("on",j===i)});});
  },{passive:true});
+}
+/* ---- real uploaded photos go INSIDE the same slider ---- */
+var PHOTO_EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
+function addPhotoSlide(gal,url,label,key){
+ if(!gal)return;
+ var track=gal.querySelector(".track");if(!track)return;
+ var id=key||url;
+ if(track.querySelector('[data-photokey="'+CSS.escape(id)+'"]'))return;
+ var d=document.createElement("div");d.className="slide photoslide";d.dataset.photokey=id;
+ d.innerHTML='<img src="'+esc(url)+'" alt="'+esc(label)+' photo" loading="lazy">'
+  +'<span class="photolabel">'+esc(label)+' photo</span>'
+  +(key?'<a href="#" class="rg-report">Report</a>':"");
+ track.appendChild(d);
+ var dots=gal.querySelector(".dots");if(dots)dots.appendChild(document.createElement("i"));
+ var rb=d.querySelector(".rg-report");
+ if(rb)rb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
+  fetch(PHOTO_EP+"/report?key="+encodeURIComponent(key),{method:"POST"}).then(function(){rb.textContent="Reported ✓";}).catch(function(){});});
+}
+function loadWorkerPhotos(gal,slug){
+ if(!gal||!slug)return;
+ try{JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]").forEach(function(ph){addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key)});}catch(e){}
+ [0,8000,20000].forEach(function(delay){
+  setTimeout(function(){
+   fetch(PHOTO_EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json()})
+    .then(function(j){(j.photos||[]).forEach(function(ph){
+      addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key);
+      try{var k="rg-photos-"+slug;var arr=JSON.parse(localStorage.getItem(k)||"[]");
+       if(!arr.some(function(p){return p.key===ph.key})){arr.push(ph);localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}}catch(e){}
+    })}).catch(function(){});
+  },delay);
+ });
 }
 
 /* ---- detail modal ---- */
@@ -132,6 +164,33 @@ function openDetail(d){
  wireGallery(modal.querySelector(".gal"));
  var ap=modal.querySelector(".addphoto"),pf=modal.querySelector(".photoform");
  if(ap&&pf)ap.addEventListener("click",function(){pf.hidden=!pf.hidden;ap.textContent=pf.hidden?"📷 Missing your photo? Add here":"✕ Close photo form"});
+ // real photos inside modal slider + auto-upload from modal form
+ resolveSlug(d,function(slug){
+  if(!slug)return;
+  loadWorkerPhotos(modal.querySelector(".gal"),slug);
+  if(pf)pf.addEventListener("submit",function(ev){
+   ev.preventDefault();
+   var file=pf.querySelector('input[type=file]');if(!file||!file.files[0])return;
+   var whoVal=(pf.querySelector('input[name=Who]:checked')||{}).value||"Customer";
+   var img=new Image();var url=URL.createObjectURL(file.files[0]);
+   img.onload=function(){
+    var scale=Math.min(1,1200/Math.max(img.width,img.height));
+    var c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(blob){
+     var fd=new FormData();fd.append("photo",blob,"photo.jpg");fd.append("slug",slug);fd.append("who",whoVal);
+     fetch(PHOTO_EP+"/upload",{method:"POST",body:fd}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){
+       try{var k="rg-photos-"+slug;var arr=JSON.parse(localStorage.getItem(k)||"[]");arr.push({url:j.url,who:whoVal,key:j.key});localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}catch(e){}
+       addPhotoSlide(modal.querySelector(".gal"),j.url,whoVal,j.key);
+       var track=modal.querySelector(".gal .track");if(track)track.scrollTo({left:track.scrollWidth,behavior:"smooth"});
+       pf.reset();pf.hidden=true;if(ap)ap.textContent="📷 Missing your photo? Add here";
+      }).catch(function(){pf.submit();});
+    },"image/jpeg",0.8);
+   };
+   img.src=url;
+  });
+ });
  modal.querySelector(".rg-sheet").scrollTop=0;
 }
 
@@ -224,28 +283,19 @@ document.addEventListener("DOMContentLoaded",function(){
  form.insertBefore(who,form.querySelector("button[type=submit]"));
  var btn=form.querySelector("button[type=submit]"); if(btn)btn.textContent="Upload photo";
  function status(s){var el=document.getElementById("upStatus");if(el)el.textContent=s;}
- var shown={};
+ function showPhoto(url,label,key){
+   cachePhoto(url,label,key);
+   var gal=document.querySelector("#gal .gal");
+   addPhotoSlide(gal,url,label,key);
+   // jump slider to the new photo slide
+   if(gal){var track=gal.querySelector(".track");if(track)setTimeout(function(){track.scrollTo({left:track.scrollWidth,behavior:"smooth"})},50);}
+ }
  function cachePhoto(url,label,key){
    try{var k="rg-photos-"+slug;var arr=JSON.parse(localStorage.getItem(k)||"[]");
    if(!arr.some(function(p){return p.key===key||p.url===url})){arr.push({url:url,who:label,key:key});localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}}catch(e){}
  }
- function showPhoto(url,label,key){
-   var gal=document.getElementById("gal"); if(!gal)return;
-   var id=key||url; if(shown[id])return; shown[id]=1;
-   cachePhoto(url,label,key);
-   var d=document.createElement("div"); d.innerHTML='<figure style="margin:8px 0"><img src="'+url+'" alt="'+label+' photo" loading="lazy" style="width:100%;border-radius:14px"><figcaption class="rg-note">'+label+' photo'+(key?' · <a href="#" class="rg-report">Report</a>':'')+'</figcaption></figure>';
-   gal.appendChild(d);
-   var rb=d.querySelector(".rg-report");
-   if(rb)rb.addEventListener("click",function(e){e.preventDefault();fetch(EP+"/report?key="+encodeURIComponent(key),{method:"POST"}).then(function(){rb.textContent="Reported ✓";}).catch(function(){});});
- }
- // show locally-known photos at once (KV list can take ~1 min to propagate after upload)
- try{JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]").forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)});}catch(e){}
- // load existing auto photos; retry a few times for KV eventual consistency
- [0,8000,20000].forEach(function(delay){
-   setTimeout(function(){
-     fetch(EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){(j.photos||[]).forEach(function(ph){showPhoto(ph.url,ph.who||"Customer",ph.key)})}).catch(function(){});
-   },delay);
- });
+ // uploaded photos load INSIDE the slider (local cache first, KV list with retries)
+ loadWorkerPhotos(document.querySelector("#gal .gal"),slug);
  form.addEventListener("submit",function(ev){
    ev.preventDefault();
    if(!file||!file.files[0])return;

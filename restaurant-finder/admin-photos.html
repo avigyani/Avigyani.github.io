@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Resto Guru — Photo Admin</title>
+<link rel="icon" href="assets/logo.svg">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#fff8f0;color:#222}
+main{max-width:640px;margin:0 auto;padding:18px}
+h1{font-size:22px}label{font-weight:700;display:block;margin:14px 0 6px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{padding:13px 20px;border:0;border-radius:12px;background:#c62828;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+button.alt{background:#333}
+.card{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px #0001}
+.card img{width:100%;border-radius:10px}
+.meta{font-size:13px;color:#555;word-break:break-all;margin:8px 0}
+.del{background:#b71c1c;width:100%}
+.sug{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden}
+.sug div{padding:12px 14px;border-bottom:1px solid #f3e9dc;cursor:pointer}
+.note{color:#595959;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>🍽️ Resto Guru — Photo Admin</h1>
+<p class="note">Photo delete ಮಾಡೋ page. ADMIN_KEY ನಿನ್ನ phone browser ನಲ್ಲಿ ಮಾತ್ರ save ಆಗುತ್ತೆ.</p>
+
+<label>ADMIN_KEY</label>
+<input id="key" type="password" placeholder="Cloudflare Worker ADMIN_KEY" autocomplete="off">
+<button id="saveKey">Save key</button>
+
+<label>Restaurant ಹುಡುಕು (ಹೆಸರು type ಮಾಡು)</label>
+<input id="q" placeholder="ಉದಾ: Krabi" autocomplete="off">
+<div class="sug" id="sug"></div>
+
+<label>ಅಥವಾ slug ಹಾಕು</label>
+<input id="slug" placeholder="krabi-resto-chikkabanavara-bengaluru" autocomplete="off">
+<button id="load">Photo ನೋಡು</button>
+<button id="reported" class="alt">⚠️ Reported photos</button>
+<button id="all" class="alt">ಎಲ್ಲಾ photos</button>
+
+<p id="status" class="note"></p>
+<div id="list"></div>
+</main>
+<script>
+var EP="https://resto-guru-photos.hospitalityabhi01.workers.dev";
+var $=function(id){return document.getElementById(id)};
+$("key").value=localStorage.getItem("rg-admin-key")||"";
+$("saveKey").onclick=function(){localStorage.setItem("rg-admin-key",$("key").value.trim());$("status").textContent="✅ Key save ಆಯ್ತು";};
+function key(){return $("key").value.trim()||localStorage.getItem("rg-admin-key")||""}
+function show(photos,title){
+ $("status").textContent=title+": "+photos.length+" photo";
+ $("list").innerHTML="";
+ photos.forEach(function(ph){
+  var d=document.createElement("div");d.className="card";
+  d.innerHTML='<img src="'+ph.url+'" alt=""><div class="meta"><b>'+(ph.who||"")+' photo</b>'+(ph.reports?' · ⚠️ '+ph.reports+' report':"")+'<br>'+ph.key+'</div>';
+  var b=document.createElement("button");b.className="del";b.textContent="🗑️ Delete";
+  b.onclick=function(){
+   if(!confirm("ಈ photo delete ಮಾಡ್ಲಾ?"))return;
+   fetch(EP+"/delete?key="+encodeURIComponent(ph.key),{method:"POST",headers:{"x-admin-key":key()}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(){d.remove();$("status").textContent="✅ Delete ಆಯ್ತು";})
+    .catch(function(e){$("status").textContent="❌ Delete ಆಗಿಲ್ಲ ("+e.message+") — ADMIN_KEY ಸರಿ ಇದೆಯಾ ನೋಡು";});
+  };
+  d.appendChild(b);$("list").appendChild(d);
+ });
+}
+$("load").onclick=function(){
+ var slug=$("slug").value.trim();if(!slug)return;
+ $("status").textContent="Load ಆಗ್ತಿದೆ…";
+ fetch(EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"})
+  .then(function(r){return r.json()}).then(function(j){show(j.photos||[],slug)})
+  .catch(function(){$("status").textContent="❌ Load ಆಗಿಲ್ಲ";});
+};
+function adminList(path,title){
+ if(!key()){$("status").textContent="ಮೊದಲು ADMIN_KEY ಹಾಕು";return}
+ $("status").textContent="Load ಆಗ್ತಿದೆ…";
+ fetch(EP+path,{headers:{"x-admin-key":key()}})
+  .then(function(r){if(r.status===404)throw new Error("worker-update");if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(j){show(j.photos||[],title)})
+  .catch(function(e){
+   $("status").textContent=e.message==="worker-update"
+    ?"⚠️ ಈ option ಗೆ Worker code update ಬೇಕು (photo-worker.js ಹೊಸ code Cloudflare ನಲ್ಲಿ paste ಮಾಡು). ಅಲ್ಲಿವರೆಗೆ slug ಹಾಕಿ photo ನೋಡು."
+    :"❌ ಆಗಿಲ್ಲ ("+e.message+") — ADMIN_KEY ಸರಿ ಇದೆಯಾ ನೋಡು";});
+}
+$("reported").onclick=function(){adminList("/admin/reports","Reported")};
+$("all").onclick=function(){adminList("/admin/all","ಎಲ್ಲಾ")};
+/* restaurant search from site data */
+var DATA=null;
+function loadData(){
+ if(DATA)return Promise.resolve(DATA);
+ return Promise.all(["data/bengaluru.json","data/mangaluru.json"].map(function(u){return fetch(u).then(function(r){return r.json()})}))
+  .then(function(p){DATA=p[0].concat(p[1]);return DATA});
+}
+$("q").addEventListener("input",function(){
+ var v=$("q").value.trim().toLowerCase();$("sug").innerHTML="";
+ if(v.length<2)return;
+ loadData().then(function(all){
+  all.filter(function(r){return r.n.toLowerCase().indexOf(v)>-1}).slice(0,12).forEach(function(r){
+   var d=document.createElement("div");d.textContent=r.n+" — "+r.a+", "+r.c;
+   d.onclick=function(){$("slug").value=r.s;$("sug").innerHTML="";$("q").value=r.n;$("load").click()};
+   $("sug").appendChild(d);
+  });
+ });
+});
+</script>
+</body>
+</html>
