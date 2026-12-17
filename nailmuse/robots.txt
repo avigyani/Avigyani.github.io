@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avigyani.com/nailmuse/sitemap.xml
