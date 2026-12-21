@@ -110,18 +110,25 @@ function addPhotoSlide(gal,url,label,key){
 }
 function loadWorkerPhotos(gal,slug,once){
  if(!gal||!slug)return;
- try{JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]").forEach(function(ph){addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key)});}catch(e){}
- (once?[0]:[0,8000,20000]).forEach(function(delay){
-  setTimeout(function(){
-   fetch(PHOTO_EP+"/list?slug="+encodeURIComponent(slug)+"&_="+Date.now(),{cache:"no-store"})
-    .then(function(r){return r.json()})
-    .then(function(j){(j.photos||[]).forEach(function(ph){
+ var cached=[];try{cached=JSON.parse(localStorage.getItem("rg-photos-"+slug)||"[]");}catch(e){}
+ cached.forEach(function(ph){addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key)});
+ /* KV free tier allows only 1,000 list ops/day for the whole account.
+    One fetch per slug, then trust local cache: 24h when empty (most
+    restaurants have no uploads), 6h when photos exist. A photo the
+    visitor just uploaded is added directly, so it shows at once. */
+ var ttl=cached.length?6*3600*1000:24*3600*1000,last=0;
+ try{last=parseInt(localStorage.getItem("rg-photos-ts-"+slug)||"0",10);}catch(e){}
+ if(Date.now()-last<ttl)return;
+ fetch(PHOTO_EP+"/list?slug="+encodeURIComponent(slug))
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(j){
+    try{localStorage.setItem("rg-photos-ts-"+slug,String(Date.now()));}catch(e){}
+    (j.photos||[]).forEach(function(ph){
       addPhotoSlide(gal,ph.url,ph.who||"Customer",ph.key);
       try{var k="rg-photos-"+slug;var arr=JSON.parse(localStorage.getItem(k)||"[]");
        if(!arr.some(function(p){return p.key===ph.key})){arr.push(ph);localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}}catch(e){}
-    })}).catch(function(){});
-  },delay);
- });
+    });
+  }).catch(function(){});
 }
 
 /* card slider: load uploaded photos only when card scrolls into view */
