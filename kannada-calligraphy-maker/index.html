@@ -180,10 +180,7 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none;padding:8px 4p
           <img class="bgimg" id="bgImg" alt="">
           <div class="shade" id="shade"></div>
           <div class="pattern" id="pattern"></div>
-          <div id="artText">ಹೇಳುವುದು
-ನನಗೆ ಬೇರೆನು ಇತ್ತು
-ನೀ ಕೇಳಬಯಸಿದ್ದಷ್ಟೇ
-ಕೇಳಿ ಹೋದೆ.!</div>
+          <div id="artText">ಕನ್ನಡ</div>
         </div>
         <div class="stagebar">
           <div class="seg" id="ratioSeg" role="group" aria-label="ಚಿತ್ರದ ಆಕಾರ">
@@ -209,10 +206,7 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none;padding:8px 4p
     <div>
       <div class="panel">
         <label class="lbl" for="textIn">ನಿಮ್ಮ ಪಠ್ಯ <small id="count">ಮಿತಿ ಇಲ್ಲ · unlimited</small></label>
-        <textarea id="textIn" placeholder="ಇಲ್ಲಿ ಬರೆಯಿರಿ… ಒಂದು ಸಾಲಾದರೂ ಸರಿ, ಪೂರ್ತಿ ಕವನವಾದರೂ ಸರಿ">ಹೇಳುವುದು
-ನನಗೆ ಬೇರೆನು ಇತ್ತು
-ನೀ ಕೇಳಬಯಸಿದ್ದಷ್ಟೇ
-ಕೇಳಿ ಹೋದೆ.!</textarea>
+        <textarea id="textIn" placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಕನ್ನಡ ಪಠ್ಯ ಬರೆಯಿರಿ… ಒಂದು ಸಾಲಾದರೂ ಸರಿ, ಪೂರ್ತಿ ಕವನವಾದರೂ ಸರಿ"></textarea>
         <div class="chips">
           <button type="button" data-sample="ಶುಭೋದಯ">ಶುಭೋದಯ</button>
           <button type="button" data-sample="ಕನ್ನಡವೇ ಸತ್ಯ
@@ -226,11 +220,9 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none;padding:8px 4p
           <label class="kangtoggle"><input type="checkbox" id="kangOn"> Kanglish — English ಅಕ್ಷರದಲ್ಲಿ ಬರೆಯಿರಿ</label>
         </div>
         <div id="kangBox">
-          <textarea id="kangIn" placeholder="kannada… khaali jeebina fakeera…" aria-label="Kanglish ಪಠ್ಯ" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <textarea id="kangIn" placeholder="kannada… shubhodaya…" aria-label="Kanglish ಪಠ್ಯ" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
           <div class="chips">
             <button type="button" data-kang="kannada">kannada</button>
-            <button type="button" data-kang="avigyani">avigyani</button>
-            <button type="button" data-kang="khaali jeebina fakeera">khaali jeebina fakeera</button>
             <button type="button" data-kang="shubhodaya">shubhodaya</button>
           </div>
           <p class="note">ಇಲ್ಲಿ English ಅಕ್ಷರದಲ್ಲಿ ಬರೆದರೆ ಮೇಲೆ ಕನ್ನಡವಾಗಿ ಬದಲಾಗುತ್ತದೆ. aa ee oo = ದೀರ್ಘ (ಆ ಈ ಊ) · kh gh ch jh th dh ph bh sh = ಮಹಾಪ್ರಾಣ · ದೊಡ್ಡ ಅಕ್ಷರ T D N L Sh = ಟ ಡ ಣ ಳ ಷ.</p>
@@ -396,8 +388,7 @@ var FONTS=[
  LF("Nudi 19","ನುಡಿ 19","Nudi_Fonts/NUDI 19 E.TTF"),
  LF("Nudi 20","ನುಡಿ 20","Nudi_Fonts/NUDI 20 E.TTF"),
  LF("Nudi 21","ನುಡಿ 21","Nudi_Fonts/NUDI 21 E.TTF"),
- /* jsDelivr refuses this one file (403); raw GitHub serves it with CORS */
- LF("Nudi 22","ನುಡಿ 22 · ದಪ್ಪ","https://raw.githubusercontent.com/sanchaya/fonts/2dfe3128bc6bd291e37a157a44a85d2b07c5d3aa/static/Fonts/Nudi_Fonts/NUDI%2022%20E.TTF"),
+ LF("Nudi 22","ನುಡಿ 22 · ದಪ್ಪ","Nudi_Fonts/NUDI 22 E.TTF"),
  LF("Nudi 23","ನುಡಿ 23 · ದಪ್ಪ","Nudi_Fonts/NUDI 23 E.TTF"),
  LF("Nudi 24","ನುಡಿ 24","Nudi_Fonts/NUDI 24 E.TTF"),
  LF("Nudi 25","ನುಡಿ 25","Nudi_Fonts/NUDI 25 E.TTF"),
@@ -553,7 +544,7 @@ function toNudi(text){
   }
   return out;
 }
-function displayText(t){return S.fontDef&&S.fontDef.legacy?toNudi(t):t;}
+function displayText(t){return S.fontDef&&S.fontDef.legacy&&S.fontDef._loaded?toNudi(t):t;}
 var COLORS=["#ffffff","#181b3d","#ffe259","#ffb347","#ff5a5f","#ff2e88","#7c3aed","#4338ca","#0096c7","#00a896","#2d6a4f","#8b4513"];
 var BGS=[
  {id:"sunset",label:"ಸಂಜೆ",css:"linear-gradient(150deg,#4338ca,#7c3aed 48%,#ff5a5f)",type:"grad",cols:["#4338ca","#7c3aed","#ff5a5f"],angle:150},
@@ -591,22 +582,67 @@ function fontFormat(path){
   if(/\.otf$/i.test(path))return "opentype";
   return "truetype";
 }
-function ensureFont(f){
-  if(!f.src||f._promise)return f._promise||Promise.resolve();
-  if(!window.FontFace){f._promise=Promise.resolve();return f._promise;}
-  var faces=[];
-  function add(path,weight,style){
-    var url=/^https?:\/\//.test(path)?path:encodeURI(CDN+path);
-    var face=new FontFace(f.name,'url("'+url+'") format("'+fontFormat(path)+'")',
-      {weight:weight,style:style||"normal",display:"swap"});
-    document.fonts.add(face);faces.push(face);
+var RAW="https://raw.githubusercontent.com/sanchaya/fonts/2dfe3128bc6bd291e37a157a44a85d2b07c5d3aa/static/Fonts/";
+var nudiDataPromise=null;
+function loadNudiData(){
+  if(window.__NUDI_FONTS__)return Promise.resolve(window.__NUDI_FONTS__);
+  if(nudiDataPromise)return nudiDataPromise;
+  nudiDataPromise=new Promise(function(resolve,reject){
+    var sc=document.createElement("script");
+    sc.src="fonts-nudi.js";
+    sc.onload=function(){window.__NUDI_FONTS__?resolve(window.__NUDI_FONTS__):reject(new Error("nudi data empty"));};
+    sc.onerror=function(){nudiDataPromise=null;reject(new Error("nudi data load failed"));};
+    document.head.appendChild(sc);
+  });
+  return nudiDataPromise;
+}
+function faceFrom(f,src,weight,style){
+  var face=new FontFace(f.name,src,{weight:weight,style:style||"normal",display:"swap"});
+  document.fonts.add(face);
+  return face.load().catch(function(err){
+    /* a failed face left in document.fonts poisons later
+       document.fonts.load() calls (PNG path) — remove it */
+    try{document.fonts.delete(face);}catch(e){}
+    throw err;
+  });
+}
+function loadFaceChain(f,path,weight,style){
+  /* self-hosted Nudi data first (same origin, no CDN dependency),
+     then jsDelivr, then raw GitHub */
+  var attempts=[];
+  if(f.legacy){
+    attempts.push(function(){
+      return loadNudiData().then(function(map){
+        if(!map[path])throw new Error("not in nudi data");
+        return faceFrom(f,'url("data:font/woff2;base64,'+map[path]+'") format("woff2")',weight,style);
+      });
+    });
   }
-  add(f.src,f.bold?"100 600":"100 900");
-  if(f.bold)add(f.bold,"700 900");
-  if(f.italic)add(f.italic,"100 900","italic");
-  f._promise=Promise.all(faces.map(function(face){
-    return face.load().catch(function(){});
-  })).then(function(){f._loaded=true;});
+  [CDN,RAW].forEach(function(base){
+    attempts.push(function(){
+      return faceFrom(f,'url("'+encodeURI(base+path)+'") format("'+fontFormat(path)+'")',weight,style);
+    });
+  });
+  var chain=Promise.reject(new Error("start"));
+  attempts.forEach(function(att){chain=chain.catch(att);});
+  return chain;
+}
+function ensureFont(f){
+  if(!f.src)return Promise.resolve();
+  if(f._loaded)return Promise.resolve();
+  if(f._promise)return f._promise;
+  if(!window.FontFace){f._loaded=true;return Promise.resolve();}
+  var jobs=[loadFaceChain(f,f.src,f.bold?"100 600":"100 900")];
+  if(f.bold)jobs.push(loadFaceChain(f,f.bold,"700 900").catch(function(){}));
+  if(f.italic)jobs.push(loadFaceChain(f,f.italic,"100 900","italic").catch(function(){}));
+  f._promise=Promise.all(jobs).then(function(){
+    f._loaded=true;f._promise=null;
+    paintSample(f);refreshSamples();
+    if(S.fontDef===f)render();
+  },function(err){
+    f._promise=null; /* allow retry on next tap */
+    throw err;
+  });
   return f._promise;
 }
 
@@ -647,7 +683,7 @@ GROUPS.forEach(function(g){
 });
 function sampleText(){
   var t=(textIn.value||"").trim().split("\n")[0].trim();
-  if(!t)return "ಕನ್ನಡ ಅಕ್ಷರ";
+  if(!t)return "ಕನ್ನಡ";
   if(t.length>18)t=t.slice(0,18).replace(/[್ಾ-ೌಂಃ]+$/,"");
   return t;
 }
@@ -655,14 +691,11 @@ function paintSample(f){
   var el=fontCards[f.name].querySelector(".sample");
   el.style.fontFamily='"'+f.name+'","Noto Sans Kannada",sans-serif';
   var s=sampleText();
-  el.textContent=f.legacy?toNudi(s):s;
+  /* legacy codes only once the Nudi font is really loaded;
+     before that show readable Kannada, never Latin gibberish */
+  el.textContent=f.legacy&&f._loaded?toNudi(s):s;
 }
-function refreshSamples(){
-  FONTS.forEach(function(f){
-    if(!f.src||f._loaded)paintSample(f);
-    else fontCards[f.name].querySelector(".sample").textContent=f.legacy?toNudi(sampleText()):sampleText();
-  });
-}
+function refreshSamples(){FONTS.forEach(paintSample);}
 function setFont(name){
   S.font=name;S.fontDef=FONT_BY_NAME[name];
   FONTS.forEach(function(f){fontCards[f.name].classList.toggle("on",f.name===name);});
@@ -678,10 +711,13 @@ function setFont(name){
     $("fontDlBtn").disabled=true;
     $("fontDlBtn").textContent="Font file download ಇಲ್ಲ";
   }
-  ensureFont(S.fontDef).then(render,render);
-  if(document.fonts&&document.fonts.load){
-    document.fonts.load(S.weight+' 60px "'+name+'"',S.fontDef.legacy?"PÀ£ÀßqÀ":"ಕನ್ನಡಅಕ್ಷರ").then(render,render);
-  }
+  var def=S.fontDef;
+  if(def.src&&!def._loaded)say(name+" font load ಆಗುತ್ತಿದೆ…");
+  ensureFont(def).then(function(){
+    if(S.fontDef===def){render();refreshSamples();if(def.src)say(name+" font ಸಿದ್ಧ ✓");}
+  },function(){
+    if(S.fontDef===def)say(name+" font load ಆಗಲಿಲ್ಲ — internet ನೋಡಿ font ಮತ್ತೆ ಒತ್ತಿ");
+  });
   render();
 }
 
@@ -732,8 +768,10 @@ PRESETS.forEach(function(p){
   var b=document.createElement("button");b.type="button";b.className="preset";b.style.background=bg.css;
   b.style.fontFamily='"'+p.font+'","Noto Sans Kannada",sans-serif';b.style.color=p.color;
   var pdef=FONT_BY_NAME[p.font];
-  b.innerHTML=(pdef&&pdef.legacy?toNudi("ಕನ್ನಡ"):"ಕನ್ನಡ")+"<small></small>";b.querySelector("small").textContent=p.label;
-  if(pdef)ensureFont(pdef);
+  b.innerHTML="ಕನ್ನಡ<small></small>";b.querySelector("small").textContent=p.label;
+  if(pdef)ensureFont(pdef).then(function(){
+    if(pdef.legacy)b.firstChild.textContent=toNudi("ಕನ್ನಡ");
+  },function(){});
   b.addEventListener("click",function(){
     S.bg=bg;S.bgImage=null;$("bgImg").style.display="none";
     S.color=p.color;S.grad=!!p.grad;S.glow=p.glow;S.weight=p.weight;
@@ -754,7 +792,7 @@ function patternCSS(p){
 }
 function render(){
   stage.className="stage"+(S.ratio!=="square"?" "+S.ratio:"")+(S.bg.type==="none"&&!S.bgImage?" checker":"");
-  art.textContent=displayText(textIn.value)||" ";
+  art.textContent=displayText(textIn.value)||displayText("ಕನ್ನಡ");
   art.style.fontFamily='"'+S.font+'","Noto Sans Kannada",sans-serif';
   /* auto-fit: slider size is relative to a 580px-wide canvas, then shrink
      further until the whole text fits the stage height (mobile-safe) */
@@ -831,8 +869,7 @@ $("fontDlBtn").addEventListener("click",function(){
    Rule-based transliteration (ottakshara, arkavattu, long vowels,
    anusvara, mahaprana digraphs) plus a small dictionary for common
    words whose usual Kanglish spelling is ambiguous (kannada -> ಕನ್ನಡ). */
-var K_DICT={kannada:"ಕನ್ನಡ",jeebina:"ಜೇಬಿನ",jeebu:"ಜೇಬು",avigyani:"ಅವಿಜ್ಞಾನಿ",
- fakeera:"ಫಕೀರ",fakira:"ಫಕೀರ",bengaluru:"ಬೆಂಗಳೂರು",mangaluru:"ಮಂಗಳೂರು",
+var K_DICT={kannada:"ಕನ್ನಡ",bengaluru:"ಬೆಂಗಳೂರು",mangaluru:"ಮಂಗಳೂರು",
  mysuru:"ಮೈಸೂರು",hubballi:"ಹುಬ್ಬಳ್ಳಿ",belagavi:"ಬೆಳಗಾವಿ",huduga:"ಹುಡುಗ",
  hudugi:"ಹುಡುಗಿ",dodda:"ದೊಡ್ಡ",doddadu:"ದೊಡ್ಡದು",magalu:"ಮಗಳು",naale:"ನಾಳೆ",
  haadu:"ಹಾಡು",nodu:"ನೋಡು",maadu:"ಮಾಡು",prema:"ಪ್ರೇಮ",desha:"ದೇಶ",seve:"ಸೇವೆ",
@@ -987,11 +1024,12 @@ function withCanvas(done){
   say("ಚಿತ್ರ ತಯಾರಾಗುತ್ತಿದೆ…");
   var sample=displayText(textIn.value).slice(0,60)||"ಕನ್ನಡ";
   var ready=ensureFont(S.fontDef).then(function(){
-    return (document.fonts&&document.fonts.load)
-      ?document.fonts.load(S.weight+' 80px "'+S.font+'"',sample)
-      :null;
+    if(document.fonts&&document.fonts.load)
+      return document.fonts.load(S.weight+' 80px "'+S.font+'"',sample).catch(function(){});
   });
-  ready.then(function(){drawPNG(done);},function(){drawPNG(done);});
+  ready.then(function(){drawPNG(done);},function(){
+    say("Font load ಆಗಿಲ್ಲ — font ಮತ್ತೆ ಒತ್ತಿ, ಆಮೇಲೆ PNG ಇಳಿಸಿ");
+  });
 }
 $("downloadBtn").addEventListener("click",function(){
   withCanvas(function(cv,W,H){
@@ -1044,7 +1082,7 @@ function drawPNG(done){
     ctx.font=(S.italic?"italic ":"")+S.weight+" "+fontPx+'px "'+S.font+'","Noto Sans Kannada",sans-serif';
     var k=scale*((S.eff||S.size)/S.size);
     try{ctx.letterSpacing=((S.fontDef&&S.fontDef.legacy?0:S.space)*k)+"px";}catch(e){}
-    var lines=wrapLines(ctx,displayText(textIn.value)||" ",W*0.88);
+    var lines=wrapLines(ctx,displayText(textIn.value)||displayText("ಕನ್ನಡ"),W*0.88);
     var lh=fontPx*S.line,blockH=lh*lines.length;
     if(S.ratio==="auto"){ /* keep square canvas; text centred */ }
     var cx=W/2,cy=H/2+(S.move/100)*H;
