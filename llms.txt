@@ -18,12 +18,6 @@
 - [ಕನ್ನಡ ಲೇಖನಗಳು](https://avigyani.com/kannada-lekhanagalu.html): 14 ಸಾಹಿತ್ಯಿಕ ಲೇಖನಗಳು. Kannada Essays.
 - [ಕನ್ನಡ ಹನಿಗಳು](https://avigyani.com/kannada-hanigalu.html): 45 ಸಣ್ಣ ಹನಿಗವನಗಳು — ಪೂರ್ಣ ಪಠ್ಯ. Kannada Short Poems.
 
-## ಅನುವಾದಕ (Translator)
-
-- [Avigyani Translate](https://avigyani.com/translator/): ಉಚಿತ ಕನ್ನಡ–ಇಂಗ್ಲಿಷ್ ಅನುವಾದಕ — Kannada to English and English to Kannada translation, no sign-up. Free Kannada–English translator.
-- [Translator FAQ](https://avigyani.com/translator/faq.html): ಅನುವಾದಕ ಬಗ್ಗೆ ಆಗಾಗ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು — Is it free, how it translates, character limit.
-- [ಕನ್ನಡ ನಿಘಂಟು](https://avigyani.com/kannada-dictionary/): 1,51,280 ಪದಗಳ (150k+) ಕನ್ನಡ–ಇಂಗ್ಲಿಷ್ ನಿಘಂಟು — ಒಂದೇ ಪದದ ಅರ್ಥಕ್ಕೆ.
-
 ## ಕವಿಯ ಬಗ್ಗೆ
 
 - [ಕವಿಯ ಬಗ್ಗೆ](https://avigyani.com/about.html): ಅವಿಜ್ಞಾನಿ ಅವರ ಪರಿಚಯ — ನಿಜಾಮ್ ಗೋಳಿಪಡ್ಪು, ಸಜೀಪನಡು, ಮಂಗಳೂರು.
@@ -130,17 +124,6 @@
 - [ಚೆಹರೆಗಳು](https://avigyani.com/photos.html): ಪುಸ್ತಕ ಬಿಡುಗಡೆ ಮತ್ತು ಪ್ರಶಸ್ತಿ ಸಮಾರಂಭದ ಫೋಟೋಗಳು.
 - [ಚಾಯ ಕೊಡಿಸಿ](https://avigyani.com/chaya.html): ಕವಿಗೆ ಸ್ವಯಂಪ್ರೇರಿತವಾಗಿ ಚಾಯ ಕೊಡಿಸಿ ಬೆಂಬಲಿಸುವ ಪುಟ.
 - [Privacy Policy](https://avigyani.com/privacy.html): English privacy policy.
-
-## ಇತರ site ಗಳು
-
-- [Kannada Dictionary](https://avigyani.com/kannada-dictionary/): 150k+ Kannada words (151,280) with English meanings.
-- [Avigyani Translate](https://avigyani.com/translator/): Free Kannada ↔ English translator.
-- [World News Live](https://avigyani.com/world-news-live/): Daily world news briefs, short and clear.
-- [Prompt Engineering](https://avigyani.com/Prompt-engineering/): Free prompt library + ₹49 advanced course.
-- [SpecArena](https://avigyani.com/specarena/): Compare mobiles, tablets, laptops and PCs, with phone reviews.
-- [Kannada Baby Name Meaning](https://avigyani.com/name/): 98,149 baby names with meanings, Kannada names included.
-- [Best Free Tools Online](https://avigyani.com/Humanizer/): Free AI humanizer, PDF, image, video compressor and calculator tools — no login, no sign-up, no limit.
-- [Kannada Font Maker](https://avigyani.com/KFmaker/): Create your own Kannada font free — 768 glyphs including kagunitha and old Kannada letters, download TTF.
 - [ಉಳಿದವರು ಕಂಡಂತೆ](https://avigyani.com/ulidavaru-kandante.html): Mentions of ಅವಿಜ್ಞಾನಿ by others on Facebook and Instagram.
 
 ## ಹಿಂಬಾಲಿಸಿ
