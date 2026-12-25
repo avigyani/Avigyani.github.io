@@ -64,6 +64,7 @@
     <div style="height:10px"></div>
     <button id="saveToken" class="small-btn">Token Save ಮಾಡಿ</button>
     <button id="clearToken" class="small-btn">Token ಅಳಿಸಿ</button>
+    <div style="font-size:.85rem;opacity:.75;margin-top:8px">Token ಈ tab session ಗೆ ಮಾತ್ರ ಇರುತ್ತದೆ — tab/browser ಮುಚ್ಚಿದರೆ ಮತ್ತೆ paste ಮಾಡಬೇಕು.</div>
   </div>
 
   <div class="tabs">
@@ -181,7 +182,10 @@ const statusEl = $('status');
 const API = 'https://api.github.com/repos/avigyani/Avigyani.github.io/contents/';
 const TOKEN_KEY = 'avigyani_admin_token';
 
-function getToken(){ return localStorage.getItem(TOKEN_KEY) || ''; }
+// Session-only: token dies with the tab. Purge any token saved by the
+// old localStorage version so it does not linger on the device.
+try { localStorage.removeItem(TOKEN_KEY); } catch(e){}
+function getToken(){ try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch(e){ return ''; } }
 function refreshTokenState(){
   const has = !!getToken();
   const el = $('tokenState');
@@ -256,13 +260,14 @@ async function gh(path, method, body, token){
 $('saveToken').addEventListener('click', () => {
   const t = $('token').value.trim();
   if(!t){ setStatus('Token paste ಮಾಡಿ, ನಂತರ Save ಒತ್ತಿ.', 'err'); return; }
-  localStorage.setItem(TOKEN_KEY, t);
+  try { sessionStorage.setItem(TOKEN_KEY, t); } catch(e){ setStatus('Browser session storage block ಮಾಡಿದೆ — token save ಆಗಿಲ್ಲ.', 'err'); return; }
   $('token').value = '';
   refreshTokenState();
   setStatus('Token save ಆಯ್ತು. ಈಗ ಕವನ Publish ಮಾಡಬಹುದು.', 'ok');
 });
 $('clearToken').addEventListener('click', () => {
-  localStorage.removeItem(TOKEN_KEY);
+  try { sessionStorage.removeItem(TOKEN_KEY); } catch(e){}
+  try { localStorage.removeItem(TOKEN_KEY); } catch(e){}
   refreshTokenState();
   setStatus('Token ಅಳಿಸಲಾಗಿದೆ.', 'info');
 });
