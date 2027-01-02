@@ -2,3 +2,5 @@
 Free Kannada to Beary Lipi (Beary script) converter and letter chart.
 Beary Lipi: independent script for the Beary language, released Sep 2020 by Karnataka Beary Sahitya Academy. 13 vowels, 33 consonants, numerals 0-9. Aspirates = base letter + two dots. Long vowels = line above.
 Pages: /beary-lipi/ (converter), /beary-lipi/chart.html (full chart), /beary-lipi/faq.html
+Fonts: "Beary Lipi by Avigyani" — 10 free styles (Regular, Light, Medium, Bold, Rounded, Handwritten, Serif, Decorative, Outline, Calligraphy), TTF + WOFF2 download on the converter page, SIL OFL 1.1. No Unicode block for Beary yet, so glyphs map to Kannada Unicode codepoints. Created by Avigyani, not a government official font.
+Copy: Copy PNG, PNG Download, Copy Kannada Text, Copy Transliteration, Copy SVG on the converter page.

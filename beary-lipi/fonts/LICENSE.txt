@@ -1,0 +1,9 @@
+Beary Lipi Fonts by Avigyani (Nizam Golipadpu), Version 1.000, 2027.
+Letter shapes based on the Karnataka Beary Sahitya Academy Beary Lipi chart (2020).
+This is a font created by Avigyani; it is not a Government or Unicode Consortium official font.
+Beary script has no Unicode block, so glyphs are mapped to Kannada Unicode codepoints:
+type Kannada text and apply this font to read it in Beary Lipi.
+
+Licensed under the SIL Open Font License, Version 1.1.
+Free to use, share, embed and modify. Full text: https://openfontlicense.org
+Latin letters from DejaVu Sans (permissive licence).
