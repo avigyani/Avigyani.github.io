@@ -18,7 +18,9 @@ nav{background:#083f3c;padding:0 12px 14px;text-align:center}nav a{color:#ffe9bd
 main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 18px rgba(90,70,20,.07)}
 textarea{width:100%;min-height:110px;font-size:20px;padding:14px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
-#out{min-height:130px;background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:22px 18px;font-size:20px;overflow-wrap:anywhere}
+#out{min-height:130px;background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:22px 18px;font-size:54px;line-height:1.55;color:#173f3c;overflow-wrap:anywhere;font-family:'BearyLipi-Regular'}
+.ak{display:inline-flex;align-items:flex-end;white-space:nowrap}.ak .otta{font-size:.58em;line-height:1.55}
+.fontsel{margin:14px 0 4px;font-weight:700}.fontsel select{font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin-left:8px}
 .ak{display:inline-flex;align-items:flex-end;margin:2px 1px;vertical-align:bottom}
 .ak svg{height:48px;width:auto;display:block;color:#173f3c}
 .ak .otta{height:28px;margin-left:-6px}
@@ -45,6 +47,8 @@ footer a{color:var(--teal);margin:0 8px}
 <button class="chip" data-ex="ಕರ್ನಾಟಕ">ಕರ್ನಾಟಕ</button><button class="chip" data-ex="ಅವಿಜ್ಞಾನಿ">ಅವಿಜ್ಞಾನಿ</button>
 <button class="chip" data-ex="೨೦೨೭">೨೦೨೭</button>
 </div>
+<div class="fontsel"><label for="fontsel">Font style / ಫಾಂಟ್ ಶೈಲಿ:</label><select id="fontsel"><option value="Regular" selected>Beary Lipi Regular</option><option value="Light">Beary Lipi Light</option><option value="Medium">Beary Lipi Medium</option><option value="Bold">Beary Lipi Bold</option><option value="Rounded">Beary Lipi Rounded</option><option value="Handwritten">Beary Lipi Handwritten</option><option value="Serif">Beary Lipi Serif</option><option value="Decorative">Beary Lipi Decorative</option><option value="Outline">Beary Lipi Outline</option><option value="Calligraphy">Beary Lipi Calligraphy</option></select></div>
+<p class="small">Default <b>Regular</b> (ತೆಳ್ಳಗಿನ ಅಕ್ಷರ). Font ಬದಲಾಯಿಸಿದರೆ ಕೆಳಗಿನ ಬ್ಯಾರಿ ಲಿಪಿ ಮತ್ತು PNG ಎರಡೂ ಆ style ನಲ್ಲೇ ಬರುತ್ತೆ. / Change the font and both the Beary Lipi output and the PNG use that style.</p>
 <h3>ಬ್ಯಾರಿ ಲಿಪಿ</h3><div id="out" aria-live="polite"></div>
 <div>
 <button id="dl">⬇ PNG Download</button><button id="cp" class="alt">📋 Copy PNG</button><button id="ck" class="alt">📋 Copy Kannada Text</button><button id="ct" class="alt">📋 Copy Transliteration</button><button id="cs" class="alt">📋 Copy SVG</button>
@@ -124,57 +128,62 @@ function parse(text){
   if(ch==='ಋ'){toks.push({type:'ak',parts:[['ra',0]],sign:'u'});i++;continue}
   toks.push({type:'text',ch});i++}
  return toks}
+const RVOW2={};for(const k in VOW)RVOW2[VOW[k]]=k;
+const RSIGN2={};for(const k in SIGN)if(!RSIGN2[SIGN[k]])RSIGN2[SIGN[k]]=k;
+const RCONS={};for(const k in CONS)RCONS[CONS[k][0]+CONS[k][1]]=k;
+let curStyle='Regular';
+function segments(t){
+ if(t.type==='glyph')return [[t.name[0]==='n'?String.fromCharCode(0x0CE6+ +t.name[1]):RVOW2[t.name],1]];
+ if(t.type==='sign')return [[t.name==='anusvara'?'\u0C82':'',1]];
+ const segs=[];let main=RCONS[t.parts[0][0]+t.parts[0][1]];
+ if(t.parts.length>1){main+='\u0CCD';segs.push([main,1]);
+  for(let k=1;k<t.parts.length;k++){let o=RCONS[t.parts[k][0]+t.parts[k][1]];
+   if(k<t.parts.length-1)o+='\u0CCD';
+   else{if(t.sign)o+=RSIGN2[t.sign];if(t.vir)o+='\u0CCD';if(t.anu)o+='\u0C82';if(t.vis)o+='\u0C83'}
+   segs.push([o,0.58])}
+  return segs}
+ if(t.sign)main+=RSIGN2[t.sign];if(t.vir)main+='\u0CCD';
+ if(t.anu)main+='\u0C82';if(t.vis)main+='\u0C83';
+ return [[main,1]]}
 function render(text){
- return parse(text).map(t=>{
-  if(t.type==='text')return t.ch==='\n'?'<br>':t.ch.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  if(t.type==='glyph')return `<span class="ak">${glyphSVG(t.name)}</span>`;
-  if(t.type==='sign')return `<span class="ak">${signSVG(t.name)}</span>`;
-  let h=glyphSVG(t.parts[0][0]);if(t.parts[0][1])h+=signSVG('asp');
-  for(let k=1;k<t.parts.length;k++){h+=glyphSVG(t.parts[k][0],'otta');if(t.parts[k][1])h+=signSVG('asp')}
-  if(t.sign)h+=signSVG(t.sign);if(t.vir)h+=signSVG('virama');
-  if(t.anu)h+=signSVG('anusvara');if(t.vis)h+=signSVG('visarga');
-  return `<span class="ak">${h}</span>`}).join('')}
-
+ const toks=parse(text);let h='';
+ for(let i=0;i<toks.length;i++){const t=toks[i];
+  if(t.type==='text'){h+=t.ch==='\n'?'<br>':t.ch.replace(/&/g,'&amp;').replace(/</g,'&lt;');continue}
+  let segs=segments(t);
+  if(t.type==='glyph'&&toks[i+1]&&toks[i+1].type==='sign'){segs=[[segs[0][0]+'\u0C82',1]];i++}
+  h+='<span class="ak">'+segs.map(([txt,sc])=>sc<1?`<span class="otta">${txt}</span>`:txt).join('')+'</span>'}
+ return h}
 const inp=document.getElementById('inp'),out=document.getElementById('out');
-function upd(){out.innerHTML=render(inp.value)||'<span class="small">…</span>'}
+function upd(){out.style.fontFamily="'BearyLipi-"+curStyle+"'";
+ out.innerHTML=render(inp.value)||'<span class="small">…</span>';
+ if(document.fonts&&document.fonts.load)document.fonts.load("54px 'BearyLipi-"+curStyle+"'")}
 inp.addEventListener('input',upd);upd();
+document.getElementById('fontsel').addEventListener('change',e=>{curStyle=e.target.value;upd()});
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.ex;upd()});
-function drawCanvas(){
+async function drawCanvas(){
  const toks=parse(inp.value);const H=90,pad=30,maxW=1100;
- // measure lines
+ if(document.fonts&&document.fonts.load){try{await document.fonts.load(H+"px 'BearyLipi-"+curStyle+"'",'ಕನ್ನಡ')}catch(e){}}
+ const meas=document.createElement('canvas').getContext('2d');
+ const segW=([txt,sc])=>{meas.font=(H*sc)+"px 'BearyLipi-"+curStyle+"',sans-serif";return meas.measureText(txt).width};
+ const itemSegs=t=>{if(t.type==='text')return [[t.ch,1]];
+   if(t.type==='glyph')return segments(t);return segments(t)};
+ const itemW=t=>t.type==='text'?(t.ch===' '?26:Math.max(20,segW([t.ch,0.6]))):itemSegs(t).reduce((a,sg)=>a+segW(sg),0)+8;
  let lines=[[]],w=pad;
- const itemW=t=>{if(t.type==='text')return t.ch===' '?26:20;
-  if(t.type==='glyph')return G[t.name].w*0.9+6;
-  if(t.type==='sign')return SIGNS[t.name].w*0.9+4;
-  let x=G[t.parts[0][0]].w*0.9;if(t.parts[0][1])x+=30;
-  for(let k=1;k<t.parts.length;k++)x+=G[t.parts[k][0]].w*0.52;
-  if(t.sign)x+=SIGNS[t.sign].w*0.9;if(t.anu||t.vis||t.vir)x+=34;return x+8};
- toks.forEach(t=>{if(t.type==='text'&&t.ch==='\n'){lines.push([]);w=pad;return}
-  const iw=itemW(t);if(w+iw>maxW&&lines[lines.length-1].length){lines.push([]);w=pad}
-  lines[lines.length-1].push([t,iw]);w+=iw});
+ toks.forEach((t,idx)=>{if(t.type==='sign')return;
+  if(t.type==='text'&&t.ch==='\n'){lines.push([]);w=pad;return}
+  let tt=t;
+  if(t.type==='glyph'&&toks[idx+1]&&toks[idx+1].type==='sign')tt={type:'glyph',name:t.name,anu:true};
+  const iw=itemW(tt);if(w+iw>maxW&&lines[lines.length-1].length){lines.push([]);w=pad}
+  lines[lines.length-1].push([tt,iw]);w+=iw});
  const cv=document.createElement('canvas');cv.width=maxW;cv.height=pad*2+lines.length*(H+26);
  const ctx=cv.getContext('2d');ctx.fillStyle='#fdf8ee';ctx.fillRect(0,0,cv.width,cv.height);
- ctx.fillStyle='#173f3c';ctx.strokeStyle='#173f3c';ctx.lineCap='round';
- function drawGlyph(name,x,y,scale){const g=G[name];ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  ctx.fill(new Path2D(g.d),'evenodd');ctx.restore();return g.w*scale}
- function drawSign(name,x,y,scale){const s=SIGNS[name];ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  if(s.d){ctx.lineWidth=11;ctx.stroke(new Path2D(s.d))}
-  (s.c||[]).forEach(c=>{ctx.lineWidth=8;ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,7);ctx.stroke()});
-  (s.dots||[]).forEach(c=>{ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,7);ctx.fill()});
-  ctx.restore();return s.w*scale}
- lines.forEach((line,li)=>{let x=pad;const y=pad+li*(H+26);
+ ctx.fillStyle='#173f3c';ctx.textBaseline='alphabetic';
+ lines.forEach((line,li)=>{let x=pad;const y=pad+li*(H+26)+H*0.86;
   line.forEach(([t,iw])=>{
-   if(t.type==='text'){ctx.font='44px sans-serif';ctx.fillText(t.ch,x,y+72)}
-   else if(t.type==='glyph'){drawGlyph(t.name,x,y,0.9)}
-   else if(t.type==='sign'){drawSign(t.name,x,y,0.9)}
-   else{let cx=x;cx+=drawGlyph(t.parts[0][0],cx,y,0.9);
-    if(t.parts[0][1])cx+=drawSign('asp',cx,y,0.9);
-    for(let k=1;k<t.parts.length;k++){cx+=drawGlyph(t.parts[k][0],cx,y+42,0.52);
-     if(t.parts[k][1])cx+=drawSign('asp',cx,y,0.9)}
-    if(t.sign)cx+=drawSign(t.sign,cx,y,0.9);
-    if(t.vir)cx+=drawSign('virama',cx,y,0.9);
-    if(t.anu)cx+=drawSign('anusvara',cx,y,0.9);
-    if(t.vis)cx+=drawSign('visarga',cx,y,0.9)}
+   if(t.type==='text'){ctx.font='44px sans-serif';ctx.fillText(t.ch,x,y)}
+   else{let segs=segments(t);if(t.anu&&t.type==='glyph')segs=[[segs[0][0]+'\u0C82',1]];
+    segs.forEach(sg=>{ctx.font=(H*sg[1])+"px 'BearyLipi-"+curStyle+"',sans-serif";
+     ctx.fillText(sg[0],x,y);x+=segW(sg)});x+=8;return}
    x+=iw})});
  return cv}
 const msg=document.getElementById('msg');
@@ -205,45 +214,32 @@ function translit(text){const s=[...text];let o='',i=0;
  return o}
 function buildSVG(){
  const toks=parse(inp.value);const H=90,pad=30,maxW=1100;
- const itemW=t=>{if(t.type==='text')return t.ch===' '?26:20;
-  if(t.type==='glyph')return G[t.name].w*0.9+6;
-  if(t.type==='sign')return SIGNS[t.name].w*0.9+4;
-  let x=G[t.parts[0][0]].w*0.9;if(t.parts[0][1])x+=30;
-  for(let k=1;k<t.parts.length;k++)x+=G[t.parts[k][0]].w*0.52;
-  if(t.sign)x+=SIGNS[t.sign].w*0.9;if(t.anu||t.vis||t.vir)x+=34;return x+8};
+ const meas=document.createElement('canvas').getContext('2d');
+ const segW=([txt,sc])=>{meas.font=(H*sc)+"px 'BearyLipi-"+curStyle+"',sans-serif";return meas.measureText(txt).width};
+ const itemW=t=>t.type==='text'?(t.ch===' '?26:20):segments(t).reduce((a,sg)=>a+segW(sg),0)+8;
  let lines=[[]],w=pad;
- toks.forEach(t=>{if(t.type==='text'&&t.ch==='\n'){lines.push([]);w=pad;return}
-  const iw=itemW(t);if(w+iw>maxW&&lines[lines.length-1].length){lines.push([]);w=pad}
-  lines[lines.length-1].push([t,iw]);w+=iw});
+ toks.forEach((t,idx)=>{if(t.type==='sign')return;
+  if(t.type==='text'&&t.ch==='\n'){lines.push([]);w=pad;return}
+  let tt=t;if(t.type==='glyph'&&toks[idx+1]&&toks[idx+1].type==='sign')tt={type:'glyph',name:t.name,anu:true};
+  const iw=itemW(tt);if(w+iw>maxW&&lines[lines.length-1].length){lines.push([]);w=pad}
+  lines[lines.length-1].push([tt,iw]);w+=iw});
  const height=pad*2+lines.length*(H+26);
  const esc=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const gSVG=(name,x,y,sc)=>`<path transform="translate(${x} ${y}) scale(${sc})" d="${G[name].d}" fill="#173f3c" fill-rule="evenodd"/>`;
- const sSVG=(name,x,y,sc)=>{const sg=SIGNS[name];let h='';
-  if(sg.d)h+=`<path d="${sg.d}" fill="none" stroke="#173f3c" stroke-width="11" stroke-linecap="round"/>`;
-  (sg.c||[]).forEach(c=>h+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="#173f3c" stroke-width="8"/>`);
-  (sg.dots||[]).forEach(c=>h+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#173f3c"/>`);
-  return `<g transform="translate(${x} ${y}) scale(${sc})">${h}</g>`};
  let body='';
- lines.forEach((line,li)=>{let x=pad;const y=pad+li*(H+26);
+ lines.forEach((line,li)=>{let x=pad;const y=pad+li*(H+26)+H*0.86;
   line.forEach(([t,iw])=>{
-   if(t.type==='text'){if(t.ch!==' ')body+=`<text x="${x}" y="${y+72}" font-size="44" font-family="sans-serif" fill="#173f3c">${esc(t.ch)}</text>`}
-   else if(t.type==='glyph'){body+=gSVG(t.name,x,y,0.9)}
-   else if(t.type==='sign'){body+=sSVG(t.name,x,y,0.9)}
-   else{let cx=x;body+=gSVG(t.parts[0][0],cx,y,0.9);cx+=G[t.parts[0][0]].w*0.9;
-    if(t.parts[0][1]){body+=sSVG('asp',cx,y,0.9);cx+=SIGNS.asp.w*0.9}
-    for(let k=1;k<t.parts.length;k++){body+=gSVG(t.parts[k][0],cx,y+42,0.52);cx+=G[t.parts[k][0]].w*0.52;
-     if(t.parts[k][1]){body+=sSVG('asp',cx,y,0.9);cx+=SIGNS.asp.w*0.9}}
-    if(t.sign){body+=sSVG(t.sign,cx,y,0.9);cx+=SIGNS[t.sign].w*0.9}
-    if(t.vir){body+=sSVG('virama',cx,y,0.9);cx+=SIGNS.virama.w*0.9}
-    if(t.anu){body+=sSVG('anusvara',cx,y,0.9);cx+=SIGNS.anusvara.w*0.9}
-    if(t.vis){body+=sSVG('visarga',cx,y,0.9);cx+=SIGNS.visarga.w*0.9}}
+   if(t.type==='text'){if(t.ch!==' ')body+=`<text x="${x}" y="${y}" font-size="44" font-family="sans-serif" fill="#173f3c">${esc(t.ch)}</text>`}
+   else{let segs=segments(t);if(t.anu&&t.type==='glyph')segs=[[segs[0][0]+'\u0C82',1]];
+    segs.forEach(sg=>{body+=`<text x="${x}" y="${y}" font-size="${H*sg[1]}" font-family="'BearyLipi-${curStyle}'" fill="#173f3c">${esc(sg[0])}</text>`;x+=segW(sg)});x+=8;return}
    x+=iw})});
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${maxW}" height="${height}" viewBox="0 0 ${maxW} ${height}"><rect width="100%" height="100%" fill="#fdf8ee"/>${body}</svg>`}
-document.getElementById('dl').onclick=()=>{const a=document.createElement('a');
- a.download='beary-lipi.png';a.href=drawCanvas().toDataURL('image/png');a.click();
+ const b64=(window.BEARY_WOFF2||{})[curStyle];
+ const face=b64?`<style>@font-face{font-family:'BearyLipi-${curStyle}';src:url(data:font/woff2;base64,${b64}) format('woff2')}</style>`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${maxW}" height="${height}" viewBox="0 0 ${maxW} ${height}">${face}<rect width="100%" height="100%" fill="#fdf8ee"/>${body}</svg>`}
+document.getElementById('dl').onclick=async()=>{const a=document.createElement('a');
+ a.download='beary-lipi-'+curStyle.toLowerCase()+'.png';a.href=(await drawCanvas()).toDataURL('image/png');a.click();
  say('✅ PNG download ಆಯಿತು / Downloaded')};
 document.getElementById('cp').onclick=async()=>{
- const blobP=new Promise(r=>drawCanvas().toBlob(r,'image/png'));
+ const blobP=drawCanvas().then(cv=>new Promise(r=>cv.toBlob(r,'image/png')));
  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]);
   say('✅ PNG copy ಆಯಿತು — WhatsApp ಗೆ paste ಮಾಡಿ / PNG copied')}
  catch(e){try{const blob=await blobP;
