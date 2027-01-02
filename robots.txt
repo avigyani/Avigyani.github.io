@@ -11,3 +11,4 @@ Sitemap: https://avigyani.com/name/sitemap.xml
 Sitemap: https://avigyani.com/translator/sitemap.xml
 Sitemap: https://avigyani.com/Humanizer/sitemap.xml
 Sitemap: https://avigyani.com/KFmaker/sitemap.xml
+Sitemap: https://avigyani.com/beary-lipi/sitemap.xml
